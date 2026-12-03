@@ -52,9 +52,13 @@
 .brand img { width: auto; height: 1.3rem; }
 .brand__name {
   min-width: 0;
+  /* Wraps to two lines on phones instead of cutting a word off */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
   font-size: var(--fs-small);
   font-weight: var(--weight-medium);
   color: var(--on-surface-muted, var(--color-text-muted));
@@ -314,6 +318,19 @@
   text-transform: uppercase;
 }
 .card__body { color: var(--on-surface-muted, var(--color-text-muted)); }
+/* A big number for a card without an image: it takes the image's place at the
+   top, and the text settles at the bottom so the card doesn't open a gap. */
+.card__stat {
+  margin-bottom: auto;
+  padding-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: clamp(3.5rem, 2.4rem + 3.5vw, 6rem);
+  line-height: 0.9;
+  color: var(--accent-on-surface, var(--on-surface, var(--color-text)));
+}
+.card__stat ~ .card__foot { margin-top: 0; }
 .card__foot { margin-top: auto; padding-top: var(--space-3); }
 .card--link { transition: border-color var(--dur-base) var(--ease-std), transform var(--dur-base) var(--ease-panel); }
 .card--link:hover { border-color: var(--on-surface, var(--color-text)); }
@@ -1020,6 +1037,8 @@
    PowerPoint template slide 68: round portrait, NAME in caps, role below.
    No staff photos ship with the framework: initials stand in. */
 .people { display: grid; gap: var(--space-6) var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+/* Four across on wide screens, so teams of 4, 8 or 12 fill their rows (the deck's team slide) */
+@media (min-width: 1024px) { .people { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .person { display: grid; gap: var(--space-1); justify-items: start; align-content: start; }
 .avatar {
   display: grid;
@@ -1060,6 +1079,8 @@
 .media--wide img { aspect-ratio: 16 / 9; object-fit: cover; }
 /* Photo on an offset, slightly turned backing plate (boncom.com About).
    Markup: <figure class="media media--plate"><div class="media__frame"><img …></div><figcaption>… */
+/* The turned plate dips about 21px below the frame at 800px wide, so the caption sits lower */
+.media--plate { gap: var(--space-7); }
 .media--plate .media__frame { position: relative; isolation: isolate; padding: 0 0.75rem 0.75rem 0; }
 .media--plate .media__frame::before {
   content: "";

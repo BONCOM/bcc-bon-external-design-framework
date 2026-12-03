@@ -375,14 +375,25 @@
     var spacing = isLine ? (n > 1 ? pw / (n - 1) : pw) : band;
     var every = Math.max(1, Math.ceil((labelW + 12) / spacing));
     var xAxis = svg("g", { "class": "chart-x" }, root);
+    var shown = [];
     data.categories.forEach(function (c, i) {
       var isLast = i === n - 1;
       if (i % every !== 0 && !(isLine && isLast && (n - 1) % every >= every / 2)) return;
       var anchor = "middle";
       if (isLine && i === 0) anchor = "start";
       if (isLine && isLast && n > 1) anchor = "end";
-      var t = svg("text", { x: cx(i), y: top + ph + 18, "class": "chart-axis-text", "text-anchor": anchor }, xAxis);
-      t.textContent = c;
+      var w = textWidth(c, axisFont);
+      var x0 = anchor === "start" ? cx(i) : anchor === "end" ? cx(i) - w : cx(i) - w / 2;
+      shown.push({ text: c, x: cx(i), anchor: anchor, x0: x0, x1: x0 + w });
+    });
+    // The first and last labels sit flush with the plot edges, so they can
+    // crowd their neighbours: drop a middle label that comes within 12px.
+    for (var k = shown.length - 2; k > 0; k--) {
+      if (shown[k].x1 + 12 > shown[k + 1].x0 || shown[k - 1].x1 + 12 > shown[k].x0) shown.splice(k, 1);
+    }
+    shown.forEach(function (l) {
+      var t = svg("text", { x: l.x, y: top + ph + 18, "class": "chart-axis-text", "text-anchor": l.anchor }, xAxis);
+      t.textContent = l.text;
     });
 
     var marks = svg("g", { "class": "chart-marks" }, root);
