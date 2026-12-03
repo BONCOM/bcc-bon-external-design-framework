@@ -66,4 +66,5 @@ Tell the person what you made, which look it uses and anything you could not che
 - `tokens.css` holds every value. The block between `/* @theme-slots:start */` and `/* @theme-slots:end */` is the theme that `tools/pptx-to-framework.mjs` replaces; keep that contract.
 - Each brand rule in a `GUIDE.md` names its source. Add a source to [SOURCES.md](SOURCES.md) when you add an asset.
 - This repository is public. Commit only open-licence fonts with their licence files, and nothing internal: no client lists, contacts, pricing, staff photos, internal links or the brand's PowerPoint files.
+- After changing Boncom's `base.css`, `components.css`, `charts.js` or `ui.js`, run `node tools/sync-look.mjs visible-hand` so the Visible Hand look keeps the change. Put Visible Hand-only rules below its look-layer marker.
 - Run `npm test` after changing `tools/`.

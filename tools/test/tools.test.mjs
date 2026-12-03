@@ -306,3 +306,33 @@ test('imports the optional real PPTX into a temporary root', { skip: !process.en
   assert.equal(result.source, basename(deck));
   assert.ok(existsSync(join(fx.root, result.id, 'tokens.css')));
 });
+
+test('sync-look rebuilds layered CSS from the source look and keeps the layer', t => {
+  const fx = fixture(t);
+  const layer = '/* ══ Other look layer ══ */\n.other { color: red; }\n';
+  for (const file of ['base.css', 'components.css']) write(fx.root, `other/${file}`, '/* stale copy */\n\n' + layer);
+  for (const file of ['charts.js', 'ui.js']) write(fx.root, `other/${file}`, '// stale\n');
+
+  const check = cli('sync-look', ['other', '--check', '--root', fx.root]);
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /out of step with boncom: base\.css, components\.css, charts\.js, ui\.js/);
+  assert.equal(readFileSync(join(fx.root, 'other/base.css'), 'utf8'), '/* stale copy */\n\n' + layer);
+
+  assert.match(run('sync-look', ['other', '--root', fx.root]), /Updated other/);
+  for (const file of ['base.css', 'components.css']) {
+    assert.equal(readFileSync(join(fx.root, `other/${file}`), 'utf8'), `/* ${file} */\n\n` + layer);
+  }
+  for (const file of ['charts.js', 'ui.js']) {
+    assert.equal(readFileSync(join(fx.root, `other/${file}`), 'utf8'), `/* ${file} */\n`);
+  }
+  assert.match(run('sync-look', ['other', '--check', '--root', fx.root]), /in step/);
+});
+
+test('sync-look refuses a look without a layer marker', t => {
+  const fx = fixture(t);
+  for (const file of ['base.css', 'components.css', 'charts.js', 'ui.js']) write(fx.root, `other/${file}`, '/* no marker */\n');
+  const result = cli('sync-look', ['other', '--root', fx.root]);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /no .*look layer.* marker/);
+  assert.equal(readFileSync(join(fx.root, 'other/base.css'), 'utf8'), '/* no marker */\n');
+});

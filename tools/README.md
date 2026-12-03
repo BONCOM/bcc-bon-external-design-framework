@@ -20,6 +20,13 @@ Choose an output folder outside the framework checkout. Open `index.html` there,
 
 Both tools accept `--root` to point to a different framework checkout. Run either tool with `--help` for all options.
 
+## Keep a look in step with Boncom
+
+    node tools/sync-look.mjs visible-hand --check
+    node tools/sync-look.mjs visible-hand
+
+The Visible Hand look starts its `base.css` and `components.css` with an exact copy of Boncom's, then adds its own rules after a `/* ══ Visible Hand look layer ══ */` line. After changing Boncom's CSS or scripts, run the second command: it rebuilds both files from the current Boncom copy plus the look's own layer, and copies `charts.js` and `ui.js`. `--check` changes nothing and exits with 1 if the look is out of step.
+
 ## Run the tests
 
     npm test

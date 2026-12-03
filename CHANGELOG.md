@@ -13,7 +13,7 @@ First release.
   - Every component shown in `components.html` with its markup: header, hero, page header, cards, stats, tables, charts, callouts, buttons, tags, tabs, filters, timeline, steps, people, quotes, media and footer.
   - Templates: dashboard, report, one-pager and a three-page site, with sample content.
   - `GUIDE.md` with every rule traced to its source.
-- **The Visible Hand** (draft): colours and layout from thevisiblehand.co, Archivo and Open Sans standing in for the course's commercial display font. Waiting on Andrew Bagley to confirm fonts, colours and logo use.
+- **The Visible Hand** (draft): colours and layout from thevisiblehand.co and the Radical Influence course cards, with Archivo standing in for the cards' commercial Pragmatica and Open Sans for body text. Same components and templates as Boncom, plus poster shapes, label boxes and a yellow highlighter. Waiting on Andrew Bagley to confirm fonts, colours, logo use and copy.
 
 ### Charts and interaction
 
@@ -24,6 +24,7 @@ First release.
 
 - `tools/new-page.mjs` starts a self-contained page or site from a template and records the look in `.folio.json`.
 - `tools/pptx-to-framework.mjs` makes a draft client look from a PowerPoint theme, fixing colours that fail contrast and listing every change.
+- `tools/sync-look.mjs` keeps the Visible Hand look's copied Boncom CSS and scripts in step after Boncom changes.
 - Tests run with `npm test` (Node.js 22 or later).
 
 ### Checks

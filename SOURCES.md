@@ -67,12 +67,13 @@ Made for this framework from brand colours. No photos.
 | Source | Captured | What was taken |
 |---|---|---|
 | [thevisiblehand.co](https://www.thevisiblehand.co/): home, about and contact pages at 1440 and 390 | 3 Dec 2026 | Colours, type, layout patterns, logo files |
+| Radical Influence title and chapter cards (172-page Canva PDF of the course's slide cards, supplied to Boncom) | 3 Dec 2026 | Exact colour fills (yellow `#FFED00`, blue `#4180A8`, peach `#FDC8BE`, coral `#F44744`, black) and the embedded font names (Pragmatica Bold, Condensed Bold, Condensed Book) |
 
-The course site uses FAIRE Sprig for its display type. It is a commercial font from [Faire Type](https://www.fairetype.com/fonts) and is **not included**.
+The course cards are set in **Pragmatica**, a commercial typeface from ParaType. It is **not included**; Archivo stands in. The course platform's shared stylesheet also lists FAIRE Sprig, a commercial font from [Faire Type](https://www.fairetype.com/fonts), but no captured page displays it; it is not included either.
 
 ## The Visible Hand: shipped fonts
 
-Stand-ins chosen by Boncom until Andrew confirms the type. Both are open-licence.
+Stand-ins chosen by Boncom until Andrew confirms the type: Archivo for Pragmatica on the course cards, Open Sans as used for body text on the course site. Both are open-licence.
 
 | File | Family | Version | Upstream | Processing | SHA-256 |
 |---|---|---|---|---|---|
@@ -95,6 +96,18 @@ Downloaded from the public course site. No redistribution licence has been suppl
 | `visible-hand/logos/vh-wordmark-hand.png` | Copied byte for byte | `62e9dcf01e7a3d7f74595f81565f602ce63013b268a58fef514e9e8c15919d15` |
 | `visible-hand/logos/vh-wordmark-hand-600.png` | Resized to 600px wide | `16bad534617c7600120f68662ab92ba8779cb2c15c5a9b45c801080a2b4943f6` |
 
+## The Visible Hand: sample art
+
+Made for this framework from the course colours. No photos and no copy of the course's hand artwork.
+
+| File | SHA-256 |
+|---|---|
+| `visible-hand/templates/assets/sample-coral-bar.svg` | `85bec8d8d8fcb6a5f0ae8d14ae3baa3ed25f0a68d1ffa327b65a0a2e40b021e2` |
+| `visible-hand/templates/assets/sample-navy-shapes.svg` | `8d9c25850606331358badae7f0ae14a492f07033ea4511179666ef1f25f4a8d9` |
+| `visible-hand/templates/assets/sample-peach-wedge.svg` | `a30d471092a6880e1990a4d490e4494104c19e912e8473698c10a8ce0017be60` |
+| `visible-hand/templates/assets/sample-quarter-blue.svg` | `8aaba4d5db71f2a8113f56df4f03a5db28eaf5c3b906312c8e9bc1168250984a` |
+| `visible-hand/templates/assets/sample-yellow-field.svg` | `1561058c30a1946b91f5f5140636b84b24e64e7dab355c5d7b484e3147d381ee` |
+
 ## Not included, and why
 
 | Item | Why |
@@ -102,7 +115,10 @@ Downloaded from the public course site. No redistribution licence has been suppl
 | The Brand Hub's PowerPoint, Keynote and Word templates | Brand material for Boncom staff; some document templates carry project details, names or costs. Only their theme colours and layouts were read. |
 | Staff photos, client work images, client logos, names and contact details (Brand Hub, boncom.com) | Not for a public repository. Templates use initials, sample names and abstract art. |
 | Andrew Bagley's portrait and course imagery (thevisiblehand.co) | Personal photo and course content; not cleared for redistribution. |
-| FAIRE Sprig | Commercial font. Named in `visible-hand/GUIDE.md`; Archivo stands in. |
+| Pragmatica (ParaType) | Commercial font used on the Radical Influence course cards. Named in `visible-hand/GUIDE.md`; Archivo stands in. |
+| FAIRE Sprig | Commercial font listed in the course platform's stylesheet. Not used. |
+| The Radical Influence card PDF, its halftone hand artwork and the photos in it | Course material owned by The Visible Hand. Only colour values and font names were read from it. |
+| Andrew Bagley's story and quotes from his About page | Not approved for reuse yet. The About and home templates hold sample text. |
 | Inter | Used for buttons on boncom.com but not a Boncom brand font. |
 | The Brand Hub font package link and the Style Guide's font archive link | Internal links; the same open fonts come from their public releases. |
 
