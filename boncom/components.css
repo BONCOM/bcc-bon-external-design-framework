@@ -231,6 +231,11 @@
   .art-bars { width: 38%; opacity: 0.5; }
   .page-header .art-bars { display: none; }
 }
+/* Where the bars show, the text column stops before them, so text never sits
+   on the gradient (it crossed it between about 900 and 1280px wide). */
+@media (min-width: 900px) {
+  .page-header > .art-bars ~ .page-header__inner { padding-right: calc(min(34%, 26rem) + var(--space-6)); }
+}
 
 /* ══ Sections and panels ════════════════════════════════════════════════ */
 .section { padding-block: var(--section-pad); }

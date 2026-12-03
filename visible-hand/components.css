@@ -231,6 +231,11 @@
   .art-bars { width: 38%; opacity: 0.5; }
   .page-header .art-bars { display: none; }
 }
+/* Where the bars show, the text column stops before them, so text never sits
+   on the gradient (it crossed it between about 900 and 1280px wide). */
+@media (min-width: 900px) {
+  .page-header > .art-bars ~ .page-header__inner { padding-right: calc(min(34%, 26rem) + var(--space-6)); }
+}
 
 /* ══ Sections and panels ════════════════════════════════════════════════ */
 .section { padding-block: var(--section-pad); }
@@ -1571,6 +1576,9 @@ p.label-box { max-width: 100%; }
   color: var(--heading-on-surface, var(--color-heading));
 }
 .stat-row .stat__value { color: var(--heading-on-surface, var(--color-heading)); }
+/* Full-width figures are wider than Boncom's condensed ones, so they scale down
+   sooner and stay inside two-up stat rows (72% overflowed its column at 900px). */
+.stat-row .stat__value { font-size: clamp(3rem, 1.5rem + 3.5vw, 6rem); }
 .stat-row .stat__label { font-family: var(--font-sans); font-stretch: 100%; text-transform: none; letter-spacing: 0; font-size: var(--fs-body); font-weight: var(--weight-body); color: var(--on-surface, var(--color-text)); }
 
 /* ══ Tables ═════════════════════════════════════════════════════════════ */
