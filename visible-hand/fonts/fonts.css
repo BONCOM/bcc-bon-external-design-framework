@@ -1,0 +1,39 @@
+/* The Visible Hand look (draft): font faces.
+   Archivo stands in for Pragmatica, the commercial (ParaType) face on the course
+   cards: Bold for titles, Condensed for labels (Archivo's width axis covers both).
+   Open Sans is the body face used on thevisiblehand.co. Both SIL Open Font
+   License 1.1; licence texts sit next to the files.
+   Sources and hashes: fonts.json and ../../SOURCES.md. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("archivo-variable-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("open-sans-variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("open-sans-variable-italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: swap;
+}

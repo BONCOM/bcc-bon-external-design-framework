@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample art: a yellow field with a blue quarter circle, a coral bar and a peach wedge</title>
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+  <rect x="440" width="1160" height="1000" fill="#FFED00"/>
+  <path d="M0 0H300A300 300 0 0 1 0 300Z" fill="#4180A8"/>
+  <rect x="0" y="560" width="440" height="240" fill="#F44744"/>
+  <rect x="440" y="560" width="96" height="240" fill="#F46800"/>
+  <path d="M1600 610V1000H1210Z" fill="#FDC8BE"/>
+</svg>

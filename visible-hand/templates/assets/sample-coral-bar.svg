@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample art: a translucent coral bar crossing a yellow block on white</title>
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+  <rect x="760" y="0" width="840" height="1000" fill="#FFED00"/>
+  <rect x="0" y="380" width="1100" height="250" fill="#F44744"/>
+  <rect x="760" y="380" width="340" height="250" fill="#F46800"/>
+  <path d="M1600 0V420A420 420 0 0 1 1180 0Z" fill="#4180A8"/>
+</svg>

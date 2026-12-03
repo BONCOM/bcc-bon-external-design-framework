@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · The Visible Hand look (draft)</title>
+<meta name="description" content="Every component in The Visible Hand look, with the markup to copy. Draft, to confirm with Andrew Bagley.">
+<link rel="icon" href="logos/vh-square-mark-transparent-256.png" type="image/png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Gallery-only layout. Pages never need these rules. */
+  .g-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-9) var(--space-11); }
+  @media (min-width: 1100px) {
+    .g-layout { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-9); }
+    .g-toc { position: sticky; top: 6rem; align-self: start; max-height: calc(100vh - 7rem); overflow: auto; }
+  }
+  .g-toc .eyebrow { margin-bottom: var(--space-3); }
+  .g-toc .toc a { font-size: var(--fs-small); padding-block: 0.4rem; }
+  .g-section { padding-bottom: var(--space-10); scroll-margin-top: 6rem; }
+  .g-section + .g-section { padding-top: var(--space-8); border-top: var(--rule-w) solid var(--color-heading); }
+  .g-section > h2 { font-size: var(--fs-h2); }
+  .g-section > .lede { margin-top: var(--space-4); }
+  .g-section > .g-sub { margin-top: var(--space-8); font-family: var(--font-condensed); font-stretch: var(--label-stretch); font-size: 1rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--color-heading); }
+  .demo-item { min-width: 0; }
+  .grid > .demo-item > .demo { height: calc(100% - 2.5rem); }
+  .demo { margin-top: var(--space-4); padding: clamp(1rem, 0.6rem + 1.6vw, 2rem); border: var(--line-w) solid var(--color-line); border-radius: var(--radius-md); background: var(--surface, var(--color-bg)); min-width: 0; }
+  .demo--flush { padding: 0; overflow: hidden; }
+  .demo--soft { background: var(--color-surface-soft); }
+  .demo[class*="surface-"] { border-color: transparent; }
+  .demo-code { margin-top: var(--space-2); }
+  .demo-code summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; font-size: var(--fs-label); font-weight: var(--weight-strong); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+  .demo-code summary:hover { color: var(--color-text); }
+  .demo-code pre { margin-top: var(--space-2); max-height: 26rem; overflow: auto; padding: var(--space-4); background: var(--theme-dark-1); color: #F3F3F3; border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.55; tab-size: 2; }
+  .demo-code pre code { white-space: pre; }
+  .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+  .swatch { display: grid; border-radius: var(--radius-md); overflow: hidden; border: var(--line-w) solid var(--color-line); }
+  .swatch__chip { min-height: 6.5rem; padding: var(--space-3); display: flex; align-items: flex-end; font-weight: var(--weight-heading); font-size: var(--fs-ui); }
+  .swatch__meta { padding: var(--space-3); font-size: var(--fs-small); line-height: 1.45; }
+  .swatch__meta code { font-family: var(--font-mono); font-size: 0.8125rem; }
+  .swatch__meta span { display: block; color: var(--color-text-muted); }
+  .type-row { display: grid; gap: var(--space-2) var(--space-6); padding-block: var(--space-5); border-bottom: var(--line-w) solid var(--color-line); }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } }
+  .type-row__meta { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .surface-grid { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .surface-grid > div { padding: var(--space-5); border-radius: var(--radius-md); display: grid; gap: var(--space-3); align-content: start; min-height: 11rem; }
+  .surface-grid .surface-white { box-shadow: inset 0 0 0 1px var(--color-line); }
+  .surface-grid code { font-family: var(--font-mono); font-size: 0.8125rem; }
+  .surface-grid small { font-size: var(--fs-small); color: var(--on-surface-muted); }
+  .surface-grid .btn { justify-self: start; }
+  .row-gap { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .shape-box { position: relative; isolation: isolate; min-height: 18rem; }
+</style>
+<script src="charts.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- The Visible Hand look, DRAFT. Every value still needs Andrew Bagley's
+     sign-off: see GUIDE.md. All names, numbers and quotes are SAMPLE content. -->
+
+<header class="site-header surface-white">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img data-brand-logo src="logos/vh-square-mark-transparent-256.png" alt="The Visible Hand" width="256" height="256">
+      <span class="brand__name">Components</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Gallery">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="#colour">Foundations</a></li>
+        <li><a href="#header">Page parts</a></li>
+        <li><a href="#stats">Data</a></li>
+        <li><a href="#callouts">Content</a></li>
+        <li><a href="#tabs">Interaction</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-yellow" id="top">
+    <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="label-box">Draft look</p>
+      <p class="eyebrow"><span data-brand-name>The Visible Hand</span> look · version 0.1.0</p>
+      <h1 class="page-header__title display">Components.</h1>
+      <p class="lede">Every part a page needs, in the course's colours and type. Copy the markup under each example, then swap in your own words and numbers. Draft until Andrew Bagley confirms it.</p>
+      <dl class="page-header__meta">
+        <div><dt>Type</dt><dd>Archivo, Open Sans (stand-ins)</dd></div>
+        <div><dt>Colours</dt><dd>thevisiblehand.co and course posters</dd></div>
+        <div><dt>Files</dt><dd>tokens.css · base.css · components.css</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap g-layout">
+    <nav class="g-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol class="toc">
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#surfaces">Surfaces</a></li>
+        <li><a href="#header">Header and nav</a></li>
+        <li><a href="#hero">Hero and page header</a></li>
+        <li><a href="#shapes">Label box and shapes</a></li>
+        <li><a href="#sections">Sections</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#stats">KPI tiles</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#charts">Charts</a></li>
+        <li><a href="#callouts">Callouts and quotes</a></li>
+        <li><a href="#buttons">Buttons and links</a></li>
+        <li><a href="#tags">Tags and badges</a></li>
+        <li><a href="#tabs">Tabs</a></li>
+        <li><a href="#filters">Filters</a></li>
+        <li><a href="#timeline">Timeline and steps</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#media">Image with caption</a></li>
+        <li><a href="#empty">Empty state</a></li>
+        <li><a href="#footer">Footer</a></li>
+      </ol>
+    </nav>
+
+    <div class="g-main">
+
+      <!-- ═════ Colour ═════ -->
+      <section class="g-section" id="colour" aria-labelledby="colour-h">
+        <h2 id="colour-h">Colour.</h2>
+        <p class="lede">White pages, navy headings and gray text carry most of it, as on the course site. Yellow, blue, peach and coral are the poster colours: big fields and shapes, never small text.</p>
+
+        <p class="g-sub">From the site and the posters</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background:#161E2A;color:#fff">Navy</div><div class="swatch__meta"><code>#161E2A</code><span>Headings, dark bands. 16.8:1 on white. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#595959;color:#fff">Gray</div><div class="swatch__meta"><code>#595959</code><span>Body text. 7.0:1 on white. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#fff">White</div><div class="swatch__meta"><code>#FFFFFF</code><span>Page background. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#EFEDE9">Off-white</div><div class="swatch__meta"><code>#EFEDE9</code><span>About header and footer, quiet bands. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#343332;color:#fff">Charcoal</div><div class="swatch__meta"><code>#343332</code><span>Home footer. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#FFED00;color:#000">Yellow</div><div class="swatch__meta"><code>#FFED00</code><span>Poster fields, CTA band. Fills only: 1.2:1 on white. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#4180A8;color:#000">Blue</div><div class="swatch__meta"><code>#4180A8</code><span>Quarter circles, big shapes. 4.3:1 with white, so not for buttons. Site CSS.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#FDC8BE;color:#161E2A">Peach</div><div class="swatch__meta"><code>#FDC8BE</code><span>Poster wedges, warm bands. Exact fill on the course cards.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#F44744;color:#161E2A">Coral</div><div class="swatch__meta"><code>#F44744</code><span>The bar across the hand. Exact fill on the course cards.</span></div></div>
+        </div>
+        <p class="g-sub">Made for this look (not on the site)</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background:#2F7097;color:#fff">Deep blue</div><div class="swatch__meta"><code>#2F7097</code><span>Buttons and links. Same hue as Blue, 5.4:1 with white.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#174763;color:#fff">Darker blue</div><div class="swatch__meta"><code>#174763</code><span>Visited links, button hover. 9.9:1 on white.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#C3DBEC;color:#161E2A">Blue tint</div><div class="swatch__meta"><code>#C3DBEC</code><span>Soft bands, "good" status. Navy text 11.7:1.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#FDE0E0;color:#161E2A">Coral wash</div><div class="swatch__meta"><code>#FDE0E0</code><span>"Behind" status background only.</span></div></div>
+        </div>
+
+        <p class="g-sub">Chart colours, in order</p>
+        <p class="small muted">The brand colours are too pale (yellow, peach, coral) or too gray (blue) to read as thin lines on white, so the chart set keeps their hues where it can and adds steps that pass. Always use them in this order. Checked for colour-blind separation and 3:1 on white. Yellow is never a chart colour on white.</p>
+        <div class="swatches" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,7rem),1fr))">
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-1);color:#fff">1</div><div class="swatch__meta"><code>Blue</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-2);color:#000">2</div><div class="swatch__meta"><code>Coral</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-3);color:#000">3</div><div class="swatch__meta"><code>Teal</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-4);color:#000">4</div><div class="swatch__meta"><code>Ochre</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-5);color:#fff">5</div><div class="swatch__meta"><code>Violet</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-6);color:#000">6</div><div class="swatch__meta"><code>Green</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-7);color:#000">7</div><div class="swatch__meta"><code>Pink</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-8);color:#fff">8</div><div class="swatch__meta"><code>Rust</code></div></div>
+        </div>
+      </section>
+
+      <!-- ═════ Type ═════ -->
+      <section class="g-section" id="type" aria-labelledby="type-h">
+        <h2 id="type-h">Type.</h2>
+        <p class="lede">Heavy, tight capitals for poster titles, heavy mixed case for headings, and a plain open sans for reading. Archivo and Open Sans are stand-ins until the brand fonts are confirmed.</p>
+        <div class="type-row"><div class="type-row__meta">Display · <code>.display</code><br>Archivo Black-weight caps</div><p class="display title-lg" style="max-width:none">My story.</p></div>
+        <div class="type-row"><div class="type-row__meta">Headline · <code>.headline</code><br>Archivo Extra Bold</div><p class="headline" style="font-size:var(--fs-h3);max-width:none">Facts don't change behavior.</p></div>
+        <div class="type-row"><div class="type-row__meta">h3 · Archivo Extra Bold</div><h3 style="margin:0">Homework and quizzes</h3></div>
+        <div class="type-row"><div class="type-row__meta">h4 · Archivo Bold</div><h4 style="margin:0">What learners said after module four</h4></div>
+        <div class="type-row"><div class="type-row__meta">Lede · <code>.lede</code><br>Open Sans</div><p class="lede">Eight modules on why people do what they do, and how to design campaigns that help them do something better.</p></div>
+        <div class="type-row"><div class="type-row__meta">Body · Open Sans 400</div><p>Open Sans is the body face, as on the course site. Use bold for emphasis, <strong>like this</strong>, and links look <a href="#type">like this</a>.</p></div>
+        <div class="type-row"><div class="type-row__meta">Eyebrow · <code>.eyebrow</code><br>Archivo, narrow caps</div><p class="eyebrow">Module 1 · My story</p></div>
+        <div class="type-row"><div class="type-row__meta">Label box · <code>.label-box</code></div><p><span class="label-box">Radical Influence</span></p></div>
+        <div class="type-row"><div class="type-row__meta">Highlighter · <code>.hl</code><br>One word per heading</div><p class="headline" style="font-size:var(--fs-h3);max-width:none">Learn it. <span class="hl">Use it.</span></p></div>
+        <div class="type-row"><div class="type-row__meta">Subhead · <code>.serif</code><br>Heavy italic (no serif here)</div><p class="serif" style="font-size:var(--fs-h3)">Where the methods in this course come from.</p></div>
+      </section>
+
+      <!-- ═════ Surfaces ═════ -->
+      <section class="g-section" id="surfaces" aria-labelledby="surfaces-h">
+        <h2 id="surfaces-h">Surfaces.</h2>
+        <p class="lede">Put a surface class on any section, panel or card. Text, links, lines, buttons, the highlighter, focus rings and chart colours inside it all switch to pass contrast. The shared names from the Boncom look still work and map onto these.</p>
+        <div class="surface-grid">
+          <div class="surface-white"><code>.surface-white</code><p class="headline">Default.</p><small>Also <code>.surface-gray</code> → off-white</small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-offwhite"><code>.surface-offwhite</code><p class="headline">Quiet <span class="hl">band.</span></p><small>Header, footer, essay band</small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-yellow"><code>.surface-yellow</code><p class="headline">Poster field.</p><small>Also <code>.surface-red</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-navy"><code>.surface-navy</code><p class="headline"><span class="hl">Dark</span> band.</p><small>Also <code>.surface-black</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-charcoal"><code>.surface-charcoal</code><p class="headline">Footer band.</p><small>Also <code>.surface-deep-plum</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-blue"><code>.surface-blue</code><p class="headline">Feature band.</p><small>Also <code>.surface-plum</code>, <code>.surface-forest</code>. Not for charts.</small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-blue-tint"><code>.surface-blue-tint</code><p class="headline">Soft band.</p><small>Also <code>.surface-teal</code>, <code>.surface-teal-tint</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-peach"><code>.surface-peach</code><p class="headline">Warm band.</p><small>Also <code>.surface-forest-tint</code>, <code>.surface-pink-tint</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-coral"><code>.surface-coral</code><p class="headline">Energy.</p><small>Also <code>.surface-pink</code></small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-gradient"><code>.surface-gradient</code><p class="headline">Navy into <span class="hl">blue.</span></p><small>Rare moments only</small><a class="btn btn--sm" href="#surfaces">Button</a></div>
+        </div>
+      </section>
+
+      <!-- ═════ Header and nav ═════ -->
+      <section class="g-section" id="header" aria-labelledby="header-h">
+        <h2 id="header-h">Header and nav.</h2>
+        <p class="lede">The home pattern: a white bar with the square mark on the left and plain links on the right; the current page gets the yellow highlighter. On phones the links fold behind a Menu button (needs <code>ui.js</code>).</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="site-header surface-white" style="position:relative">
+            <div class="wrap site-header__inner">
+              <a class="brand" href="#header">
+                <img data-brand-logo src="logos/vh-square-mark-transparent-256.png" alt="The Visible Hand" width="256" height="256">
+                <span class="brand__name">Cohort dashboard</span>
+              </a>
+              <nav class="site-nav" data-nav aria-label="Main">
+                <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+                <ul class="site-nav__list">
+                  <li><a href="#header" aria-current="page">Overview</a></li>
+                  <li><a href="#header">Progress</a></li>
+                  <li><a href="#header">Modules</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+        </div>
+        <p class="g-sub">With the hand wordmark, on off-white</p>
+        <p class="small muted">The About and Contact pattern. The wordmark file has an off-white background baked in, so it only goes on <code>.surface-offwhite</code>.</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="site-header site-header--wordmark surface-offwhite">
+            <div class="wrap site-header__inner">
+              <a class="brand" href="#header">
+                <img data-brand-logo src="logos/vh-wordmark-hand-600.png" alt="The Visible Hand" width="600" height="290">
+              </a>
+              <nav class="site-nav" data-nav aria-label="Main, wordmark">
+                <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+                <ul class="site-nav__list">
+                  <li><a href="#header">Course</a></li>
+                  <li><a href="#header" aria-current="page">About</a></li>
+                  <li><a href="#header">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- ═════ Hero and page header ═════ -->
+      <section class="g-section" id="hero" aria-labelledby="hero-h">
+        <h2 id="hero-h">Hero and page header.</h2>
+        <p class="lede">The poster hero opens a site or one-pager: a yellow field, the label box and huge black capitals, with a white strip on the left carrying the blue quarter circle and the coral bar. The page header opens a dashboard or report.</p>
+        <p class="g-sub">Poster hero</p>
+        <div class="demo demo--flush" data-demo>
+          <section class="hero hero--poster surface-yellow" aria-labelledby="hero-demo-title">
+            <div class="vh-shapes" aria-hidden="true"><span class="vh-shapes__circle"></span><span class="vh-shapes__bar"></span><span class="vh-shapes__wedge"></span></div>
+            <div class="wrap hero__inner">
+              <p class="label-box">Radical Influence</p>
+              <p class="eyebrow">Module 1</p>
+              <h2 class="hero__title display" id="hero-demo-title">My story.</h2>
+              <p class="lede">Why behavior change, and how to get the most from the course.</p>
+              <div class="cluster"><a class="btn btn--lg btn--arrow" href="#hero">Start module one</a></div>
+            </div>
+          </section>
+        </div>
+        <p class="g-sub">Hero with a circle off the edge</p>
+        <div class="demo demo--flush" data-demo>
+          <section class="hero hero--short hero--edge surface-white" aria-labelledby="hero-edge-title">
+            <div class="vh-shapes vh-shapes--edge" aria-hidden="true"><span class="vh-shapes__circle"></span><span class="vh-shapes__wedge"></span></div>
+            <div class="wrap wrap--text hero__inner">
+              <p class="eyebrow">About</p>
+              <h2 class="hero__title headline" id="hero-edge-title" style="font-size:var(--fs-title)">Andrew Bagley's <span class="hl">story.</span></h2>
+              <p class="serif" style="font-size:var(--fs-h3);margin-top:var(--space-5)">Where the methods in this course come from.</p>
+            </div>
+          </section>
+        </div>
+        <p class="g-sub">Page header</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="page-header surface-yellow">
+            <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+            <div class="page-header__inner">
+              <p class="label-box">Radical Influence</p>
+              <p class="eyebrow">Cohort 4 · <span class="sample-tag">Sample data</span></p>
+              <h2 class="page-header__title display">Cohort pulse.</h2>
+              <p class="lede">Week 12 of 12. Most learners are through module six.</p>
+              <dl class="page-header__meta">
+                <div><dt>Cohort</dt><dd>Spring 2026</dd></div>
+                <div><dt>Learners</dt><dd>312</dd></div>
+                <div><dt>Updated</dt><dd>27 May 2026</dd></div>
+              </dl>
+            </div>
+          </header>
+        </div>
+        <p class="g-sub">Page header, quiet</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="page-header surface-offwhite">
+            <div class="art-bars art-bars--plum" aria-hidden="true"><span></span><span></span></div>
+            <div class="page-header__inner">
+              <p class="label-box label-box--blue">Learner survey</p>
+              <h2 class="page-header__title headline" style="font-size:var(--fs-title)">What learners <span class="hl">told us.</span></h2>
+              <p class="lede">Results from the end-of-course survey, cohort 4.</p>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- ═════ Label box and shapes ═════ -->
+      <section class="g-section" id="shapes" aria-labelledby="shapes-h">
+        <h2 id="shapes-h">Label box and shapes.</h2>
+        <p class="lede">Two pieces from the course posters. The label box is the black "RADICAL INFLUENCE" block: one per view, above a title. The shapes are flat and decorative: a blue quarter circle, a peach wedge, a yellow block and a see-through coral bar that turns orange where it crosses yellow.</p>
+        <p class="g-sub">Label box</p>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <span class="label-box">Radical Influence</span>
+            <span class="label-box label-box--blue">Learner survey</span>
+            <span class="label-box label-box--sm">Module 3</span>
+            <span class="label-box label-box--wide">Group places</span>
+          </div>
+        </div>
+        <div class="demo surface-navy" data-demo>
+          <div class="row-gap">
+            <span class="label-box">How it works</span>
+            <span class="label-box label-box--sm">Turns white on dark bands</span>
+          </div>
+        </div>
+        <p class="g-sub">Shapes</p>
+        <p class="small muted">Put <code>.vh-shapes</code> first inside a band; the band becomes the frame. Always <code>aria-hidden</code>. Keep text clear of them: two or three shapes per band at most. The coral bar sits under the other shapes and only tints the band, so it turns orange on yellow.</p>
+        <div class="grid grid--2">
+          <div class="demo demo--flush" data-demo>
+            <div class="shape-box surface-white">
+              <div class="vh-shapes" aria-hidden="true" style="--circle-size:10rem"><span class="vh-shapes__circle"></span><span class="vh-shapes__bar"></span><span class="vh-shapes__wedge"></span><span class="vh-shapes__block"></span></div>
+            </div>
+          </div>
+          <div class="demo demo--flush" data-demo>
+            <div class="shape-box surface-yellow">
+              <div class="vh-shapes vh-shapes--alt" aria-hidden="true" style="--circle-size:12rem"><span class="vh-shapes__circle"></span><span class="vh-shapes__wedge"></span><span class="vh-shapes__block"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Sections ═════ -->
+      <section class="g-section" id="sections" aria-labelledby="sections-h">
+        <h2 id="sections-h">Sections.</h2>
+        <p class="lede">A section heading, an inset band, the label-and-text module and the numbered list rows.</p>
+        <p class="g-sub">Section heading, split</p>
+        <div class="demo" data-demo>
+          <div class="section__head section__head--split">
+            <div>
+              <p class="eyebrow">01 · Overview</p>
+              <h2 class="title-lg">Where the <span class="hl">cohort is.</span></h2>
+            </div>
+            <p class="lede">Most learners are through module six, and quiz scores are up on the last cohort.</p>
+          </div>
+        </div>
+        <p class="g-sub">Label and text module</p>
+        <div class="demo" data-demo>
+          <div class="module">
+            <h3 class="label">The problem</h3>
+            <div class="module__body"><p>Most campaigns tell people what they should know. People already know. They still don't act.</p></div>
+          </div>
+          <div class="module">
+            <h3 class="label">The shift</h3>
+            <div class="module__body"><p>Design for what people actually do: the barrier, the moment, the easiest next step.</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Numbered list rows</p>
+        <div class="demo" data-demo>
+          <ol class="index-list">
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">01</span><span class="index-list__title">My story<span class="index-list__meta">Why behavior change, and how this course works</span></span></a></li>
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">02</span><span class="index-list__title">How decisions get made<span class="index-list__meta">Habits, shortcuts and the moment of choice</span></span></a></li>
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">03</span><span class="index-list__title">Barriers and benefits<span class="index-list__meta">Find what stops people, then what would move them</span></span></a></li>
+          </ol>
+        </div>
+        <p class="g-sub">Inset band</p>
+        <div class="demo demo--flush" data-demo>
+          <div class="panel surface-blue-tint" style="margin:var(--space-3)">
+            <p class="eyebrow">Next step</p>
+            <p class="headline" style="font-size:var(--fs-h3);margin-top:var(--space-3)">Bring one live brief to the working session.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Cards ═════ -->
+      <section class="g-section" id="cards" aria-labelledby="cards-h">
+        <h2 id="cards-h">Cards.</h2>
+        <p class="lede">White cards with 4px corners and a soft shadow, as on the course site. The whole card is the link. Use a surface class for a coloured card, and <code>.card__stat</code> for a big number when a card has no image.</p>
+        <div class="demo demo--soft" data-demo>
+          <div class="grid grid--3">
+            <article class="card card--link">
+              <div class="card__media"><img src="templates/assets/sample-yellow-field.svg" alt="Sample art: yellow field, blue quarter circle and coral bar" width="1600" height="1000"></div>
+              <p class="card__eyebrow">Module 1 · 3 lessons</p>
+              <h3 class="card__title"><a class="card__link" href="#cards">My story</a></h3>
+              <p class="card__body">Why behavior change, and how to get the most from the course.</p>
+              <div class="card__foot cluster"><span class="tag tag--yellow">Foundations</span><span class="tag">Homework</span></div>
+            </article>
+            <article class="card card--link">
+              <div class="card__media"><img src="templates/assets/sample-peach-wedge.svg" alt="Sample art: peach field cut by an off-white diagonal" width="1600" height="1000"></div>
+              <p class="card__eyebrow">Module 4 · 4 lessons</p>
+              <h3 class="card__title"><a class="card__link" href="#cards">Nudges and defaults</a></h3>
+              <p class="card__body">Make the better choice the easier one, and do it ethically.</p>
+              <div class="card__foot cluster"><span class="tag tag--blue">Tools</span><span class="tag">Quiz</span></div>
+            </article>
+            <article class="card surface-navy">
+              <p class="card__stat">26</p>
+              <p class="card__eyebrow">Lessons</p>
+              <h3 class="card__title">Short videos, real campaigns</h3>
+              <p class="card__body">Each principle shown in a campaign that changed what people did.</p>
+              <div class="card__foot"><a class="link-arrow" href="#cards">See the modules</a></div>
+            </article>
+          </div>
+        </div>
+        <p class="g-sub">Feature tile</p>
+        <div class="demo" data-demo>
+          <article class="feature">
+            <div class="feature__media"><img src="templates/assets/sample-navy-shapes.svg" alt="Sample art: navy field with yellow, blue and peach shapes" width="1600" height="1000"></div>
+            <div class="feature__body">
+              <p class="eyebrow">Working sessions</p>
+              <h3 class="card__title" style="font-size:var(--fs-h3)">Work on your own brief</h3>
+              <p class="muted">Live sessions where you bring a real problem and leave with a plan to test.</p>
+              <a class="link-arrow" href="#cards">How sessions work</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════ KPI tiles ═════ -->
+      <section class="g-section" id="stats" aria-labelledby="stats-h">
+        <h2 id="stats-h">KPI tiles.</h2>
+        <p class="lede">One number, what it measures, and how it moved. A yellow edge marks each tile. The arrow shape and the words say up or down; colour only adds to it. Say which way is good.</p>
+        <div class="demo demo--soft" data-demo>
+          <div class="grid grid--4">
+            <div class="stat">
+              <p class="stat__label">Learners enrolled</p>
+              <p class="stat__value">312</p>
+              <span class="spark" data-values="180,205,230,251,270,296,312" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-up is-good">+18%</span><span class="stat__note">vs cohort 3</span></div>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Average completion</p>
+              <p class="stat__value">64<span class="stat__unit">%</span></p>
+              <span class="spark" data-values="22,31,38,45,52,58,64" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-up is-good">+6 pts</span><span class="stat__note">vs cohort 3</span></div>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Quiz average</p>
+              <p class="stat__value">82<span class="stat__unit">%</span></p>
+              <span class="spark" data-values="86,85,83,84,82,83,82" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-down is-bad">−2 pts</span><span class="stat__note">vs first four weeks</span></div>
+            </div>
+            <div class="stat surface-navy">
+              <p class="stat__label">Session attendance</p>
+              <p class="stat__value">71<span class="stat__unit">%</span></p>
+              <span class="spark" data-values="74,70,72,69,71,70,71" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-flat">On plan</span><span class="stat__note">goal 70%</span></div>
+            </div>
+          </div>
+          <p class="small" style="margin-top:var(--space-4)"><span class="sample-tag">Sample data</span></p>
+        </div>
+        <p class="g-sub">Big numbers on a band</p>
+        <div class="demo surface-navy" data-demo>
+          <div class="stat-row">
+            <div><p class="stat__value">8</p><p class="stat__label">modules</p></div>
+            <div><p class="stat__value">26</p><p class="stat__label">short video lessons</p></div>
+            <div><p class="stat__value">50</p><p class="stat__label">behavior-change principles</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Meter</p>
+        <div class="demo" data-demo>
+          <div class="stack">
+            <div class="meter"><div class="meter__top"><span>Cohort through the course</span><strong>64%</strong></div><span class="meter__track"><span class="meter__fill" style="--value:64%"></span></span></div>
+            <div class="meter"><div class="meter__top"><span>Survey responses</span><strong>204 of 312</strong></div><span class="meter__track"><span class="meter__fill" style="--value:65%;--meter-fill:var(--chart-3)"></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Tables ═════ -->
+      <section class="g-section" id="tables" aria-labelledby="tables-h">
+        <h2 id="tables-h">Tables.</h2>
+        <p class="lede">Numbers line up on the right in tabular figures. Wide tables scroll inside their frame on phones, never the page.</p>
+        <div class="demo" data-demo>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Module progress, sample data">
+            <table class="table">
+              <caption>Module progress, cohort 4 · <span class="sample-tag">Sample data</span></caption>
+              <thead><tr><th scope="col">Module</th><th scope="col" class="num">Started</th><th scope="col" class="num">Finished</th><th scope="col" class="num">Quiz</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1 · My story</th><td class="num">309</td><td class="num">291</td><td class="num">91%</td><td><span class="badge badge--good">On track</span></td></tr>
+                <tr><th scope="row">4 · Nudges and defaults</th><td class="num">281</td><td class="num">214</td><td class="num">79%</td><td><span class="badge badge--good">On track</span></td></tr>
+                <tr><th scope="row">6 · Framing and messengers</th><td class="num">248</td><td class="num">156</td><td class="num">76%</td><td><span class="badge badge--warn">Watch</span></td></tr>
+                <tr><th scope="row">7 · Commitment</th><td class="num">214</td><td class="num">128</td><td class="num">74%</td><td><span class="badge badge--bad">Behind</span></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">All modules</th><td class="num">1,052</td><td class="num">789</td><td class="num">80%</td><td></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <p class="g-sub">Coloured headers, in poster order</p>
+        <div class="demo" data-demo>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Course by week, sample">
+            <table class="table table--deck table--compact">
+              <thead><tr><th scope="col">Learn</th><th scope="col">Apply</th><th scope="col">Check</th><th scope="col">Workshop</th><th scope="col">Test</th></tr></thead>
+              <tbody>
+                <tr><td>Short lessons</td><td>Homework</td><td>Module quiz</td><td>Live brief</td><td>One small test</td></tr>
+                <tr><td>Weeks 1–8</td><td>Every module</td><td>Every module</td><td>Weeks 4, 8, 12</td><td>After week 12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Charts ═════ -->
+      <section class="g-section" id="charts" aria-labelledby="charts-h">
+        <h2 id="charts-h">Charts.</h2>
+        <p class="lede">Write the numbers as a table inside a figure and <code>charts.js</code> draws the chart. The table stays for screen readers and behind "Show data". Put charts on white or in white cards; on navy and charcoal they switch to a lifted set.</p>
+        <div class="grid grid--2">
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="column" data-format="percent" data-y-max="100">
+              <figcaption><span class="chart-title">Quiz average by module</span><span class="chart-sub">Sample data · first attempt</span></figcaption>
+              <table>
+                <thead><tr><th>Module</th><th>Cohort 4</th><th>Cohort 3</th></tr></thead>
+                <tbody>
+                  <tr><th>M1</th><td>91</td><td>88</td></tr>
+                  <tr><th>M2</th><td>84</td><td>80</td></tr>
+                  <tr><th>M3</th><td>82</td><td>79</td></tr>
+                  <tr><th>M4</th><td>79</td><td>74</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="line" data-format="number" data-y-min="0">
+              <figcaption><span class="chart-title">Active learners by week</span><span class="chart-sub">Sample data</span></figcaption>
+              <table>
+                <thead><tr><th>Week</th><th>Cohort 4</th><th>Cohort 3</th></tr></thead>
+                <tbody>
+                  <tr><th>W1</th><td>162</td><td>138</td></tr>
+                  <tr><th>W2</th><td>201</td><td>160</td></tr>
+                  <tr><th>W3</th><td>224</td><td>172</td></tr>
+                  <tr><th>W4</th><td>232</td><td>180</td></tr>
+                  <tr><th>W5</th><td>238</td><td>184</td></tr>
+                  <tr><th>W6</th><td>229</td><td>176</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="bar" data-format="percent">
+              <figcaption><span class="chart-title">Most useful part of the course</span><span class="chart-sub">Sample data · survey, n = 204</span></figcaption>
+              <table>
+                <thead><tr><th>Part</th><th>Share</th></tr></thead>
+                <tbody>
+                  <tr><th>Working sessions</th><td>41</td></tr>
+                  <tr><th>Video lessons</th><td>29</td></tr>
+                  <tr><th>Homework</th><td>19</td></tr>
+                  <tr><th>Quizzes</th><td>11</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="stacked-column" data-format="number">
+              <figcaption><span class="chart-title">Learner hours by part</span><span class="chart-sub">Sample data · hours</span></figcaption>
+              <table>
+                <thead><tr><th>Part</th><th>Lessons</th><th>Homework</th><th>Sessions</th></tr></thead>
+                <tbody>
+                  <tr><th>Foundations</th><td>620</td><td>410</td><td>180</td></tr>
+                  <tr><th>Tools</th><td>740</td><td>520</td><td>260</td></tr>
+                  <tr><th>Practice</th><td>560</td><td>380</td><td>310</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+        <p class="g-sub">Share of a whole, and a chart on navy</p>
+        <div class="grid grid--2">
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="segmented" data-format="percent">
+              <figcaption><span class="chart-title">Where learning time goes</span><span class="chart-sub">Sample data</span></figcaption>
+              <table>
+                <thead><tr><th>Part</th><th>Share</th></tr></thead>
+                <tbody>
+                  <tr><th>Video lessons</th><td>46</td></tr>
+                  <tr><th>Homework</th><td>29</td></tr>
+                  <tr><th>Working sessions</th><td>15</td></tr>
+                  <tr><th>Quizzes</th><td>10</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo surface-navy" data-demo>
+            <figure class="chart" data-chart="area" data-format="number">
+              <figcaption><span class="chart-title">Lessons watched per day</span><span class="chart-sub">Sample data</span></figcaption>
+              <table>
+                <thead><tr><th>Day</th><th>Lessons</th></tr></thead>
+                <tbody>
+                  <tr><th>Mon</th><td>182</td></tr><tr><th>Tue</th><td>214</td></tr><tr><th>Wed</th><td>231</td></tr>
+                  <tr><th>Thu</th><td>205</td></tr><tr><th>Fri</th><td>168</td></tr><tr><th>Sat</th><td>96</td></tr><tr><th>Sun</th><td>121</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Callouts and quotes ═════ -->
+      <section class="g-section" id="callouts" aria-labelledby="callouts-h">
+        <h2 id="callouts-h">Callouts and quotes.</h2>
+        <p class="lede">Callouts flag something the reader must not miss. Each kind has its own shape as well as colour. Quotes are in Open Sans italic, as on the site's testimonials, and are for real words from real people.</p>
+        <div class="demo" data-demo>
+          <div class="stack">
+            <div class="callout"><p class="callout__title">Note</p><p>Figures cover weeks 1 to 12 and leave out learners who joined late.</p></div>
+            <div class="callout callout--good"><p class="callout__title">On track</p><p>Completion passed cohort 3 in week 9.</p></div>
+            <div class="callout callout--warn"><p class="callout__title">Watch</p><p>Homework submissions dip between modules four and six.</p></div>
+            <div class="callout callout--bad"><p class="callout__title">Behind</p><p>Only 60% of learners who start module seven finish it.</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Testimonial cards</p>
+        <div class="demo surface-peach" data-demo>
+          <div class="grid grid--2 grid--loose">
+            <figure class="quote quote--tilt surface-white">
+              <blockquote><p>I stopped writing messages about what people should know and started designing for what they actually do.</p></blockquote>
+              <figcaption><span class="avatar avatar--sm" aria-hidden="true">JM</span><span><span class="quote__name">Jordan Miles</span><span class="quote__role">Sample · Nonprofit marketer</span></span></figcaption>
+            </figure>
+            <figure class="quote quote--tilt quote--tilt-right surface-navy">
+              <blockquote><p>The working sessions were where it clicked.</p></blockquote>
+              <figcaption><span class="avatar avatar--sm avatar--pink" aria-hidden="true">AR</span><span><span class="quote__name">Avery Ruiz</span><span class="quote__role">Sample · Public health lead</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="g-sub">Pull quote</p>
+        <div class="demo surface-offwhite" data-demo>
+          <blockquote class="pull-quote">
+            <p>People don't need more facts. They need <em>one easy thing</em> to do.</p>
+            <cite>Sample quote</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ═════ Buttons and links ═════ -->
+      <section class="g-section" id="buttons" aria-labelledby="buttons-h">
+        <h2 id="buttons-h">Buttons and links.</h2>
+        <p class="lede">Sentence case, bold Open Sans, 4px corners and 50px tall, like the site's buttons. On white they are deep blue, a darker step of the site blue that passes with white text. One main button per view.</p>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <a class="btn btn--arrow" href="#buttons">Enroll now</a>
+            <a class="btn btn--secondary" href="#buttons">Bringing a team?</a>
+            <a class="btn btn--quiet btn--out" href="#buttons">Watch the trailer</a>
+            <button class="btn btn--sm" type="button">Small</button>
+            <a class="btn btn--lg" href="#buttons">Large</a>
+            <button class="btn" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+        <div class="demo surface-navy" data-demo>
+          <div class="row-gap">
+            <a class="btn btn--arrow" href="#buttons">Enroll now</a>
+            <a class="btn btn--secondary" href="#buttons">Bringing a team?</a>
+            <a class="link-arrow" href="#buttons">Andrew's story</a>
+          </div>
+        </div>
+        <div class="demo surface-blue" data-demo>
+          <div class="row-gap">
+            <a class="btn btn--arrow" href="#buttons">Enroll now</a>
+            <a class="btn btn--secondary" href="#buttons">Bringing a team?</a>
+          </div>
+        </div>
+        <p class="g-sub">Call-to-action band</p>
+        <div class="demo demo--flush" data-demo>
+          <section class="section surface-yellow cta" aria-labelledby="cta-demo-h">
+            <div class="vh-shapes vh-shapes--alt" aria-hidden="true"><span class="vh-shapes__circle"></span><span class="vh-shapes__wedge"></span></div>
+            <div class="wrap">
+              <p class="label-box">Radical Influence</p>
+              <h2 class="cta__title display" id="cta-demo-h" style="margin-top:var(--space-6)">Ready to learn?</h2>
+              <p class="cta__deck">Join on your own, or bring your whole team.</p>
+              <a class="btn btn--lg btn--arrow" href="#buttons">See the course</a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ═════ Tags and badges ═════ -->
+      <section class="g-section" id="tags" aria-labelledby="tags-h">
+        <h2 id="tags-h">Tags and badges.</h2>
+        <p class="lede">Tags name a topic. Badges show a status, and each status has its own shape: circle for good, diamond for watch, square for behind, ring for info. The site has no green, so good is blue.</p>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <span class="tag">General</span>
+            <span class="tag tag--yellow">Foundations</span>
+            <span class="tag tag--blue">Tools</span>
+            <span class="tag tag--blue-tint">Quiz</span>
+            <span class="tag tag--peach">Practice</span>
+            <span class="tag tag--coral">New</span>
+            <span class="tag tag--navy">Live</span>
+            <span class="tag tag--outline">Draft</span>
+            <span class="sample-tag">Sample data</span>
+          </div>
+        </div>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <span class="badge badge--good">On track</span>
+            <span class="badge badge--warn">Watch</span>
+            <span class="badge badge--bad">Behind</span>
+            <span class="badge badge--info">In review</span>
+            <span class="badge badge--neutral">Not started</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Tabs ═════ -->
+      <section class="g-section" id="tabs" aria-labelledby="tabs-h">
+        <h2 id="tabs-h">Tabs.</h2>
+        <p class="lede">Each panel's title becomes its tab. Arrow keys move between tabs. Without <code>ui.js</code> the panels simply stack.</p>
+        <div class="demo" data-demo>
+          <div class="tabs" data-tabs aria-label="Learners by group">
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">Agency teams</h3>
+              <p>128 learners in 9 teams, 72% average completion. Teams move fastest when they take the working sessions together.</p>
+            </section>
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">Nonprofit teams</h3>
+              <p>96 learners in 11 teams, 66% average completion. Most bring a live campaign to the sessions.</p>
+            </section>
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">On their own</h3>
+              <p>88 learners, 51% average completion. Reminders on day three help most.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Filters ═════ -->
+      <section class="g-section" id="filters" aria-labelledby="filters-h">
+        <h2 id="filters-h">Filters.</h2>
+        <p class="lede">One row of controls above the thing they filter. Chips for a few choices, a menu for many, a search box for names.</p>
+        <div class="demo" data-demo>
+          <form class="filters" data-filters="#demo-filter-list" data-filters-empty="#demo-filter-empty" aria-label="Filter modules">
+            <fieldset class="filter-group">
+              <legend>Part</legend>
+              <div class="chips">
+                <button class="chip" type="button" data-filter="part" data-value="*" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="part" data-value="foundations" aria-pressed="false">Foundations</button>
+                <button class="chip" type="button" data-filter="part" data-value="tools" aria-pressed="false">Tools</button>
+                <button class="chip" type="button" data-filter="part" data-value="practice" aria-pressed="false">Practice</button>
+              </div>
+            </fieldset>
+            <div class="filter-group">
+              <label class="filter-group__label" for="demo-format">Includes</label>
+              <select class="select" id="demo-format" name="format">
+                <option value="*">Anything</option>
+                <option value="quiz">Quiz</option>
+                <option value="session">Working session</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-group__label" for="demo-search">Search</label>
+              <input class="field field--search" id="demo-search" type="search" placeholder="Module name">
+            </div>
+            <p class="filters__count" aria-live="polite"></p>
+          </form>
+          <ul class="stack stack--sm" id="demo-filter-list" style="list-style:none;padding:0;margin-top:var(--space-4)">
+            <li data-filter-item data-part="foundations" data-format="quiz">My story <span class="tag tag--yellow">Foundations</span></li>
+            <li data-filter-item data-part="tools" data-format="quiz">Nudges and defaults <span class="tag tag--blue">Tools</span></li>
+            <li data-filter-item data-part="tools" data-format="session">Framing and messengers <span class="tag tag--blue">Tools</span></li>
+            <li data-filter-item data-part="practice" data-format="session">Measuring change <span class="tag tag--peach">Practice</span></li>
+          </ul>
+          <div class="empty" id="demo-filter-empty" hidden style="margin-top:var(--space-4)"><p class="empty__title">Nothing here.</p><p>No modules match. Try fewer filters.</p></div>
+        </div>
+      </section>
+
+      <!-- ═════ Timeline ═════ -->
+      <section class="g-section" id="timeline" aria-labelledby="timeline-h">
+        <h2 id="timeline-h">Timeline and steps.</h2>
+        <p class="lede">A timeline for dates and milestones: filled dots for done, yellow for now. Chevrons for a short process, in poster colours. Numbered steps sit on yellow squares.</p>
+        <div class="demo" data-demo>
+          <ol class="timeline timeline--across">
+            <li class="timeline__item is-done"><p class="timeline__date">3 March</p><p class="timeline__title">Cohort opens</p><p class="timeline__body">Module one released to everyone.</p></li>
+            <li class="timeline__item is-done"><p class="timeline__date">14 April</p><p class="timeline__title">Mid-point session</p><p class="timeline__body">Teams bring a live brief.</p></li>
+            <li class="timeline__item is-current"><p class="timeline__date">9 June</p><p class="timeline__title">Final session</p><p class="timeline__body">Each learner presents one test.</p></li>
+            <li class="timeline__item"><p class="timeline__date">23 June</p><p class="timeline__title">Survey</p><p class="timeline__body">Two weeks after the course ends.</p></li>
+          </ol>
+        </div>
+        <div class="demo" data-demo>
+          <ol class="chevrons">
+            <li><span class="chevrons__step">Learn</span><span class="chevrons__text">Short lessons, one principle at a time</span></li>
+            <li><span class="chevrons__step">Apply</span><span class="chevrons__text">Homework on a behavior you own</span></li>
+            <li><span class="chevrons__step">Check</span><span class="chevrons__text">A quiz at the end of every module</span></li>
+            <li><span class="chevrons__step">Workshop</span><span class="chevrons__text">Working sessions on your live brief</span></li>
+            <li><span class="chevrons__step">Test</span><span class="chevrons__text">Leave with one small test to run</span></li>
+          </ol>
+        </div>
+        <p class="g-sub">Numbered steps</p>
+        <div class="demo surface-navy" data-demo>
+          <ol class="steps">
+            <li><p class="steps__title">Watch the lessons</p><p class="steps__body">Short videos, each built around one principle.</p></li>
+            <li><p class="steps__title">Do the homework</p><p class="steps__body">Apply the principle to a behavior you want to change.</p></li>
+            <li><p class="steps__title">Take the quiz</p><p class="steps__body">Five questions to check what stuck.</p></li>
+          </ol>
+        </div>
+        <div class="demo" data-demo>
+          <ol class="stack" style="list-style:none;padding:0">
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">1</span><p>Name one behavior you want people to do.</p></li>
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">2</span><p>List what stops them, then what would help.</p></li>
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">3</span><p>Pick the easiest change and test it.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═════ People ═════ -->
+      <section class="g-section" id="people" aria-labelledby="people-h">
+        <h2 id="people-h">People.</h2>
+        <p class="lede">Round portrait, name, role below. The framework ships no photos: initials stand in until you add an approved, consented photo.</p>
+        <div class="demo" data-demo>
+          <ul class="people">
+            <li class="person"><span class="avatar" aria-hidden="true">AB</span><p class="person__name">Andrew Bagley</p><p class="person__role">Teacher</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">PK</span><p class="person__name">Priya Kaur</p><p class="person__role">Sample · Working sessions</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">DM</span><p class="person__name">Diego Martín</p><p class="person__role">Sample · Homework review</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">TO</span><p class="person__name">Taylor Osei</p><p class="person__role">Sample · Learner support</p></li>
+          </ul>
+        </div>
+        <div class="demo" data-demo>
+          <div class="person person--row">
+            <span class="avatar avatar--lg avatar--pink" aria-hidden="true">AB</span>
+            <div><p class="person__name">Andrew Bagley</p><p class="person__role">Founder, The Visible Hand</p><p class="person__bio">Sample bio. Replace with one approved line.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Media ═════ -->
+      <section class="g-section" id="media" aria-labelledby="media-h">
+        <h2 id="media-h">Image with caption.</h2>
+        <p class="lede">Every image needs alt text that says what it shows. Captions say why it matters. The peach plate and the curved edge echo the About page's portrait composite.</p>
+        <div class="grid grid--3">
+          <div class="demo" data-demo>
+            <figure class="media media--wide">
+              <img src="templates/assets/sample-yellow-field.svg" alt="Sample art: yellow field, blue quarter circle and coral bar" width="1600" height="1000">
+              <figcaption>Sample art. Replace with an approved image.</figcaption>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="media media--plate">
+              <div class="media__frame"><img src="templates/assets/sample-quarter-blue.svg" alt="Sample art: a blue quarter circle over off-white" width="1600" height="1000"></div>
+              <figcaption>Peach offset plate.</figcaption>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="media media--curve">
+              <img src="templates/assets/sample-coral-bar.svg" alt="Sample art: a coral bar crossing a yellow block" width="1600" height="1000">
+              <figcaption>Curved edge.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Empty ═════ -->
+      <section class="g-section" id="empty" aria-labelledby="empty-h">
+        <h2 id="empty-h">Empty state.</h2>
+        <p class="lede">When there is nothing to show yet, say so plainly and say what to do next.</p>
+        <div class="demo" data-demo>
+          <div class="empty">
+            <p class="empty__title">Nothing here yet.</p>
+            <p>Quiz results appear after the first module closes.</p>
+            <a class="btn btn--secondary btn--sm" href="#empty">See the schedule</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Footer ═════ -->
+      <section class="g-section" id="footer" aria-labelledby="footer-h">
+        <h2 id="footer-h">Footer.</h2>
+        <p class="lede">Two site patterns. About and Contact: an off-white band with the hand wordmark. Home: a charcoal band with the square mark on its own light tile. The logo keeps clear space of a quarter of its height on every side.</p>
+        <div class="demo demo--flush" data-demo>
+          <footer class="site-footer">
+            <div class="site-footer__panel">
+              <div class="site-footer__top">
+                <p class="site-footer__statement">Turning psychology into performance.</p>
+                <div class="site-footer__cols">
+                  <div><h2>Course</h2><ul><li><a href="#footer">Overview</a></li><li><a href="#footer">Modules</a></li><li><a href="#footer">About</a></li></ul></div>
+                  <div><h2>Note</h2><p>Sample content for illustration only.</p></div>
+                </div>
+              </div>
+              <div class="site-footer__brand">
+                <img class="site-footer__wordmark" data-brand-logo src="logos/vh-wordmark-hand-600.png" alt="The Visible Hand" width="600" height="290">
+              </div>
+              <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>The Visible Hand</span>. All rights reserved.</p></div>
+            </div>
+          </footer>
+        </div>
+        <p class="g-sub">Charcoal</p>
+        <div class="demo demo--flush" data-demo>
+          <footer class="site-footer site-footer--dark">
+            <div class="site-footer__panel">
+              <div class="site-footer__top">
+                <p class="site-footer__statement">Turning psychology into performance.</p>
+                <div class="site-footer__cols">
+                  <div><h2>This dashboard</h2><ul><li><a href="#footer">Overview</a></li><li><a href="#footer">Progress</a></li></ul></div>
+                  <div><h2>About the data</h2><p>Sample data for illustration only.</p></div>
+                </div>
+              </div>
+              <div class="site-footer__brand">
+                <img class="site-footer__wordmark" data-brand-logo src="logos/vh-square-mark.png" alt="The Visible Hand" width="1000" height="1000">
+              </div>
+              <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>The Visible Hand</span>. All rights reserved.</p></div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Turning psychology into performance.</p>
+      <div class="site-footer__cols">
+        <div><h2>Files</h2><ul><li><a href="GUIDE.md">Brand guide</a></li><li><a href="templates/dashboard.html">Dashboard</a></li><li><a href="templates/report.html">Report</a></li><li><a href="templates/one-pager.html">One-pager</a></li><li><a href="templates/site/index.html">Small site</a></li></ul></div>
+        <div><h2>Source</h2><p>thevisiblehand.co and the course posters, captured 3 December 2026. Draft until Andrew Bagley confirms it.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="logos/vh-wordmark-hand-600.png" alt="The Visible Hand" width="600" height="290">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>The Visible Hand</span>. Logos and artwork are not covered by the MIT licence. Code MIT.</p></div>
+  </div>
+</footer>
+
+<script>
+  /* Gallery only: show each example's markup under it, before ui.js and
+     charts.js add their own elements. */
+  (function () {
+    var demos = document.querySelectorAll("[data-demo]");
+    Array.prototype.forEach.call(demos, function (demo) {
+      var html = demo.innerHTML.replace(/^\n+|\s+$/g, "");
+      var lines = html.split("\n");
+      var indent = Infinity;
+      lines.forEach(function (line) {
+        if (line.trim()) indent = Math.min(indent, line.match(/^\s*/)[0].length);
+      });
+      html = lines.map(function (line) { return line.slice(indent === Infinity ? 0 : indent); }).join("\n");
+      var details = document.createElement("details");
+      details.className = "demo-code";
+      var summary = document.createElement("summary");
+      summary.textContent = "Markup";
+      var pre = document.createElement("pre");
+      var code = document.createElement("code");
+      code.textContent = html;
+      pre.appendChild(code);
+      details.appendChild(summary);
+      details.appendChild(pre);
+      var item = document.createElement("div");
+      item.className = "demo-item";
+      demo.parentNode.insertBefore(item, demo);
+      item.appendChild(demo);
+      item.appendChild(details);
+    });
+  })();
+</script>
+</body>
+</html>

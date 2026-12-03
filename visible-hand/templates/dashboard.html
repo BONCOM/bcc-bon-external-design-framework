@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort dashboard · The Visible Hand</title>
+<meta name="description" content="Progress for one cohort of the Radical Influence course. Draft look, sample data.">
+<link rel="icon" href="../logos/vh-square-mark-transparent-256.png" type="image/png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../charts.js" defer></script>
+<script src="../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: dashboard (The Visible Hand look, DRAFT). Every number on this
+     page is SAMPLE DATA. Replace the words and the numbers in the tables; the
+     charts redraw from the tables. Keep the "Sample data" tags until the data
+     is real. -->
+
+<header class="site-header surface-white">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img data-brand-logo src="../logos/vh-square-mark-transparent-256.png" alt="The Visible Hand" width="256" height="256">
+      <span class="brand__name">Cohort dashboard</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Dashboard sections">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#progress">Progress</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#groups">Groups</a></li>
+        <li><a href="#next">Next steps</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-yellow" id="top">
+    <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="label-box">Radical Influence</p>
+      <p class="eyebrow">Cohort 4 · Spring 2026 · <span class="sample-tag">Sample data</span></p>
+      <h1 class="page-header__title display">Cohort <span class="hl">pulse.</span></h1>
+      <p class="lede">Week 12 of 12. Most learners are through module six, quiz scores are up on the last cohort, and module seven needs a nudge.</p>
+      <dl class="page-header__meta">
+        <div><dt>Cohort</dt><dd>Spring 2026</dd></div>
+        <div><dt>Dates</dt><dd>3 Mar – 26 May 2026</dd></div>
+        <div><dt>Learners</dt><dd>312</dd></div>
+        <div><dt>Updated</dt><dd>27 May 2026</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- ── Headline numbers ───────────────────────────────────────────── -->
+  <section class="section section--tight" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <div class="toolbar section__head">
+        <div>
+          <p class="eyebrow">01 · Overview</p>
+          <h2 class="title-lg" id="overview-h">Where the <span class="hl">cohort is.</span></h2>
+        </div>
+        <a class="btn btn--secondary btn--sm btn--out no-print" href="#modules">Module detail</a>
+      </div>
+      <div class="grid grid--4">
+        <div class="stat">
+          <p class="stat__label">Learners enrolled</p>
+          <p class="stat__value">312</p>
+          <span class="spark" data-values="180,214,236,251,262,270,279,288,296,301,308,312" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-up is-good">+18%</span><span class="stat__note">vs cohort 3</span></div>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Average completion</p>
+          <p class="stat__value">64<span class="stat__unit">%</span></p>
+          <span class="spark" data-values="4,9,15,21,27,33,39,44,50,55,60,64" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-up is-good">+6 pts</span><span class="stat__note">vs cohort 3 at week 12</span></div>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Quiz average</p>
+          <p class="stat__value">82<span class="stat__unit">%</span></p>
+          <span class="spark" data-values="88,86,85,84,83,84,82,81,82,83,82,82" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-down is-bad">−2 pts</span><span class="stat__note">vs first four weeks</span></div>
+        </div>
+        <div class="stat surface-navy">
+          <p class="stat__label">Working-session attendance</p>
+          <p class="stat__value">71<span class="stat__unit">%</span></p>
+          <span class="spark" data-values="78,74,72,70,73,71,69,72,70,71,70,71" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-flat">On plan</span><span class="stat__note">goal 70%</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Progress ───────────────────────────────────────────────────── -->
+  <section class="section section--tight surface-offwhite" id="progress" aria-labelledby="progress-h">
+    <div class="wrap">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow">02 · Progress</p>
+          <h2 class="title-lg" id="progress-h">What <span class="hl">moved.</span></h2>
+        </div>
+        <p class="lede">Activity peaks the week each module opens, then settles. The dip in week 9 lines up with module seven, the longest homework.</p>
+      </div>
+      <div class="grid grid--2">
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="line" data-format="number" data-y-min="0">
+            <figcaption><span class="chart-title">Active learners by week</span><span class="chart-sub">Learners who opened a lesson that week · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Week</th><th>Cohort 4</th><th>Cohort 3</th></tr></thead>
+              <tbody>
+                <tr><th>W1</th><td>164</td><td>141</td></tr><tr><th>W2</th><td>198</td><td>160</td></tr>
+                <tr><th>W3</th><td>221</td><td>172</td></tr><tr><th>W4</th><td>230</td><td>181</td></tr>
+                <tr><th>W5</th><td>236</td><td>184</td></tr><tr><th>W6</th><td>229</td><td>176</td></tr>
+                <tr><th>W7</th><td>224</td><td>170</td></tr><tr><th>W8</th><td>219</td><td>162</td></tr>
+                <tr><th>W9</th><td>188</td><td>151</td></tr><tr><th>W10</th><td>204</td><td>149</td></tr>
+                <tr><th>W11</th><td>210</td><td>147</td></tr><tr><th>W12</th><td>214</td><td>146</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="bar" data-format="percent">
+            <figcaption><span class="chart-title">Completion by module</span><span class="chart-sub">Share of learners who finished each module · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Module</th><th>Completed</th></tr></thead>
+              <tbody>
+                <tr><th>1 · My story</th><td>94</td></tr>
+                <tr><th>2 · Decisions</th><td>88</td></tr>
+                <tr><th>3 · Barriers</th><td>81</td></tr>
+                <tr><th>4 · Nudges</th><td>76</td></tr>
+                <tr><th>5 · Social proof</th><td>70</td></tr>
+                <tr><th>6 · Framing</th><td>63</td></tr>
+                <tr><th>7 · Commitment</th><td>41</td></tr>
+                <tr><th>8 · Measuring</th><td>22</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="column" data-format="percent" data-y-min="0">
+            <figcaption><span class="chart-title">Quiz average by module</span><span class="chart-sub">First attempt · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Module</th><th>Cohort 4</th><th>Cohort 3</th></tr></thead>
+              <tbody>
+                <tr><th>M1</th><td>91</td><td>89</td></tr>
+                <tr><th>M2</th><td>84</td><td>80</td></tr>
+                <tr><th>M3</th><td>82</td><td>79</td></tr>
+                <tr><th>M4</th><td>79</td><td>74</td></tr>
+                <tr><th>M5</th><td>80</td><td>78</td></tr>
+                <tr><th>M6</th><td>77</td><td>75</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="segmented" data-format="percent">
+            <figcaption><span class="chart-title">Where learning time goes</span><span class="chart-sub">Share of 4,180 learner hours · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Activity</th><th>Share</th></tr></thead>
+              <tbody>
+                <tr><th>Video lessons</th><td>46</td></tr>
+                <tr><th>Homework</th><td>29</td></tr>
+                <tr><th>Working sessions</th><td>15</td></tr>
+                <tr><th>Quizzes</th><td>10</td></tr>
+              </tbody>
+            </table>
+          </figure>
+          <div class="meter" style="margin-top:var(--space-5)">
+            <div class="meter__top"><span>Cohort through the course</span><strong>64%</strong></div>
+            <span class="meter__track"><span class="meter__fill" style="--value:64%"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Modules ────────────────────────────────────────────────────── -->
+  <section class="section section--tight" id="modules" aria-labelledby="modules-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">03 · Modules</p>
+        <h2 class="title-lg" id="modules-h">Module by <span class="hl">module.</span></h2>
+      </div>
+      <form class="filters no-print" data-filters="#module-rows" data-filters-empty="#module-empty" aria-label="Filter modules">
+        <fieldset class="filter-group">
+          <legend>Part</legend>
+          <div class="chips">
+            <button class="chip" type="button" data-filter="part" data-value="*" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="part" data-value="foundations" aria-pressed="false">Foundations</button>
+            <button class="chip" type="button" data-filter="part" data-value="tools" aria-pressed="false">Tools</button>
+            <button class="chip" type="button" data-filter="part" data-value="practice" aria-pressed="false">Practice</button>
+          </div>
+        </fieldset>
+        <div class="filter-group">
+          <label class="filter-group__label" for="status-filter">Status</label>
+          <select class="select" id="status-filter" name="status">
+            <option value="*">Any status</option>
+            <option value="good">On track</option>
+            <option value="warn">Watch</option>
+            <option value="bad">Behind</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-group__label" for="module-search">Search</label>
+          <input class="field field--search" id="module-search" type="search" placeholder="Module name">
+        </div>
+        <p class="filters__count" aria-live="polite"></p>
+      </form>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Module progress, sample data" style="margin-top:var(--space-5)">
+        <table class="table">
+          <caption>Cohort 4, weeks 1–12 · <span class="sample-tag">Sample data</span></caption>
+          <thead>
+            <tr><th scope="col">Module</th><th scope="col">Part</th><th scope="col" class="num">Started</th><th scope="col" class="num">Completed</th><th scope="col" class="num">Quiz average</th><th scope="col" class="num">Homework in</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="module-rows">
+            <tr data-filter-item data-part="foundations" data-status="good"><th scope="row">1 · My story</th><td>Foundations</td><td class="num">309</td><td class="num">293</td><td class="num">91%</td><td class="num">281</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-part="foundations" data-status="good"><th scope="row">2 · How decisions get made</th><td>Foundations</td><td class="num">301</td><td class="num">275</td><td class="num">84%</td><td class="num">262</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-part="foundations" data-status="good"><th scope="row">3 · Barriers and benefits</th><td>Foundations</td><td class="num">290</td><td class="num">253</td><td class="num">82%</td><td class="num">240</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-part="tools" data-status="good"><th scope="row">4 · Nudges and defaults</th><td>Tools</td><td class="num">281</td><td class="num">237</td><td class="num">79%</td><td class="num">219</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-part="tools" data-status="warn"><th scope="row">5 · Social proof</th><td>Tools</td><td class="num">266</td><td class="num">218</td><td class="num">80%</td><td class="num">188</td><td><span class="badge badge--warn">Watch</span></td></tr>
+            <tr data-filter-item data-part="tools" data-status="warn"><th scope="row">6 · Framing and messengers</th><td>Tools</td><td class="num">248</td><td class="num">197</td><td class="num">77%</td><td class="num">171</td><td><span class="badge badge--warn">Watch</span></td></tr>
+            <tr data-filter-item data-part="practice" data-status="bad"><th scope="row">7 · Commitment and consistency</th><td>Practice</td><td class="num">214</td><td class="num">128</td><td class="num">—</td><td class="num">96</td><td><span class="badge badge--bad">Behind</span></td></tr>
+            <tr data-filter-item data-part="practice" data-status="good"><th scope="row">8 · Measuring change</th><td>Practice</td><td class="num">96</td><td class="num">69</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--info">Just opened</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="module-empty" hidden style="margin-top:var(--space-5)">
+        <p class="empty__title">No modules match.</p>
+        <p>Try another part or status, or clear the search.</p>
+      </div>
+      <div class="grid grid--2" style="margin-top:var(--space-6)">
+        <div class="callout callout--warn"><p class="callout__title">Homework is slipping in the tools modules</p><p>Submissions fall from 90% to 69% between modules four and six. A reminder on day three of each module helped cohort 3.</p></div>
+        <div class="callout callout--bad"><p class="callout__title">Module seven is stalling</p><p>Only 60% of learners who start it finish. The homework takes twice as long as any other; we are splitting it in two for cohort 5.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Groups ─────────────────────────────────────────────────────── -->
+  <section class="section section--tight surface-blue-tint" id="groups" aria-labelledby="groups-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">04 · Groups</p>
+        <h2 class="title-lg" id="groups-h">Who is <span class="hl">learning.</span></h2>
+      </div>
+      <div class="tabs" data-tabs aria-label="Results by group">
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">Agency teams</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">128</p><p class="stat__label">learners in 9 teams</p></div>
+              <div><p class="stat__value">72%</p><p class="stat__label">average completion</p></div>
+            </div>
+            <p class="lede">Teams move fastest when they take the working sessions together and bring a live brief.</p>
+          </div>
+        </section>
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">Nonprofit teams</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">104</p><p class="stat__label">learners in 14 teams</p></div>
+              <div><p class="stat__value">61%</p><p class="stat__label">average completion</p></div>
+            </div>
+            <p class="lede">Smaller teams, tighter calendars. Recorded working sessions closed most of the gap.</p>
+          </div>
+        </section>
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">On their own</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">80</p><p class="stat__label">solo learners</p></div>
+              <div><p class="stat__value">54%</p><p class="stat__label">average completion</p></div>
+            </div>
+            <p class="lede">Solo learners finish the lessons but skip the homework. A study buddy match is worth testing.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Next steps ─────────────────────────────────────────────────── -->
+  <section class="section section--tight" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">05 · Next steps</p>
+        <h2 class="title-lg" id="next-h">What happens <span class="hl">next.</span></h2>
+      </div>
+      <ol class="timeline timeline--across">
+        <li class="timeline__item is-done"><p class="timeline__date">26 May</p><p class="timeline__title">Last module opens</p><p class="timeline__body">Module eight released to everyone.</p></li>
+        <li class="timeline__item is-current"><p class="timeline__date">9 June</p><p class="timeline__title">Final working session</p><p class="timeline__body">Learners present one plan they will test.</p></li>
+        <li class="timeline__item"><p class="timeline__date">23 June</p><p class="timeline__title">Learner survey</p><p class="timeline__body">Two weeks after the course ends.</p></li>
+        <li class="timeline__item"><p class="timeline__date">September</p><p class="timeline__title">Cohort 5</p><p class="timeline__body">With the shorter module seven homework.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer site-footer--dark">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Turning psychology into performance.</p>
+      <div class="site-footer__cols">
+        <div><h2>This dashboard</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#progress">Progress</a></li><li><a href="#modules">Modules</a></li><li><a href="#next">Next steps</a></li></ul></div>
+        <div><h2>About the data</h2><p>Sample data for illustration. Replace with figures from the course platform.</p></div>
+        <div><h2>Questions</h2><p>Contact the course team at <span data-brand-name>The Visible Hand</span>.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../logos/vh-square-mark.png" alt="The Visible Hand" width="1000" height="1000">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>The Visible Hand</span>. All rights reserved.</p><p>Updated 27 May 2026</p></div>
+  </div>
+</footer>
+</body>
+</html>

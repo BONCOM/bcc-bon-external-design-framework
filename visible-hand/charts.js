@@ -1,0 +1,795 @@
+/* charts.js — draws accessible SVG charts from plain HTML tables.
+   Part of boncom-design-framework. Code: MIT. No dependencies. Works from disk.
+
+   HOW TO USE
+   Write the data as a normal table inside a figure. The script draws the chart
+   from the table and keeps the table as the accessible version ("Show data").
+
+     <figure class="chart" data-chart="column" data-format="number">
+       <figcaption>
+         <span class="chart-title">Leads by month</span>
+         <span class="chart-sub">Sample data · Jan–Jun 2026</span>
+       </figcaption>
+       <table>
+         <thead><tr><th>Month</th><th>Paid</th><th>Organic</th></tr></thead>
+         <tbody>
+           <tr><th>Jan</th><td>1,204</td><td>860</td></tr>
+           ...
+         </tbody>
+       </table>
+     </figure>
+     <script src="charts.js" defer></script>
+
+   data-chart:   column | stacked-column | bar | stacked-bar | line | area | segmented
+   data-format:  number (default) | percent | currency | compact
+   data-currency: ISO code for currency (default USD)
+   data-unit:    text after each value, e.g. "h" or " pts"
+   data-height:  plot height in px for column/line/area (default 260)
+   data-y-max:   fix the top of the value axis (e.g. 100 for percentages)
+   data-emphasis: 1-based series number to keep in colour; the others go grey
+   On a header cell, data-color="3" pins that series to chart colour 3, so the
+   same thing keeps the same colour across charts on a page.
+
+   Sparklines for KPI tiles:  <span class="spark" data-values="4,6,5,8,9,12"></span>
+
+   Colours come from the look's tokens (--chart-1 … --chart-8, --chart-muted,
+   --chart-grid, --chart-axis, --chart-label, --surface-chart). Never pass
+   colours in here.
+*/
+(function () {
+  "use strict";
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var MAX_SERIES = 8;
+  var BAR_MAX = 24;      // bars never thicker than this
+  var BAR_RADIUS = 4;    // rounded data end, square at the baseline
+  var GAP = 2;           // surface gap between touching marks
+  var uid = 0;
+
+  /* ---------- small helpers ---------- */
+
+  function svg(name, attrs, parent) {
+    var node = document.createElementNS(SVGNS, name);
+    if (attrs) {
+      for (var key in attrs) {
+        if (attrs[key] !== undefined && attrs[key] !== null) node.setAttribute(key, attrs[key]);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function html(name, className, parent, text) {
+    var node = document.createElement(name);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function parseNumber(text) {
+    if (text == null) return NaN;
+    var s = String(text).trim();
+    if (!s || s === "—" || s === "–" || s === "-") return NaN;
+    var negative = /^\(.*\)$/.test(s) || /^[-−–]/.test(s);
+    var cleaned = s.replace(/[^0-9.]/g, "");
+    if (!cleaned) return NaN;
+    var n = parseFloat(cleaned);
+    var mult = /[\d.]\s*[kK]\b/.test(s) ? 1e3 : /[\d.]\s*[mM]\b/.test(s) ? 1e6 : /[\d.]\s*[bB]\b/.test(s) ? 1e9 : 1;
+    n = n * mult;
+    return negative ? -n : n;
+  }
+
+  function lang() {
+    return document.documentElement.getAttribute("lang") || "en-US";
+  }
+
+  function formatter(fig) {
+    var kind = fig.getAttribute("data-format") || "number";
+    var unit = fig.getAttribute("data-unit") || "";
+    var currency = fig.getAttribute("data-currency") || "USD";
+    var locale = lang();
+    function full(v) {
+      if (!isFinite(v)) return "—";
+      var out;
+      if (kind === "percent") {
+        out = new Intl.NumberFormat(locale, { maximumFractionDigits: Math.abs(v) < 10 ? 1 : 0 }).format(v) + "%";
+      } else if (kind === "currency") {
+        out = new Intl.NumberFormat(locale, { style: "currency", currency: currency, maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2 }).format(v);
+      } else if (kind === "compact") {
+        out = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(v);
+      } else {
+        out = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(v);
+      }
+      return out + unit;
+    }
+    function axis(v, maxAbs) {
+      if (!isFinite(v)) return "";
+      var compact = maxAbs >= 10000;
+      var opts = compact ? { notation: "compact", maximumFractionDigits: 1 } : { maximumFractionDigits: 2 };
+      if (kind === "currency") {
+        opts.style = "currency";
+        opts.currency = currency;
+        if (!compact) opts.maximumFractionDigits = 0;
+      }
+      var out = new Intl.NumberFormat(locale, opts).format(v);
+      if (kind === "percent") out += "%";
+      return out;
+    }
+    return { full: full, axis: axis };
+  }
+
+  function niceTicks(min, max, count) {
+    if (min === max) { max = min + 1; }
+    var range = max - min;
+    var rough = range / Math.max(1, count);
+    var pow = Math.pow(10, Math.floor(Math.log10(rough)));
+    var steps = [1, 2, 2.5, 5, 10];
+    var step = pow;
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i] * pow >= rough) { step = steps[i] * pow; break; }
+    }
+    var lo = Math.floor(min / step) * step;
+    var hi = Math.ceil(max / step) * step;
+    var ticks = [];
+    for (var t = lo; t <= hi + step / 2; t += step) ticks.push(Math.round(t / step) * step);
+    return { min: lo, max: hi, ticks: ticks };
+  }
+
+  var measureCtx = null;
+  function textWidth(text, font) {
+    if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+    measureCtx.font = font;
+    return measureCtx.measureText(text).width;
+  }
+
+  function fontOf(node, cls) {
+    // Read the font the CSS gives axis text, so measuring matches drawing.
+    var probe = svg("text", { "class": cls, x: -9999, y: -9999 });
+    var host = node.querySelector("svg") || node;
+    host.appendChild(probe);
+    var cs = getComputedStyle(probe);
+    var font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+    probe.remove();
+    return font;
+  }
+
+  function cssVar(node, name) {
+    return getComputedStyle(node).getPropertyValue(name).trim();
+  }
+
+  function luminance(color) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(color.replace("#", "").length === 3 ? expand(color) : color);
+    if (!m) {
+      var rgb = /rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(color);
+      if (!rgb) return 0.2;
+      return lum([+rgb[1], +rgb[2], +rgb[3]]);
+    }
+    var hex = m[1];
+    return lum([parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)]);
+    function expand(c) { c = c.replace("#", ""); return "#" + c[0] + c[0] + c[1] + c[1] + c[2] + c[2]; }
+    function lum(arr) {
+      var c = arr.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    }
+  }
+
+  /* Bar path with only the data end rounded. dir: "up" | "down" | "right" | "left" */
+  function barPath(x, y, w, h, r, dir) {
+    if (w <= 0 || h <= 0) return "";
+    r = Math.min(r, (dir === "up" || dir === "down") ? Math.min(w / 2, h) : Math.min(h / 2, w));
+    var x2 = x + w, y2 = y + h;
+    if (dir === "up") {
+      return "M" + x + "," + y2 + "V" + (y + r) + "Q" + x + "," + y + " " + (x + r) + "," + y + "H" + (x2 - r) + "Q" + x2 + "," + y + " " + x2 + "," + (y + r) + "V" + y2 + "Z";
+    }
+    if (dir === "down") {
+      return "M" + x + "," + y + "V" + (y2 - r) + "Q" + x + "," + y2 + " " + (x + r) + "," + y2 + "H" + (x2 - r) + "Q" + x2 + "," + y2 + " " + x2 + "," + (y2 - r) + "V" + y + "Z";
+    }
+    if (dir === "right") {
+      return "M" + x + "," + y + "H" + (x2 - r) + "Q" + x2 + "," + y + " " + x2 + "," + (y + r) + "V" + (y2 - r) + "Q" + x2 + "," + y2 + " " + (x2 - r) + "," + y2 + "H" + x + "Z";
+    }
+    return "M" + x2 + "," + y + "H" + (x + r) + "Q" + x + "," + y + " " + x + "," + (y + r) + "V" + (y2 - r) + "Q" + x + "," + y2 + " " + (x + r) + "," + y2 + "H" + x2 + "Z";
+  }
+
+  function rectPath(x, y, w, h) {
+    if (w <= 0 || h <= 0) return "";
+    return "M" + x + "," + y + "h" + w + "v" + h + "h" + (-w) + "Z";
+  }
+
+  /* ---------- reading the table ---------- */
+
+  function readTable(table) {
+    var headRow = table.tHead && table.tHead.rows.length ? table.tHead.rows[table.tHead.rows.length - 1] : null;
+    var bodyRows = [];
+    for (var b = 0; b < table.tBodies.length; b++) {
+      for (var r = 0; r < table.tBodies[b].rows.length; r++) bodyRows.push(table.tBodies[b].rows[r]);
+    }
+    if (!headRow && bodyRows.length) { headRow = bodyRows.shift(); }
+    if (!headRow) return null;
+    var headCells = headRow.cells;
+    var series = [];
+    for (var i = 1; i < headCells.length && series.length < MAX_SERIES; i++) {
+      var pinned = parseInt(headCells[i].getAttribute("data-color"), 10);
+      series.push({ name: headCells[i].textContent.trim(), slot: pinned >= 1 && pinned <= MAX_SERIES ? pinned : series.length + 1, values: [] });
+    }
+    var categories = [];
+    bodyRows.forEach(function (row) {
+      if (!row.cells.length) return;
+      categories.push(row.cells[0].textContent.trim());
+      for (var s = 0; s < series.length; s++) {
+        var cell = row.cells[s + 1];
+        series[s].values.push(cell ? parseNumber(cell.getAttribute("data-value") || cell.textContent) : NaN);
+      }
+    });
+    return { categoryLabel: headCells[0] ? headCells[0].textContent.trim() : "", categories: categories, series: series };
+  }
+
+  /* ---------- the chart frame (legend, plot, tooltip, table toggle) ---------- */
+
+  function setupFrame(fig, data, type) {
+    var id = "chart-" + (++uid);
+    var table = fig.querySelector("table");
+    var caption = fig.querySelector("figcaption");
+    var title = caption ? (caption.querySelector(".chart-title") || caption).textContent.trim() : "Chart";
+
+    var plot = html("div", "chart-plot");
+    plot.setAttribute("tabindex", "0");
+    plot.setAttribute("role", "group");
+    plot.setAttribute("aria-label", title + ". Chart. Use the arrow keys to read values, or open the data table.");
+    var tip = html("div", "chart-tooltip", plot);
+    tip.setAttribute("role", "status");
+    tip.setAttribute("aria-live", "polite");
+    tip.hidden = true;
+
+    var legend = null;
+    if (data.series.length > 1 || type === "segmented") {
+      legend = html("ul", "chart-legend");
+      legend.setAttribute("aria-label", "Legend");
+      var items = type === "segmented" ? data.categories.map(function (c, i) { return { name: c, slot: i + 1 }; }) : data.series;
+      items.forEach(function (s, i) {
+        var li = html("li", null, legend);
+        var key = html("span", "chart-key " + (type === "line" ? "is-line" : "is-block"), li);
+        key.style.setProperty("--series", seriesColor(fig, s.slot, i));
+        key.setAttribute("aria-hidden", "true");
+        html("span", null, li, s.name);
+      });
+    }
+
+    var tools = html("div", "chart-tools");
+    var toggle = html("button", "chart-toggle", tools, "Show data");
+    toggle.type = "button";
+    var tableWrap = html("div", "chart-table");
+    tableWrap.id = id + "-table";
+    toggle.setAttribute("aria-controls", tableWrap.id);
+    toggle.setAttribute("aria-expanded", "false");
+    if (table) {
+      table.parentNode.insertBefore(tableWrap, table);
+      tableWrap.appendChild(table);
+    }
+    tableWrap.classList.add("is-collapsed");
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", open ? "false" : "true");
+      toggle.textContent = open ? "Show data" : "Hide data";
+      tableWrap.classList.toggle("is-collapsed", open);
+    });
+
+    // Order: caption, tools, legend, plot, table
+    var anchor = caption ? caption.nextSibling : fig.firstChild;
+    fig.insertBefore(tools, anchor);
+    if (legend) fig.insertBefore(legend, tools.nextSibling);
+    fig.insertBefore(plot, (legend || tools).nextSibling);
+    fig.classList.add("is-drawn");
+    return { plot: plot, tip: tip, title: title };
+  }
+
+  function seriesColor(fig, slot, index) {
+    var emphasis = parseInt(fig.getAttribute("data-emphasis"), 10);
+    if (emphasis && emphasis !== index + 1) return "var(--chart-muted)";
+    return "var(--chart-" + slot + ")";
+  }
+
+  function showTip(frame, x, y, heading, rows, plotWidth) {
+    var tip = frame.tip;
+    tip.textContent = "";
+    html("div", "chart-tooltip-head", tip, heading);
+    rows.forEach(function (row) {
+      var line = html("div", "chart-tooltip-row", tip);
+      var key = html("span", "chart-tooltip-key", line);
+      key.style.setProperty("--series", row.color);
+      key.setAttribute("aria-hidden", "true");
+      html("strong", null, line, row.value);
+      html("span", null, line, row.name);
+    });
+    tip.hidden = false;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = x + 14;
+    if (left + w > plotWidth) left = x - w - 14;
+    if (left < 0) left = Math.max(0, Math.min(plotWidth - w, x - w / 2));
+    tip.style.left = left + "px";
+    tip.style.top = Math.max(0, y - h - 10) + "px";
+  }
+
+  function hideTip(frame) { frame.tip.hidden = true; }
+
+  /* ---------- category charts: column, stacked-column, line, area ---------- */
+
+  function drawVertical(fig, frame, data, type, width) {
+    var fmt = formatter(fig);
+    var height = parseInt(fig.getAttribute("data-height"), 10) || (width < 480 ? 220 : 260);
+    var stacked = type === "stacked-column";
+    var isLine = type === "line" || type === "area";
+    var n = data.categories.length;
+
+    var lo = 0, hi = 0;
+    data.categories.forEach(function (_, i) {
+      if (stacked) {
+        var pos = 0, neg = 0;
+        data.series.forEach(function (s) { var v = s.values[i]; if (isFinite(v)) { if (v >= 0) pos += v; else neg += v; } });
+        hi = Math.max(hi, pos); lo = Math.min(lo, neg);
+      } else {
+        data.series.forEach(function (s) { var v = s.values[i]; if (isFinite(v)) { hi = Math.max(hi, v); lo = Math.min(lo, v); } });
+      }
+    });
+    if (isLine && fig.getAttribute("data-y-min") !== null) lo = parseFloat(fig.getAttribute("data-y-min"));
+    var yMax = parseFloat(fig.getAttribute("data-y-max"));
+    if (isFinite(yMax)) hi = yMax;
+    var scale = niceTicks(lo, hi, height < 240 ? 4 : 5);
+    if (isFinite(yMax)) { scale.max = yMax; scale.ticks = scale.ticks.filter(function (t) { return t <= yMax; }); }
+
+    var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
+    frame.plot.insertBefore(root, frame.tip);
+    var axisFont = fontOf(frame.plot, "chart-axis-text");
+    var maxAbs = Math.max(Math.abs(scale.min), Math.abs(scale.max));
+    var tickLabels = scale.ticks.map(function (t) { return fmt.axis(t, maxAbs); });
+    var left = Math.ceil(Math.max.apply(null, tickLabels.map(function (t) { return textWidth(t, axisFont); }))) + 10;
+
+    // End labels for lines need room on the right
+    var endLabels = isLine && data.series.length <= 4;
+    var right = 8;
+    if (endLabels) {
+      data.series.forEach(function (s) {
+        var last = lastFinite(s.values);
+        if (last) right = Math.max(right, textWidth(fmt.full(last.v), axisFont) + 14);
+      });
+    }
+    var top = 10, bottom = 28;
+    var pw = Math.max(40, width - left - right), ph = height - top - bottom;
+    function y(v) { return top + ph - ((v - scale.min) / (scale.max - scale.min)) * ph; }
+
+    // grid + y axis
+    var grid = svg("g", { "class": "chart-grid" }, root);
+    scale.ticks.forEach(function (t, i) {
+      var yy = Math.round(y(t)) + 0.5;
+      svg("line", { x1: left, x2: left + pw, y1: yy, y2: yy, "class": t === 0 ? "is-baseline" : null }, grid);
+      var label = svg("text", { x: left - 8, y: yy, "class": "chart-axis-text", "text-anchor": "end", "dominant-baseline": "middle" }, grid);
+      label.textContent = tickLabels[i];
+    });
+
+    // x positions
+    var band = pw / n;
+    function cx(i) { return isLine ? (n === 1 ? left + pw / 2 : left + (pw * i) / (n - 1)) : left + band * i + band / 2; }
+
+    // x labels, thinned so they never collide
+    var labelW = Math.max.apply(null, data.categories.map(function (c) { return textWidth(c, axisFont); }));
+    var spacing = isLine ? (n > 1 ? pw / (n - 1) : pw) : band;
+    var every = Math.max(1, Math.ceil((labelW + 12) / spacing));
+    var xAxis = svg("g", { "class": "chart-x" }, root);
+    var shown = [];
+    data.categories.forEach(function (c, i) {
+      var isLast = i === n - 1;
+      if (i % every !== 0 && !(isLine && isLast && (n - 1) % every >= every / 2)) return;
+      var anchor = "middle";
+      if (isLine && i === 0) anchor = "start";
+      if (isLine && isLast && n > 1) anchor = "end";
+      var w = textWidth(c, axisFont);
+      var x0 = anchor === "start" ? cx(i) : anchor === "end" ? cx(i) - w : cx(i) - w / 2;
+      shown.push({ text: c, x: cx(i), anchor: anchor, x0: x0, x1: x0 + w });
+    });
+    // The first and last labels sit flush with the plot edges, so they can
+    // crowd their neighbours: drop a middle label that comes within 12px.
+    for (var k = shown.length - 2; k > 0; k--) {
+      if (shown[k].x1 + 12 > shown[k + 1].x0 || shown[k - 1].x1 + 12 > shown[k].x0) shown.splice(k, 1);
+    }
+    shown.forEach(function (l) {
+      var t = svg("text", { x: l.x, y: top + ph + 18, "class": "chart-axis-text", "text-anchor": l.anchor }, xAxis);
+      t.textContent = l.text;
+    });
+
+    var marks = svg("g", { "class": "chart-marks" }, root);
+    var zero = y(Math.max(scale.min, Math.min(0, scale.max)));
+
+    if (!isLine) {
+      var groups = stacked ? 1 : data.series.length;
+      var barW = Math.min(BAR_MAX, Math.max(3, (band * 0.72 - GAP * (groups - 1)) / groups));
+      var groupW = barW * groups + GAP * (groups - 1);
+      var showValues = !stacked && data.series.length === 1 && n <= 12;
+      if (showValues) {
+        var widest = Math.max.apply(null, data.series[0].values.map(function (v) { return textWidth(fmt.full(v), axisFont); }));
+        if (widest + 4 > band) showValues = false;
+      }
+      data.categories.forEach(function (_, i) {
+        var x0 = cx(i) - groupW / 2;
+        var posBase = 0, negBase = 0;
+        data.series.forEach(function (s, si) {
+          var v = s.values[i];
+          if (!isFinite(v)) return;
+          var color = seriesColor(fig, s.slot, si);
+          var path;
+          if (stacked) {
+            var from = v >= 0 ? posBase : negBase;
+            var to = from + v;
+            if (v >= 0) posBase = to; else negBase = to;
+            var y1 = y(Math.max(from, to)), y2 = y(Math.min(from, to));
+            var isTop = v >= 0 ? isTopPositive(data.series, i, si) : isTopNegative(data.series, i, si);
+            var hgt = Math.max(0, y2 - y1 - (isTop ? 0 : GAP));
+            var yTop = v >= 0 ? y1 + (isTop ? 0 : GAP) : y1;
+            path = isTop ? barPath(x0, yTop, barW, hgt, BAR_RADIUS, v >= 0 ? "up" : "down") : rectPath(x0, yTop, barW, hgt);
+          } else {
+            var bx = x0 + si * (barW + GAP);
+            var yv = y(v);
+            path = v >= 0 ? barPath(bx, yv, barW, zero - yv, BAR_RADIUS, "up") : barPath(bx, zero, barW, yv - zero, BAR_RADIUS, "down");
+            if (showValues) {
+              var lt = svg("text", { x: bx + barW / 2, y: v >= 0 ? yv - 6 : yv + 14, "class": "chart-value-text", "text-anchor": "middle" }, marks);
+              lt.textContent = fmt.full(v);
+            }
+          }
+          if (path) svg("path", { d: path, "class": "chart-mark", style: "--series:" + color, "data-i": i }, marks);
+        });
+      });
+    } else {
+      data.series.forEach(function (s, si) {
+        var color = seriesColor(fig, s.slot, si);
+        var pts = [];
+        s.values.forEach(function (v, i) { if (isFinite(v)) pts.push([cx(i), y(v)]); });
+        if (!pts.length) return;
+        var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("");
+        var g = svg("g", { "class": "chart-series", style: "--series:" + color }, marks);
+        if (type === "area") {
+          svg("path", { d: d + "L" + pts[pts.length - 1][0].toFixed(1) + "," + zero + "L" + pts[0][0].toFixed(1) + "," + zero + "Z", "class": "chart-area" }, g);
+        }
+        svg("path", { d: d, "class": "chart-line" }, g);
+        var lastPt = pts[pts.length - 1];
+        svg("circle", { cx: lastPt[0], cy: lastPt[1], r: 4, "class": "chart-dot" }, g);
+      });
+      if (endLabels) placeEndLabels(fig, data, marks, y, cx, fmt, left + pw + 8);
+    }
+
+    // crosshair / hover layer
+    var cross = svg("line", { "class": "chart-crosshair", y1: top, y2: top + ph, x1: -10, x2: -10 }, root);
+    var hoverDots = svg("g", { "class": "chart-hover-dots" }, root);
+    var current = -1;
+
+    function focusIndex(i, fromKeyboard) {
+      if (i < 0 || i >= n) return;
+      current = i;
+      var x = cx(i);
+      var rows = data.series.map(function (s, si) {
+        return { name: s.name, value: fmt.full(s.values[i]), color: seriesColor(fig, s.slot, si) };
+      });
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) {
+        m.classList.toggle("is-dim", +m.getAttribute("data-i") !== i);
+      });
+      if (isLine) {
+        cross.setAttribute("x1", x); cross.setAttribute("x2", x);
+        cross.classList.add("is-on");
+        hoverDots.textContent = "";
+        data.series.forEach(function (s, si) {
+          var v = s.values[i];
+          if (!isFinite(v)) return;
+          svg("circle", { cx: x, cy: y(v), r: 4, "class": "chart-dot", style: "--series:" + seriesColor(fig, s.slot, si) }, hoverDots);
+        });
+      }
+      var topY = isLine ? Math.min.apply(null, data.series.map(function (s) { return isFinite(s.values[i]) ? y(s.values[i]) : top + ph; })) : top + 4;
+      showTip(frame, x, Math.max(top + 40, topY), data.categories[i], rows, width);
+      if (fromKeyboard) frame.tip.setAttribute("aria-live", "polite");
+    }
+    function clear() {
+      current = -1;
+      cross.classList.remove("is-on");
+      hoverDots.textContent = "";
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
+      hideTip(frame);
+    }
+    function indexAt(evt) {
+      var rect = root.getBoundingClientRect();
+      var px = evt.clientX - rect.left;
+      if (isLine) return n === 1 ? 0 : Math.round(((px - left) / pw) * (n - 1));
+      return Math.floor((px - left) / band);
+    }
+    bindPointer(frame, root, function (evt) {
+      var i = indexAt(evt);
+      if (i >= 0 && i < n) focusIndex(i); else clear();
+    }, clear, function (key) {
+      if (key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1), true);
+      else if (key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1), true);
+      else if (key === "Home") focusIndex(0, true);
+      else if (key === "End") focusIndex(n - 1, true);
+    });
+  }
+
+  function isTopPositive(series, i, si) {
+    for (var k = si + 1; k < series.length; k++) if (series[k].values[i] > 0) return false;
+    return true;
+  }
+  function isTopNegative(series, i, si) {
+    for (var k = si + 1; k < series.length; k++) if (series[k].values[i] < 0) return false;
+    return true;
+  }
+  function lastFinite(values) {
+    for (var i = values.length - 1; i >= 0; i--) if (isFinite(values[i])) return { i: i, v: values[i] };
+    return null;
+  }
+
+  function placeEndLabels(fig, data, layer, y, cx, fmt, x) {
+    var labels = [];
+    data.series.forEach(function (s) {
+      var last = lastFinite(s.values);
+      if (last) labels.push({ y: y(last.v), text: fmt.full(last.v) });
+    });
+    labels.sort(function (a, b) { return a.y - b.y; });
+    // If any two collide, drop the end labels: the legend and tooltip carry them.
+    for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 14) return;
+    labels.forEach(function (l) {
+      var t = svg("text", { x: x, y: l.y, "class": "chart-value-text", "dominant-baseline": "middle" }, layer);
+      t.textContent = l.text;
+    });
+  }
+
+  /* ---------- horizontal bars: bar, stacked-bar ---------- */
+
+  function drawHorizontal(fig, frame, data, type, width) {
+    var fmt = formatter(fig);
+    var stacked = type === "stacked-bar";
+    var n = data.categories.length;
+    var groups = stacked ? 1 : data.series.length;
+    var barH = groups > 1 ? 12 : (stacked ? 20 : 16);
+    var rowH = groups * barH + (groups - 1) * GAP + (width < 480 ? 26 : 18);
+    var narrow = width < 480;
+
+    var probe = svg("svg", { "class": "chart-svg" });
+    frame.plot.insertBefore(probe, frame.tip);
+    var axisFont = fontOf(frame.plot, "chart-axis-text");
+    var valueFont = fontOf(frame.plot, "chart-value-text");
+    probe.remove();
+
+    var hi = 0;
+    data.categories.forEach(function (_, i) {
+      if (stacked) {
+        var sum = 0;
+        data.series.forEach(function (s) { if (s.values[i] > 0) sum += s.values[i]; });
+        hi = Math.max(hi, sum);
+      } else {
+        data.series.forEach(function (s) { if (s.values[i] > hi) hi = s.values[i]; });
+      }
+    });
+    var yMax = parseFloat(fig.getAttribute("data-y-max"));
+    if (isFinite(yMax)) hi = yMax;
+
+    // On narrow screens the category label sits above its bar; on wide ones, to the left.
+    var labelCol = narrow ? 0 : Math.min(width * 0.32, Math.ceil(Math.max.apply(null, data.categories.map(function (c) { return textWidth(c, axisFont); }))) + 12);
+    var valueW = stacked || groups > 1 ? 0 : Math.ceil(Math.max.apply(null, data.series[0].values.map(function (v) { return textWidth(fmt.full(v), valueFont); }))) + 10;
+    var top = narrow ? 18 : 4;
+    var pw = Math.max(40, width - labelCol - valueW - 4);
+    var height = top + n * rowH + 4;
+    var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
+    frame.plot.insertBefore(root, frame.tip);
+    function xv(v) { return labelCol + (v / (hi || 1)) * pw; }
+
+    var marks = svg("g", { "class": "chart-marks" }, root);
+    var track = svg("g", { "class": "chart-tracks" }, root);
+    root.insertBefore(track, marks);
+
+    data.categories.forEach(function (c, i) {
+      var rowTop = top + i * rowH + (narrow ? 0 : (rowH - (groups * barH + (groups - 1) * GAP)) / 2);
+      var label = svg("text", {
+        x: narrow ? 0 : labelCol - 12,
+        y: narrow ? rowTop - 6 : rowTop + (groups * barH + (groups - 1) * GAP) / 2,
+        "class": "chart-axis-text is-category",
+        "text-anchor": narrow ? "start" : "end",
+        "dominant-baseline": narrow ? "auto" : "middle"
+      }, marks);
+      label.textContent = c;
+      if (narrow) rowTop += 0;
+      var base = 0;
+      data.series.forEach(function (s, si) {
+        var v = s.values[i];
+        if (!isFinite(v) || v <= 0) return;
+        var color = seriesColor(fig, s.slot, si);
+        var path;
+        if (stacked) {
+          var isEnd = isTopPositive(data.series, i, si);
+          var x1 = xv(base) + (base > 0 ? GAP : 0);
+          base += v;
+          var x2 = xv(base);
+          path = isEnd ? barPath(x1, rowTop, Math.max(0, x2 - x1), barH, BAR_RADIUS, "right") : rectPath(x1, rowTop, Math.max(0, x2 - x1), barH);
+        } else {
+          var by = rowTop + si * (barH + GAP);
+          path = barPath(labelCol, by, Math.max(1, xv(v) - labelCol), barH, BAR_RADIUS, "right");
+          if (groups === 1) {
+            var vt = svg("text", { x: xv(v) + 8, y: by + barH / 2, "class": "chart-value-text", "dominant-baseline": "middle" }, marks);
+            vt.textContent = fmt.full(v);
+          }
+        }
+        if (path) svg("path", { d: path, "class": "chart-mark", style: "--series:" + color, "data-i": i }, marks);
+      });
+      if (!stacked) {
+        svg("line", { x1: labelCol, x2: labelCol, y1: rowTop - 2, y2: rowTop + groups * barH + (groups - 1) * GAP + 2, "class": "chart-baseline" }, track);
+      }
+    });
+
+    var current = -1;
+    function focusIndex(i) {
+      if (i < 0 || i >= n) return;
+      current = i;
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) {
+        m.classList.toggle("is-dim", +m.getAttribute("data-i") !== i);
+      });
+      var rows = data.series.map(function (s, si) { return { name: s.name, value: fmt.full(s.values[i]), color: seriesColor(fig, s.slot, si) }; });
+      var rowTop = top + i * rowH;
+      showTip(frame, Math.min(width - 10, labelCol + pw * 0.5), rowTop + 4, data.categories[i], rows, width);
+    }
+    function clear() {
+      current = -1;
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
+      hideTip(frame);
+    }
+    bindPointer(frame, root, function (evt) {
+      var rect = root.getBoundingClientRect();
+      var i = Math.floor((evt.clientY - rect.top - top + (narrow ? 18 : 0)) / rowH);
+      if (i >= 0 && i < n) focusIndex(i); else clear();
+    }, clear, function (key) {
+      if (key === "ArrowDown" || key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1));
+      else if (key === "ArrowUp" || key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1));
+      else if (key === "Home") focusIndex(0);
+      else if (key === "End") focusIndex(n - 1);
+    });
+  }
+
+  /* ---------- segmented bar: one whole, split into parts ---------- */
+
+  function drawSegmented(fig, frame, data, width) {
+    var fmt = formatter(fig);
+    var s = data.series[0];
+    var total = s.values.reduce(function (a, v) { return a + (v > 0 ? v : 0); }, 0) || 1;
+    var height = 28;
+    var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
+    frame.plot.insertBefore(root, frame.tip);
+    var font = fontOf(frame.plot, "chart-inset-text");
+    var marks = svg("g", { "class": "chart-marks" }, root);
+    var parts = s.values.map(function (v, i) { return { v: v > 0 ? v : 0, i: i }; }).filter(function (p) { return p.v > 0; });
+    var avail = width - GAP * (parts.length - 1);
+    var x = 0;
+    var boxes = [];
+    parts.forEach(function (p, k) {
+      var w = (p.v / total) * avail;
+      var color = "var(--chart-" + Math.min(MAX_SERIES, p.i + 1) + ")";
+      var radius = Math.min(BAR_RADIUS, w / 2);
+      svg("rect", { x: x, y: 0, width: Math.max(0, w), height: height, rx: radius, "class": "chart-mark", style: "--series:" + color, "data-i": p.i }, marks);
+      var share = Math.round((p.v / total) * 100) + "%";
+      var tw = textWidth(share, font);
+      if (tw + 16 <= w) {
+        var fill = cssVar(fig, "--chart-" + Math.min(MAX_SERIES, p.i + 1));
+        var t = svg("text", { x: x + 8, y: height / 2, "class": "chart-inset-text " + (luminance(fill) > 0.32 ? "on-light" : "on-dark"), "dominant-baseline": "middle" }, marks);
+        t.textContent = share;
+      }
+      boxes.push({ x: x, w: w, i: p.i });
+      x += w + GAP;
+    });
+    var current = -1;
+    function focusPart(k) {
+      if (k < 0 || k >= boxes.length) return;
+      current = k;
+      var b = boxes[k];
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.toggle("is-dim", +m.getAttribute("data-i") !== b.i); });
+      var v = s.values[b.i];
+      showTip(frame, b.x + b.w / 2, 0, data.categories[b.i], [{ name: Math.round((v / total) * 100) + "% of " + fmt.full(total), value: fmt.full(v), color: "var(--chart-" + (b.i + 1) + ")" }], width);
+    }
+    function clear() {
+      current = -1;
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
+      hideTip(frame);
+    }
+    bindPointer(frame, root, function (evt) {
+      var rect = root.getBoundingClientRect();
+      var px = evt.clientX - rect.left;
+      for (var k = 0; k < boxes.length; k++) if (px >= boxes[k].x && px <= boxes[k].x + boxes[k].w + GAP) { focusPart(k); return; }
+      clear();
+    }, clear, function (key) {
+      if (key === "ArrowRight") focusPart(current < 0 ? 0 : Math.min(boxes.length - 1, current + 1));
+      else if (key === "ArrowLeft") focusPart(current < 0 ? boxes.length - 1 : Math.max(0, current - 1));
+    });
+  }
+
+  function bindPointer(frame, root, onMove, onLeave, onKey) {
+    var plot = frame.plot;
+    plot._chartHandlers && plot._chartHandlers.forEach(function (h) { plot.removeEventListener(h[0], h[1]); });
+    var handlers = [
+      ["pointermove", function (e) { if (e.pointerType !== "touch" || e.buttons === 0) onMove(e); }],
+      ["pointerdown", function (e) { onMove(e); }],
+      ["pointerleave", function () { onLeave(); }],
+      ["blur", function () { onLeave(); }],
+      ["keydown", function (e) {
+        if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) >= 0) { e.preventDefault(); onKey(e.key); }
+        else if (e.key === "Escape") onLeave();
+      }]
+    ];
+    handlers.forEach(function (h) { plot.addEventListener(h[0], h[1]); });
+    plot._chartHandlers = handlers;
+  }
+
+  /* ---------- sparkline ---------- */
+
+  function drawSpark(node) {
+    var values = (node.getAttribute("data-values") || "").split(",").map(parseNumber).filter(isFinite);
+    if (values.length < 2) return;
+    var w = node.clientWidth || 120, h = node.clientHeight || 32;
+    node.textContent = "";
+    var lo = Math.min.apply(null, values), hi = Math.max.apply(null, values);
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var pad = 5;
+    var root = svg("svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, "aria-hidden": "true", focusable: "false" }, node);
+    var pts = values.map(function (v, i) { return [pad + (i / (values.length - 1)) * (w - pad * 2), pad + (1 - (v - lo) / (hi - lo)) * (h - pad * 2)]; });
+    svg("path", { d: pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(""), "class": "spark-line" }, root);
+    var last = pts[pts.length - 1];
+    svg("circle", { cx: last[0], cy: last[1], r: 3.5, "class": "spark-dot" }, root);
+  }
+
+  /* ---------- wiring ---------- */
+
+  function draw(fig) {
+    var type = fig.getAttribute("data-chart") || "column";
+    var table = fig.querySelector("table");
+    if (!table) return;
+    var data = fig._chartData || readTable(table);
+    if (!data || !data.series.length || !data.categories.length) return;
+    fig._chartData = data;
+    var frame = fig._chartFrame || (fig._chartFrame = setupFrame(fig, data, type));
+    var old = frame.plot.querySelector("svg");
+    if (old) old.remove();
+    hideTip(frame);
+    var width = Math.floor(frame.plot.clientWidth);
+    if (width < 40) return;
+    if (type === "bar" || type === "stacked-bar") drawHorizontal(fig, frame, data, type, width);
+    else if (type === "segmented") drawSegmented(fig, frame, data, width);
+    else drawVertical(fig, frame, data, type, width);
+    frame.lastWidth = width;
+  }
+
+  function init(scope) {
+    scope = scope || document;
+    var figs = scope.querySelectorAll("figure.chart[data-chart]");
+    var sparks = scope.querySelectorAll(".spark[data-values]");
+    Array.prototype.forEach.call(figs, function (fig) {
+      try { draw(fig); } catch (err) { fig.classList.add("is-failed"); if (window.console) console.warn("charts.js:", err); }
+    });
+    Array.prototype.forEach.call(sparks, drawSpark);
+    if ("ResizeObserver" in window) {
+      var pending = false;
+      var ro = new ResizeObserver(function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () {
+          pending = false;
+          Array.prototype.forEach.call(figs, function (fig) {
+            var f = fig._chartFrame;
+            if (f && Math.floor(f.plot.clientWidth) !== f.lastWidth) draw(fig);
+          });
+          Array.prototype.forEach.call(sparks, drawSpark);
+        });
+      });
+      Array.prototype.forEach.call(figs, function (fig) { if (fig._chartFrame) ro.observe(fig._chartFrame.plot); });
+      Array.prototype.forEach.call(sparks, function (s) { ro.observe(s); });
+    }
+  }
+
+  window.BoncomCharts = { init: init, draw: draw };
+
+  function start() {
+    // Wait for web fonts so label measuring matches what is drawn.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { init(); });
+    else init();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();

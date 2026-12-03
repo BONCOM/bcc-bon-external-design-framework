@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample art: a peach field cut by an off-white diagonal, with a yellow corner</title>
+  <rect width="1600" height="1000" fill="#FDC8BE"/>
+  <path d="M0 0H1100L420 1000H0Z" fill="#EFEDE9"/>
+  <rect x="1300" y="0" width="300" height="330" fill="#FFED00"/>
+  <path d="M1600 1000H1180A420 420 0 0 1 1600 580Z" fill="#4180A8"/>
+</svg>

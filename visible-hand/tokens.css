@@ -1,0 +1,277 @@
+/* The Visible Hand look (DRAFT): design tokens.
+   boncom-design-framework 0.1.0. Code: MIT. Brand values: © The Visible Hand.
+   DRAFT: every value below still needs Andrew Bagley's sign-off (see GUIDE.md).
+
+   Where the values come from (full list in GUIDE.md and ../SOURCES.md):
+   - Colours: measured on thevisiblehand.co (About, Contact and home captures) and
+     read from the vector fills of the course's title and chapter cards (Radical
+     Influence card deck, Canva PDF). Navy #161E2A, gray #595959, off-white #EFEDE9
+     and charcoal #343332 are exact CSS values from the site. Yellow #FFED00, blue
+     #4180A8, peach #FDC8BE, coral #F44744 and black are exact fills on the cards
+     (yellow and blue also appear in the site CSS). The coral bar looks see-through
+     on the cards because it multiplies over the hand; its fill is solid #F44744.
+   - Derived colours (not on the site): a deeper blue that passes AA with white text,
+     a light blue tint, the chart steps and the status washes. Each is marked.
+   - Type: the course cards are set in Pragmatica (ParaType, commercial): Bold for
+     titles, Condensed Bold and Condensed Book for labels. It is not included.
+     Archivo (OFL, with a width axis) stands in for both, at 100% and 80% width.
+     Open Sans is the site's body face. The site's headings use Fira Sans (also
+     OFL), listed in GUIDE.md as an alternative.
+   - Layout, radius and shadows: measured on the site (4px corners, 50px buttons,
+     0 4px 20px rgba(0,0,0,.075) cards, 1340px box).
+
+   Rules for anyone editing a page:
+   - Use these names. Never type a hex value into a page.
+   - Pair every surface with its "on" colour (see the surface classes in base.css).
+   - The block between the @theme-slots markers is the only brand-specific colour and
+     font block. tools/pptx-to-framework.mjs can replace it; every other token reads
+     the slots. Values marked "extra" are optional; the roles fall back without them.
+
+   No dark mode: the site doesn't define one. Navy and charcoal bands are a design
+   device, applied with surface classes. */
+
+:root {
+  color-scheme: light;
+
+  /* ── 1. Theme slots (brand colours and fonts) ─────────────────────────── */
+  /* @theme-slots:start */
+  --theme-dark-1: #161E2A;        /* Navy (site headings, hero scrim). 16.8:1 with white */
+  --theme-light-1: #FFFFFF;       /* White. Page background */
+  --theme-dark-2: #343332;        /* Charcoal (home footer) */
+  --theme-light-2: #EFEDE9;       /* Off-white (About and Contact header, footer, essay band) */
+  --theme-accent-1: #FFED00;      /* Yellow (About CTA, poster fields). Fills only: 1.2:1 on white */
+  --theme-accent-2: #4180A8;      /* Blue (site buttons, poster quarter circles). Shapes and big type only */
+  --theme-accent-3: #C3DBEC;      /* Blue tint. Derived: OKLCH 0.88 0.035 239 */
+  --theme-accent-4: #2F7097;      /* Deep blue. Derived from #4180A8 (same hue), 5.4:1 with white: buttons, links */
+  --theme-accent-5: #FDC8BE;      /* Peach (poster wedges, Contact artwork) */
+  --theme-accent-6: #F44744;      /* Coral (the bar across the hand on the course title cards) */
+  --theme-link: #2F7097;          /* Deep blue: 5.4:1 on white, 4.6:1 on off-white */
+  --theme-link-visited: #174763;  /* Darker blue: 9.9:1 on white */
+  --theme-on-accent-1: #000000;   /* on Yellow 17.4:1 (poster black) */
+  --theme-on-accent-2: #000000;   /* on Blue 4.9:1 (white is only 4.3:1, navy 3.9:1) */
+  --theme-on-accent-3: #161E2A;   /* Navy on Blue tint 11.7:1 */
+  --theme-on-accent-4: #FFFFFF;   /* on Deep blue 5.4:1 */
+  --theme-on-accent-5: #161E2A;   /* Navy on Peach 11.3:1 */
+  --theme-on-accent-6: #161E2A;   /* Navy on Coral 4.7:1 (white is only 3.6:1) */
+  --theme-chart-1: #297CAE;       /* Blue, chart step     4.6:1 on white */
+  --theme-chart-2: #F44744;       /* Coral, brand exact   3.6:1 */
+  --theme-chart-3: #009589;       /* Teal                 3.7:1 */
+  --theme-chart-4: #B08505;       /* Ochre (yellow, darkened for marks) 3.4:1 */
+  --theme-chart-5: #7555A8;       /* Violet               5.8:1 */
+  --theme-chart-6: #418E47;       /* Green                4.1:1 */
+  --theme-chart-7: #CD568B;       /* Pink                 4.0:1 */
+  --theme-chart-8: #944E21;       /* Rust                 6.2:1 */
+  --theme-font-heading: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --theme-font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Visible Hand extras */
+  --theme-gray: #EFEDE9;          /* Off-white again: the site's quiet band and tag colour */
+  --theme-tint-1: #FDE0E0;        /* Coral wash. Derived, for "behind" status backgrounds */
+  --theme-tint-6: #FFED00;        /* Yellow: the highlight colour (steps, focus on dark, selection) */
+  --theme-text: #595959;          /* Gray body text (site paragraphs): 7.0:1 on white */
+  --theme-ink: #000000;           /* Poster black: label boxes, caps on yellow */
+  --theme-font-condensed: "Archivo", "Arial Narrow", sans-serif;   /* used at 80% width */
+  --theme-font-serif: "Archivo", "Helvetica Neue", Arial, sans-serif; /* no serif in this look */
+  /* @theme-slots:end */
+
+  /* ── 2. Brand names (read-only aliases) ──────────────────────────────────
+     The --vh-* names are for people. The --bc-* names exist only because the
+     shared components read them; they point at the Visible Hand colours. */
+  --vh-navy: var(--theme-dark-1);
+  --vh-white: var(--theme-light-1);
+  --vh-charcoal: var(--theme-dark-2);
+  --vh-offwhite: var(--theme-light-2);
+  --vh-yellow: var(--theme-accent-1);
+  --vh-blue: var(--theme-accent-2);
+  --vh-blue-tint: var(--theme-accent-3);
+  --vh-blue-deep: var(--theme-accent-4);
+  --vh-peach: var(--theme-accent-5);
+  --vh-coral: var(--theme-accent-6);
+  --vh-gray: var(--theme-text, color-mix(in srgb, var(--theme-dark-1) 70%, var(--theme-light-1)));
+  --vh-ink: var(--theme-ink, var(--theme-dark-1));
+
+  --bc-black: var(--theme-dark-1);
+  --bc-white: var(--theme-light-1);
+  --bc-gray: var(--theme-gray, var(--theme-light-2));
+  --bc-deep-plum: var(--theme-dark-2);
+  --bc-plum: var(--theme-link);
+  --bc-red: var(--theme-accent-1);
+  --bc-teal: var(--theme-accent-2);
+  --bc-teal-tint: var(--theme-accent-3);
+  --bc-forest: var(--theme-accent-4);
+  --bc-forest-tint: var(--theme-accent-5);
+  --bc-pink: var(--theme-accent-6);
+  --bc-pink-tint: var(--theme-tint-6, var(--theme-accent-1));
+
+  /* ── 3. Colour roles (components read these) ─────────────────────────── */
+  --color-bg: var(--theme-light-1);
+  --color-text: var(--vh-gray);                 /* #595959: 7.0:1 on white, 6.0:1 on off-white */
+  --color-heading: var(--theme-dark-1);         /* navy headings, as on the site */
+  --color-text-muted: color-mix(in srgb, var(--vh-gray) 92%, var(--theme-light-1));   /* #636363, 6.0:1 */
+  --color-text-subtle: color-mix(in srgb, var(--vh-gray) 92%, var(--theme-light-1));
+  --color-link: var(--theme-link);
+  --color-link-visited: var(--theme-link-visited);
+  --color-accent-text: var(--theme-link);
+  --color-line: color-mix(in srgb, var(--theme-dark-1) 13%, transparent);
+  --color-line-soft: color-mix(in srgb, var(--theme-dark-1) 7%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--theme-dark-1) 55%, var(--theme-light-1));  /* control outlines, 3.9:1 */
+  --color-surface-muted: var(--bc-gray);
+  --color-surface-soft: color-mix(in srgb, var(--bc-gray) 50%, var(--theme-light-1));     /* #F7F6F4 */
+  --color-focus: var(--theme-dark-1);
+  --color-focus-on-dark: var(--bc-pink-tint);
+  --color-selection: color-mix(in srgb, var(--theme-accent-1) 70%, transparent);
+
+  /* Status: always with a word and a shape (circle, diamond, square, ring).
+     The site has no green, so "good" is blue, "watch" is yellow, "behind" is coral. */
+  --status-good-bg: var(--theme-accent-3);
+  --status-good-fg: color-mix(in srgb, var(--theme-accent-4) 70%, var(--theme-dark-1));  /* #28576F, 5.5:1 on the tint */
+  --status-good: var(--status-good-fg);
+  --status-warn-bg: color-mix(in srgb, var(--theme-accent-1) 35%, var(--theme-light-1)); /* #FFF9A6 */
+  --status-warn-fg: var(--theme-dark-2);                                                 /* 11.6:1 */
+  --status-warn: var(--theme-dark-2);
+  --status-bad-bg: var(--theme-tint-1, color-mix(in srgb, var(--theme-accent-6) 22%, var(--theme-light-1)));
+  --status-bad-fg: color-mix(in srgb, var(--theme-accent-6) 55%, var(--theme-dark-1));   /* #903538, 6.2:1 on the wash */
+  --status-bad: var(--status-bad-fg);
+  --status-info-bg: var(--bc-gray);          --status-info-fg: var(--theme-dark-1);      --status-info: var(--theme-dark-1);
+
+  /* ── 4. Data-viz ─────────────────────────────────────────────────────────
+     Series in fixed order, never cycled. The brand colours are too light (yellow,
+     peach), too gray (blue #4180A8 has OKLCH chroma 0.090, under the 0.10 floor) to
+     be marks, so the palette keeps the brand hues where it can (coral is exact)
+     and adds steps that pass. Yellow is never a mark on white.
+     dataviz validate_palette.js, --mode light --surface #FFFFFF, on
+     #297CAE,#F44744,#009589,#B08505,#7555A8,#418E47,#CD568B,#944E21:
+       Lightness band  PASS  all 8 inside OKLCH L 0.43–0.78
+       Chroma floor    PASS  all 8 >= 0.10
+       CVD separation  PASS  worst adjacent #CD568B↔#418E47 ΔE 8.1 (deutan), tritan 12.1
+       Normal vision   PASS  worst adjacent #944E21↔#CD568B ΔE 17.9
+       Contrast        PASS  all 8 >= 3:1 on white
+     With --pairs all (scatter, maps) it fails (teal↔green ΔE 8.6), so charts that
+     put every series next to every other should use 4 series or fewer, or label
+     them directly. Charts sit on white cards: on off-white #EFEDE9 the ochre step
+     drops under 3:1. A 9th series folds into "Other" (--chart-other). */
+  --chart-1: var(--theme-chart-1);
+  --chart-2: var(--theme-chart-2);
+  --chart-3: var(--theme-chart-3);
+  --chart-4: var(--theme-chart-4);
+  --chart-5: var(--theme-chart-5);
+  --chart-6: var(--theme-chart-6);
+  --chart-7: var(--theme-chart-7);
+  --chart-8: var(--theme-chart-8);
+  --chart-other: color-mix(in srgb, var(--theme-dark-1) 42%, var(--theme-light-1));
+  --chart-muted: color-mix(in srgb, var(--theme-dark-1) 22%, var(--theme-light-1));
+  --chart-grid: color-mix(in srgb, var(--theme-dark-1) 9%, var(--theme-light-1));
+  --chart-axis: color-mix(in srgb, var(--theme-dark-1) 32%, var(--theme-light-1));
+  --chart-label: var(--color-text-muted);
+  --chart-value: var(--theme-dark-1);
+  --surface-chart: var(--theme-light-1);
+  /* Sequential (magnitude): deep blue, light to dark, ending in navy */
+  --seq-1: color-mix(in srgb, var(--theme-accent-4) 12%, var(--theme-light-1));
+  --seq-2: color-mix(in srgb, var(--theme-accent-4) 30%, var(--theme-light-1));
+  --seq-3: color-mix(in srgb, var(--theme-accent-4) 55%, var(--theme-light-1));
+  --seq-4: var(--theme-accent-4);
+  --seq-5: var(--theme-dark-1);
+  /* Diverging (above / below a midpoint): blue ↔ coral, off-white middle */
+  --div-neg: var(--theme-chart-2);
+  --div-mid: var(--bc-gray);
+  --div-pos: var(--theme-chart-1);
+
+  /* ── 5. Type ─────────────────────────────────────────────────────────────
+     Poster type: tight Pragmatica Bold capitals ("MY STORY") and heavy
+     mixed case ("Homework") with a yellow highlighter bar. Archivo at a touch over
+     normal width and weight 850 stands in. "MODULE 1" labels use Archivo at 80%
+     width. Body copy is Open Sans 400 in gray, as on the site. */
+  --font-sans: var(--theme-font-body);
+  --font-heading: var(--theme-font-heading);
+  --font-display: var(--theme-font-heading);
+  --font-condensed: var(--theme-font-condensed, var(--theme-font-heading));
+  --font-serif: var(--theme-font-serif, var(--theme-font-heading));
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --display-stretch: 104%;
+  --display-weight: 850;
+  --display-tracking: -0.025em;
+  --display-case: uppercase;
+  --label-stretch: 80%;          /* "MODULE 1" */
+
+  --fs-display: clamp(2.75rem, 0.8rem + 7.6vw, 9rem);    /* poster title: about 120px at 1440 */
+  --fs-title: clamp(2.5rem, 1.25rem + 5vw, 6rem);         /* page title */
+  --fs-h2: clamp(2rem, 1.25rem + 3vw, 4rem);              /* section title */
+  --fs-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);    /* site H3: 30 / 24px */
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);       /* site H4: 24 / 20px */
+  --fs-lede: clamp(1.125rem, 1rem + 0.55vw, 1.4375rem);
+  --fs-body: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);     /* site body: 18 / 16px */
+  --fs-ui: 0.9375rem;                                     /* 15px: tables, controls */
+  --fs-small: 0.875rem;                                   /* 14px */
+  --fs-label: 0.75rem;                                    /* 12px: the floor for anything read */
+  --fs-stat: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);         /* KPI values */
+
+  --lh-display: 0.9;
+  --lh-title: 0.94;
+  --lh-heading: 1.15;
+  --lh-lede: 1.5;
+  --lh-body: 1.6;          /* site: 28.8 / 18 */
+  --lh-ui: 1.45;
+
+  --weight-body: 400;      /* Open Sans Regular, as on the site */
+  --weight-ui: 400;
+  --weight-medium: 600;
+  --weight-strong: 700;    /* site buttons */
+  --weight-heading: 800;
+  --weight-black: 900;
+
+  --tracking-label: 0.06em;
+  --tracking-wide: 0.14em;
+  --tracking-button: 0.016em;   /* site buttons: 0.25px */
+
+  /* ── 6. Space, size and layout ───────────────────────────────────────── */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 2.5rem;    /* 40 */
+  --space-8: 3rem;      /* 48 */
+  --space-9: 4rem;      /* 64 */
+  --space-10: 5rem;     /* 80 */
+  --space-11: 6.25rem;  /* 100: site section padding */
+  --space-12: 8rem;     /* 128 */
+
+  --edge: clamp(1.25rem, 0.6rem + 2.2vw, 2.5rem);   /* site: 20px phone, 40px desktop */
+  --section-pad: clamp(2.5rem, 1rem + 5vw, 6.25rem); /* site: 40px phone, 100px desktop */
+  --panel-pad: clamp(1.5rem, 0.8rem + 3vw, 4rem);
+  --container: 83.75rem;       /* site: 1340px box */
+  --container-text: 51.875rem; /* site: 830px FAQ and essay column */
+  --measure: 66ch;
+
+  --radius-sm: 4px;    /* buttons, fields, cards (site) */
+  --radius-md: 4px;    /* panels and cards: the site uses 4px throughout */
+  --radius-lg: 8px;
+  --radius-round: 999px;
+
+  --line-w: 1px;
+  --rule-w: 2px;
+
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.075);  /* site cards and FAQ */
+  --shadow-lift: 0 2px 10px rgba(0, 0, 0, 0.1);    /* site CTA */
+  --shadow-field: none;                            /* site fields: a 1px border, no shadow */
+
+  /* ── 7. Motion (site: 0.2s hovers, 0.4s blocks) ──────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: ease;
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 400ms;
+  --dur-reveal: 700ms;
+
+  /* ── 8. Gradients (the posters use flat colour; these exist so shared
+     components that ask for a gradient still get Visible Hand colours) ── */
+  --gradient-plum-red: linear-gradient(135deg, var(--theme-dark-1) 0%, var(--theme-dark-1) 45%, var(--theme-accent-4) 100%);
+  --gradient-glow: linear-gradient(180deg, var(--theme-accent-1) 0%, var(--theme-accent-5) 60%, var(--theme-accent-6) 100%);
+  --gradient-forest: linear-gradient(180deg, var(--theme-accent-3) 0%, var(--theme-accent-2) 100%);
+
+  /* Layers */
+  --z-header: 100;
+  --z-tooltip: 200;
+}

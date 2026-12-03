@@ -1,0 +1,126 @@
+[
+  {
+    "family": "Archivo",
+    "file": "archivo-variable.woff2",
+    "style": "normal",
+    "weightRange": [
+      100.0,
+      900.0
+    ],
+    "stretchRange": [
+      62.0,
+      125.0
+    ],
+    "axes": {
+      "wght": {
+        "min": 100.0,
+        "default": 600.0,
+        "max": 900.0
+      },
+      "wdth": {
+        "min": 62.0,
+        "default": 100.0,
+        "max": 125.0
+      }
+    },
+    "version": "2.001",
+    "source": "https://raw.githubusercontent.com/Omnibus-Type/Archivo/211127690e8ff106c36c935f7e5e697114cff103/fonts/variable/Archivo%5Bwdth,wght%5D.ttf",
+    "sha256": "68476ed8cba00e8020e1feaa7d3ac225b947b07c0c7b25c84bfa2ee7721e7db4",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Archivo.txt",
+    "converted": true
+  },
+  {
+    "family": "Archivo",
+    "file": "archivo-variable-italic.woff2",
+    "style": "italic",
+    "weightRange": [
+      100.0,
+      900.0
+    ],
+    "stretchRange": [
+      62.0,
+      125.0
+    ],
+    "axes": {
+      "wght": {
+        "min": 100.0,
+        "default": 600.0,
+        "max": 900.0
+      },
+      "wdth": {
+        "min": 62.0,
+        "default": 100.0,
+        "max": 125.0
+      }
+    },
+    "version": "2.001",
+    "source": "https://raw.githubusercontent.com/Omnibus-Type/Archivo/211127690e8ff106c36c935f7e5e697114cff103/fonts/variable/Archivo-Italic%5Bwdth,wght%5D.ttf",
+    "sha256": "a6ea7eaf7ff7e4823f5795fc4439058b22a80beac4bb98ea3b5808aa024fbbdc",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Archivo.txt",
+    "converted": true
+  },
+  {
+    "family": "Open Sans",
+    "file": "open-sans-variable.woff2",
+    "style": "normal",
+    "weightRange": [
+      300.0,
+      800.0
+    ],
+    "stretchRange": [
+      75.0,
+      100.0
+    ],
+    "axes": {
+      "wght": {
+        "min": 300.0,
+        "default": 400.0,
+        "max": 800.0
+      },
+      "wdth": {
+        "min": 75.0,
+        "default": 100.0,
+        "max": 100.0
+      }
+    },
+    "version": "3.003",
+    "source": "https://raw.githubusercontent.com/googlefonts/opensans/6cbc400d4855abee59d85c4ed871d510399bce7b/fonts/variable/OpenSans%5Bwdth,wght%5D.ttf",
+    "sha256": "8dbf3d44655c72437f2a9acc46579058dc7d3f82b2231cfdd82d0d6d61145674",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-OpenSans.txt",
+    "converted": true
+  },
+  {
+    "family": "Open Sans",
+    "file": "open-sans-variable-italic.woff2",
+    "style": "italic",
+    "weightRange": [
+      300.0,
+      800.0
+    ],
+    "stretchRange": [
+      75.0,
+      100.0
+    ],
+    "axes": {
+      "wght": {
+        "min": 300.0,
+        "default": 400.0,
+        "max": 800.0
+      },
+      "wdth": {
+        "min": 75.0,
+        "default": 100.0,
+        "max": 100.0
+      }
+    },
+    "version": "3.003",
+    "source": "https://raw.githubusercontent.com/googlefonts/opensans/6cbc400d4855abee59d85c4ed871d510399bce7b/fonts/variable/OpenSans-Italic%5Bwdth,wght%5D.ttf",
+    "sha256": "6670f1b0660c86f673d2d04e3e5b2ce76a1208afd5c0f0916815786e6dbdfad5",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-OpenSans.txt",
+    "converted": true
+  }
+]

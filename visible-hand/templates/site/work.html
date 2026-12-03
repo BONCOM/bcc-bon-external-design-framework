@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules · The Visible Hand</title>
+<meta name="description" content="The course modules, with filters. Draft look, sample content.">
+<link rel="icon" href="../../logos/vh-square-mark-transparent-256.png" type="image/png">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../base.css">
+<link rel="stylesheet" href="../../components.css">
+<script src="../../charts.js" defer></script>
+<script src="../../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: small site, list page (The Visible Hand look, DRAFT).
+     The filters work on any list of [data-filter-item] rows (needs ui.js).
+     Module titles, lesson counts and times are SAMPLE content. -->
+
+<header class="site-header site-header--wordmark surface-offwhite">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <img data-brand-logo src="../../logos/vh-wordmark-hand-600.png" alt="The Visible Hand" width="600" height="290">
+    </a>
+    <nav class="site-nav" data-nav aria-label="Main">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="index.html">Course</a></li>
+        <li><a href="work.html" aria-current="page">Modules</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-yellow" aria-labelledby="hero-title">
+    <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="label-box">Radical Influence</p>
+      <p class="eyebrow">The modules · <span class="sample-tag">Sample titles</span></p>
+      <h1 class="page-header__title display" id="hero-title">Eight modules.</h1>
+      <p class="lede">Fifty principles in eight steps, from how decisions get made to how you'll know a campaign worked.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight" aria-labelledby="list-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="list-h">Modules</h2>
+      <form class="filters" id="module-filters" data-filters="#modules" data-filters-empty="#modules-empty" aria-label="Filter modules">
+        <fieldset class="filter-group">
+          <legend>Part</legend>
+          <div class="chips">
+            <button class="chip" type="button" data-filter="part" data-value="*" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="part" data-value="foundations" aria-pressed="false">Foundations</button>
+            <button class="chip" type="button" data-filter="part" data-value="tools" aria-pressed="false">Tools</button>
+            <button class="chip" type="button" data-filter="part" data-value="practice" aria-pressed="false">Practice</button>
+          </div>
+        </fieldset>
+        <div class="filter-group">
+          <label class="filter-group__label" for="format">Includes</label>
+          <select class="select" id="format" name="format">
+            <option value="*">Anything</option>
+            <option value="homework">Homework</option>
+            <option value="quiz">Quiz</option>
+            <option value="session">Working session</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-group__label" for="search">Search</label>
+          <input class="field field--search" id="search" type="search" placeholder="Principle or topic">
+        </div>
+        <p class="filters__count" aria-live="polite"></p>
+      </form>
+
+      <div class="grid grid--3" id="modules" style="margin-top:var(--space-6)">
+        <article class="card card--link" data-filter-item data-part="foundations" data-format="homework,quiz" data-search="story origin why">
+          <div class="card__media"><img src="../assets/sample-yellow-field.svg" alt="Sample art: yellow field, blue quarter circle and coral bar" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 1 · 3 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">My story</a></h3>
+          <p class="card__body">Why behavior change, and how to get the most from the course.</p>
+          <div class="card__foot cluster"><span class="tag tag--yellow">Foundations</span><span class="tag">Homework</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="foundations" data-format="homework,quiz" data-search="decisions habits system thinking">
+          <div class="card__media"><img src="../assets/sample-quarter-blue.svg" alt="Sample art: blue quarter circle over off-white" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 2 · 4 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">How decisions get made</a></h3>
+          <p class="card__body">Habits, shortcuts and the moment someone actually chooses.</p>
+          <div class="card__foot cluster"><span class="tag tag--yellow">Foundations</span><span class="tag">Quiz</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="foundations" data-format="homework,session" data-search="barriers benefits research">
+          <div class="card__media"><img src="../assets/sample-peach-wedge.svg" alt="Sample art: peach field cut by an off-white diagonal" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 3 · 3 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">Barriers and benefits</a></h3>
+          <p class="card__body">Find what stops people, then what would move them.</p>
+          <div class="card__foot cluster"><span class="tag tag--yellow">Foundations</span><span class="tag">Session</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="tools" data-format="homework,quiz" data-search="nudge defaults choice architecture">
+          <div class="card__media"><img src="../assets/sample-coral-bar.svg" alt="Sample art: coral bar crossing a yellow block" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 4 · 4 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">Nudges and defaults</a></h3>
+          <p class="card__body">Make the better choice the easier one, and do it ethically.</p>
+          <div class="card__foot cluster"><span class="tag tag--blue">Tools</span><span class="tag">Quiz</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="tools" data-format="homework" data-search="social proof norms">
+          <div class="card__media"><img src="../assets/sample-navy-shapes.svg" alt="Sample art: navy field with yellow, blue and peach shapes" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 5 · 3 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">Social proof</a></h3>
+          <p class="card__body">What other people do is the loudest message there is.</p>
+          <div class="card__foot cluster"><span class="tag tag--blue">Tools</span><span class="tag">Homework</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="tools" data-format="quiz,session" data-search="framing messengers loss">
+          <div class="card__media"><img src="../assets/sample-yellow-field.svg" alt="Sample art: yellow field, blue quarter circle and coral bar" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 6 · 3 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">Framing and messengers</a></h3>
+          <p class="card__body">Who says it, and how, changes what people hear.</p>
+          <div class="card__foot cluster"><span class="tag tag--blue">Tools</span><span class="tag">Session</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-part="practice" data-format="homework,quiz" data-search="foot in the door commitment consistency">
+          <div class="card__media"><img src="../assets/sample-peach-wedge.svg" alt="Sample art: peach field cut by an off-white diagonal" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Module 7 · 3 lessons</p>
+          <h3 class="card__title"><a class="card__link" href="#modules">Commitment and consistency</a></h3>
+          <p class="card__body">Foot-in-the-door and other ways small steps lead to big ones.</p>
+          <div class="card__foot cluster"><span class="tag tag--peach">Practice</span><span class="tag">Quiz</span></div>
+        </article>
+        <article class="card surface-navy" data-filter-item data-part="practice" data-format="session" data-search="measure evaluation results">
+          <p class="card__eyebrow">Module 8 · 3 lessons</p>
+          <h3 class="card__title">Measuring change</h3>
+          <p class="card__body">How you'll know it worked, and what to do when it didn't.</p>
+          <div class="card__foot cluster"><span class="tag tag--yellow">Practice</span><span class="tag tag--outline">Session</span></div>
+        </article>
+      </div>
+      <div class="empty" id="modules-empty" hidden style="margin-top:var(--space-6)">
+        <p class="empty__title">No modules match.</p>
+        <p>Try another part or format, or clear the search.</p>
+        <button class="btn btn--secondary btn--sm" type="reset" form="module-filters">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section surface-yellow cta" id="contact" aria-labelledby="cta-h">
+    <div class="vh-shapes" aria-hidden="true"><span class="vh-shapes__circle"></span><span class="vh-shapes__wedge"></span></div>
+    <div class="wrap">
+      <p class="label-box">Group places</p>
+      <h2 class="cta__title display" id="cta-h" style="margin-top:var(--space-6)">Bringing a team?</h2>
+      <p class="cta__deck">We run the course for whole teams, with working sessions on your own brief.</p>
+      <a class="btn btn--lg btn--arrow" href="mailto:hello@example.com">Ask about groups</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Turning psychology into performance.</p>
+      <div class="site-footer__cols">
+        <div><h2>Course</h2><ul><li><a href="index.html">Overview</a></li><li><a href="work.html">Modules</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h2>Contact</h2><p>hello@example.com<br>Sample address, replace before publishing.</p></div>
+        <div><h2>Note</h2><p>Draft look and sample content. Module titles and lesson counts are not real.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../../logos/vh-wordmark-hand-600.png" alt="The Visible Hand" width="600" height="290">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>The Visible Hand</span>. All rights reserved.</p></div>
+  </div>
+</footer>
+</body>
+</html>
