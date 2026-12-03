@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Boncom:** between about 900 and 1280 pixels wide, page header text (the lede and the details row) ran over the gradient bars. The text column now stops where the bars begin.
+- **The Visible Hand:** big figures in two-up stat rows scale down sooner, so "72%" no longer spills out of its column at 900 pixels wide.
+
 ## 0.1.0 · 3 December 2026
 
 First release.
