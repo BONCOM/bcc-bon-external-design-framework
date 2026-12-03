@@ -1,0 +1,233 @@
+/* Boncom look: design tokens.
+   boncom-design-framework 0.1.0. Code: MIT. Brand values: © Boncom, for Boncom work only.
+
+   Where the values come from (full list in ../SOURCES.md):
+   - Colours: Boncom Brand Hub, Style Guide 2026, Section 3 "Color" (exact hex values).
+   - Slot order: the Boncom PowerPoint template theme (ppt/theme/theme1.xml), which
+     stores the same colours as dk1, lt1, dk2, lt2 and accent1–6.
+   - Type: Style Guide 2026, Section 2 "Typography" (Mona Sans Black headlines, Mona Sans
+     Light body, Oswald SemiBold and Playfair 144 for emphasis).
+   - Layout, radius, motion: measured on boncom.com (December 2026).
+
+   Rules for anyone editing a page:
+   - Use these names. Never type a hex value into a page.
+   - Pair every surface with its "on" colour (see the surface classes in base.css).
+   - The block between the @theme-slots markers is the only brand-specific colour and
+     font block. tools/pptx-to-framework.mjs replaces it to make a client look, so every
+     other token reads the slots. Values marked "Boncom-only extra" are dropped for
+     client looks; the roles below fall back to computed values.
+
+   No dark mode: the Boncom brand doesn't define one. Dark sections are a design device
+   (black, deep plum and forest bands), applied with surface classes. */
+
+:root {
+  color-scheme: light;
+
+  /* ── 1. Theme slots (brand colours and fonts) ─────────────────────────── */
+  /* @theme-slots:start */
+  --theme-dark-1: #000000;        /* Black (core). Text, dark sections */
+  --theme-light-1: #FFFFFF;       /* White (core). Page background */
+  --theme-dark-2: #401320;        /* Deep Plum (secondary) */
+  --theme-light-2: #803E52;       /* Plum (secondary). The PowerPoint theme stores Plum in lt2 */
+  --theme-accent-1: #FF4037;      /* Red (secondary) */
+  --theme-accent-2: #9EC7C9;      /* Teal (accent) */
+  --theme-accent-3: #C4DDDF;      /* Teal tint (accent) */
+  --theme-accent-4: #374C45;      /* Forest (accent) */
+  --theme-accent-5: #B4C0B2;      /* Forest tint (accent) */
+  --theme-accent-6: #F77ACE;      /* Pink (accent) */
+  --theme-link: #803E52;          /* Plum: 7.7:1 on white */
+  --theme-link-visited: #401320;  /* Deep Plum: 15.8:1 on white */
+  --theme-on-accent-1: #000000;   /* on Red 6.0:1 (white is only 3.5:1) */
+  --theme-on-accent-2: #000000;   /* on Teal 11.5:1 */
+  --theme-on-accent-3: #000000;   /* on Teal tint 14.8:1 */
+  --theme-on-accent-4: #FFFFFF;   /* on Forest 9.2:1 */
+  --theme-on-accent-5: #000000;   /* on Forest tint 12.1:1 */
+  --theme-on-accent-6: #401320;   /* Deep Plum on Pink 6.5:1, as boncom.com pairs them */
+  --theme-chart-1: #803E52;       /* Plum (exact)        7.7:1 on white */
+  --theme-chart-2: #17999F;       /* Teal, chart step    3.5:1 */
+  --theme-chart-3: #FF4037;       /* Red (exact)         3.5:1 */
+  --theme-chart-4: #374C45;       /* Forest (exact)      9.2:1 */
+  --theme-chart-5: #E356A2;       /* Pink, chart step    3.4:1 */
+  --theme-chart-6: #63955B;       /* Forest tint, chart step 3.5:1 */
+  --theme-chart-7: #401320;       /* Deep Plum (exact)  15.8:1 */
+  --theme-chart-8: #7A7A7A;       /* Neutral             4.3:1 */
+  --theme-font-heading: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  --theme-font-body: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Boncom-only extras */
+  --theme-gray: #E4E4E4;          /* Gray (core) */
+  --theme-tint-1: #FFD9D7;        /* Red wash, derived for status backgrounds */
+  --theme-tint-6: #F79FDA;        /* Pink tint (accent), the boncom.com hero and CTA pink */
+  --theme-font-condensed: "Oswald", "Mona Sans", "Arial Narrow", sans-serif;
+  --theme-font-serif: "Playfair 144pt", "Playfair Display", Georgia, "Times New Roman", serif;
+  /* @theme-slots:end */
+
+  /* ── 2. Brand names (read-only aliases, so pages and docs can say "teal") ── */
+  --bc-black: var(--theme-dark-1);
+  --bc-white: var(--theme-light-1);
+  --bc-gray: var(--theme-gray, color-mix(in srgb, var(--theme-dark-1) 10.5%, var(--theme-light-1)));
+  --bc-deep-plum: var(--theme-dark-2);
+  --bc-plum: var(--theme-link);
+  --bc-red: var(--theme-accent-1);
+  --bc-teal: var(--theme-accent-2);
+  --bc-teal-tint: var(--theme-accent-3);
+  --bc-forest: var(--theme-accent-4);
+  --bc-forest-tint: var(--theme-accent-5);
+  --bc-pink: var(--theme-accent-6);
+  --bc-pink-tint: var(--theme-tint-6, color-mix(in srgb, var(--theme-accent-6) 72%, var(--theme-light-1)));
+
+  /* ── 3. Colour roles (components read these) ─────────────────────────── */
+  --color-bg: var(--theme-light-1);
+  --color-text: var(--theme-dark-1);
+  --color-heading: var(--theme-dark-1);
+  --color-text-muted: color-mix(in srgb, var(--theme-dark-1) 70%, var(--theme-light-1));   /* #4D4D4D, 8.5:1 */
+  --color-text-subtle: color-mix(in srgb, var(--theme-dark-1) 58%, var(--theme-light-1));  /* #6B6B6B, 5.3:1 */
+  --color-link: var(--theme-link);
+  --color-link-visited: var(--theme-link-visited);
+  --color-accent-text: var(--theme-link);       /* small accent text on light surfaces */
+  --color-line: color-mix(in srgb, var(--theme-dark-1) 12%, transparent);
+  --color-line-soft: color-mix(in srgb, var(--theme-dark-1) 7%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--theme-dark-1) 55%, var(--theme-light-1)); /* #737373, 4.7:1: control outlines */
+  --color-surface-muted: var(--bc-gray);
+  --color-surface-soft: color-mix(in srgb, var(--bc-gray) 45%, var(--theme-light-1));    /* #F3F3F3, the style guide's note box */
+  --color-focus: var(--theme-dark-1);
+  --color-focus-on-dark: var(--bc-pink-tint);
+  --color-selection: color-mix(in srgb, var(--bc-pink-tint) 60%, transparent);
+
+  /* Status: always with a word and a shape (circle, diamond, square, ring) */
+  --status-good-bg: var(--theme-accent-3);   --status-good-fg: var(--theme-accent-4);    --status-good: var(--theme-accent-4);
+  --status-warn-bg: var(--bc-pink-tint);     --status-warn-fg: var(--theme-dark-2);      --status-warn: var(--theme-dark-2);
+  --status-bad-bg: var(--theme-tint-1, color-mix(in srgb, var(--theme-accent-1) 20%, var(--theme-light-1)));
+  --status-bad-fg: color-mix(in srgb, var(--theme-accent-1) 58%, var(--theme-dark-1));  /* #94251F, 7.6:1 on the wash */
+  --status-bad: var(--status-bad-fg);
+  --status-info-bg: var(--bc-gray);          --status-info-fg: var(--theme-dark-1);      --status-info: var(--theme-dark-1);
+
+  /* ── 4. Data-viz ─────────────────────────────────────────────────────────
+     Series in fixed order, never cycled. Each clears 3:1 on white and passes the
+     adjacent-pair colour-blind check (OKLab ΔE ≥ 8, protan and deutan). Plum, Red,
+     Forest and Deep Plum are exact brand colours; Teal, Pink and Forest tint are
+     darker steps of the brand hues, because the brand tints are too light for marks.
+     A 9th series folds into "Other" (--chart-other). */
+  --chart-1: var(--theme-chart-1);
+  --chart-2: var(--theme-chart-2);
+  --chart-3: var(--theme-chart-3);
+  --chart-4: var(--theme-chart-4);
+  --chart-5: var(--theme-chart-5);
+  --chart-6: var(--theme-chart-6);
+  --chart-7: var(--theme-chart-7);
+  --chart-8: var(--theme-chart-8);
+  --chart-other: color-mix(in srgb, var(--theme-dark-1) 42%, var(--theme-light-1));   /* #949494, 3.0:1 */
+  --chart-muted: color-mix(in srgb, var(--theme-dark-1) 22%, var(--theme-light-1));   /* de-emphasised series */
+  --chart-grid: color-mix(in srgb, var(--theme-dark-1) 9%, var(--theme-light-1));
+  --chart-axis: color-mix(in srgb, var(--theme-dark-1) 30%, var(--theme-light-1));
+  --chart-label: var(--color-text-muted);
+  --chart-value: var(--color-text);
+  --surface-chart: var(--theme-light-1);
+  /* Sequential (magnitude): one hue, light to dark. Plum. */
+  --seq-1: color-mix(in srgb, var(--theme-link) 12%, var(--theme-light-1));
+  --seq-2: color-mix(in srgb, var(--theme-link) 30%, var(--theme-light-1));
+  --seq-3: color-mix(in srgb, var(--theme-link) 55%, var(--theme-light-1));
+  --seq-4: var(--theme-link);
+  --seq-5: var(--theme-dark-2);
+  /* Diverging (above / below a midpoint): Teal ↔ Red, grey middle */
+  --div-neg: var(--theme-chart-3);
+  --div-mid: var(--bc-gray);
+  --div-pos: var(--theme-chart-2);
+
+  /* ── 5. Type ─────────────────────────────────────────────────────────────
+     Mona Sans carries almost everything. Its width axis is the hierarchy:
+     condensed (75%) caps for display and section titles, as on boncom.com;
+     normal width Black and ExtraBold for smaller headings, as in the style guide
+     and the PowerPoint template; Light for body copy (the brand's body weight). */
+  --font-sans: var(--theme-font-body);
+  --font-heading: var(--theme-font-heading);
+  --font-display: var(--theme-font-heading);
+  --font-condensed: var(--theme-font-condensed, var(--theme-font-heading));
+  --font-serif: var(--theme-font-serif, var(--theme-font-heading));
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --display-stretch: 75%;
+  --display-weight: 780;
+  --display-tracking: -0.005em;
+  --display-case: uppercase;
+
+  --fs-display: clamp(3.5rem, 0.9rem + 11.6vw, 13rem);   /* hero line: 208px on boncom.com at 1440 */
+  --fs-title: clamp(2.75rem, 1.2rem + 6.2vw, 7.5rem);    /* page title */
+  --fs-h2: clamp(2.25rem, 1.15rem + 4.1vw, 5.25rem);     /* section title */
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --fs-lede: clamp(1.25rem, 1rem + 0.95vw, 1.8125rem);   /* 29px on boncom.com at 1440 */
+  --fs-body: 1.0625rem;                                   /* 17px */
+  --fs-ui: 0.9375rem;                                     /* 15px: tables, controls */
+  --fs-small: 0.875rem;                                   /* 14px */
+  --fs-label: 0.75rem;                                    /* 12px: the floor for anything read */
+  --fs-stat: clamp(2.75rem, 2rem + 2.6vw, 4.5rem);        /* KPI values */
+
+  --lh-display: 0.86;
+  --lh-title: 0.9;
+  --lh-heading: 1.12;
+  --lh-lede: 1.42;
+  --lh-body: 1.6;
+  --lh-ui: 1.4;
+
+  --weight-body: 300;      /* Mona Sans Light: the brand's body weight */
+  --weight-ui: 450;        /* tables, controls and small text read better a step heavier */
+  --weight-medium: 500;
+  --weight-strong: 650;
+  --weight-heading: 800;   /* Mona Sans ExtraBold */
+  --weight-black: 900;     /* Mona Sans Black: the primary headline weight */
+
+  --tracking-label: 0.08em;   /* small caps labels */
+  --tracking-wide: 0.24em;    /* the style guide's spaced caps ("S E C T I O N  3") */
+  --tracking-button: 0.04em;
+
+  /* ── 6. Space, size and layout ───────────────────────────────────────── */
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 2.5rem;    /* 40 */
+  --space-8: 3rem;      /* 48 */
+  --space-9: 4rem;      /* 64 */
+  --space-10: 5rem;     /* 80 */
+  --space-11: 6.5rem;   /* 104 */
+  --space-12: 8.5rem;   /* 136: boncom.com testimonial band */
+
+  --edge: clamp(1rem, 0.85rem + 0.6vw, 1.25rem);   /* page edge gutter: boncom.com runs 16–20px */
+  --section-pad: clamp(3.75rem, 2rem + 6vw, 8.5rem);
+  --panel-pad: clamp(1.5rem, 0.8rem + 3vw, 4rem);
+  --container: 90rem;          /* 1440 */
+  --container-text: 46rem;     /* reading column */
+  --measure: 66ch;
+
+  --radius-sm: 4px;    /* buttons, inputs, media (boncom.com) */
+  --radius-md: 6px;    /* panels, bands, cards, the footer (boncom.com) */
+  --radius-lg: 12px;
+  --radius-round: 999px;
+
+  --line-w: 1px;
+  --rule-w: 2px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(0, 0, 0, 0.06);
+  --shadow-lift: 0 4px 44px rgba(0, 0, 0, 0.25);   /* boncom.com testimonial cards */
+  --shadow-field: 0 1px 4px rgba(18, 25, 97, 0.08); /* boncom.com form fields */
+
+  /* ── 7. Motion (boncom.com) ──────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* headline reveal */
+  --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);  /* menu and cards */
+  --ease-std: ease;
+  --dur-fast: 200ms;
+  --dur-base: 300ms;     /* hovers */
+  --dur-slow: 800ms;     /* cards settling */
+  --dur-reveal: 1200ms;  /* headline letters */
+
+  /* ── 8. Gradients (Style Guide 2026: "curved forms, gradients, and movement") ── */
+  --gradient-plum-red: radial-gradient(120% 140% at 100% 0%, var(--theme-accent-1) 0%, color-mix(in srgb, var(--theme-accent-1) 55%, var(--theme-link)) 32%, var(--theme-link) 58%, var(--theme-dark-2) 100%);
+  --gradient-glow: linear-gradient(180deg, var(--theme-light-1) 0%, var(--bc-pink-tint) 34%, var(--theme-accent-1) 72%, color-mix(in srgb, var(--theme-accent-1) 70%, #E8661A) 100%);
+  --gradient-forest: linear-gradient(180deg, var(--theme-accent-3) 0%, var(--theme-accent-4) 55%, var(--theme-accent-5) 100%);
+
+  /* Layers */
+  --z-header: 100;
+  --z-tooltip: 200;
+}

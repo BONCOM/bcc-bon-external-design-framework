@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample image: pink rings</title>
+  <rect width="1600" height="1000" fill="#F79FDA"/>
+  <g fill="none" stroke="#803E52" stroke-width="2.5">
+    <circle cx="420" cy="1000" r="260"/>
+    <circle cx="420" cy="1000" r="380"/>
+    <circle cx="420" cy="1000" r="500"/>
+    <circle cx="420" cy="1000" r="620"/>
+    <circle cx="420" cy="1000" r="740"/>
+  </g>
+  <circle cx="420" cy="1000" r="150" fill="#FF4037"/>
+  <path d="M1600 0V420C1450 420 1320 300 1320 150V0Z" fill="#401320"/>
+</svg>

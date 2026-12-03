@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Good Habits Lab · Boncom</title>
+<meta name="description" content="Projects, with filters. Sample content.">
+<link rel="icon" href="../../logos/boncom-mark-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../base.css">
+<link rel="stylesheet" href="../../components.css">
+<script src="../../charts.js" defer></script>
+<script src="../../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: small site, work page. A filterable list of projects.
+     Each card's data-area and data-year feed the filters. SAMPLE content. -->
+
+<header class="site-header surface-black">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <img data-brand-logo src="../../logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+      <span class="brand__name">Good Habits Lab</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Main">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="work.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--short surface-black" aria-labelledby="hero-title">
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 1440 700" preserveAspectRatio="none"><path d="M-20 560C340 400 780 330 1460 290"/><path d="M-20 640C380 470 840 420 1460 400"/></svg>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">Projects · <span class="sample-tag">Sample</span></p>
+      <h1 class="hero__title display" id="hero-title">The work.</h1>
+      <p class="lede">Six projects, four areas, one question each time: what's the easiest thing that would make a difference?</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="list-h">
+    <div class="wrap">
+      <h2 class="sr-only" id="list-h">Projects</h2>
+      <form class="filters" id="project-filters" data-filters="#projects" data-filters-empty="#projects-empty" aria-label="Filter projects">
+        <fieldset class="filter-group">
+          <legend>Area</legend>
+          <div class="chips">
+            <button class="chip" type="button" data-filter="area" data-value="*" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="area" data-value="health" aria-pressed="false">Health</button>
+            <button class="chip" type="button" data-filter="area" data-value="environment" aria-pressed="false">Environment</button>
+            <button class="chip" type="button" data-filter="area" data-value="safety" aria-pressed="false">Safety</button>
+            <button class="chip" type="button" data-filter="area" data-value="education" aria-pressed="false">Education</button>
+          </div>
+        </fieldset>
+        <div class="filter-group">
+          <label class="filter-group__label" for="year">Year</label>
+          <select class="select" id="year" name="year">
+            <option value="*">All years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-group__label" for="search">Search</label>
+          <input class="field field--search" id="search" type="search" placeholder="Project or partner">
+        </div>
+        <p class="filters__count" aria-live="polite"></p>
+      </form>
+
+      <div class="grid grid--3" id="projects" style="margin-top:var(--space-6)">
+        <article class="card card--link" data-filter-item data-area="environment" data-year="2026" data-search="water lawn drought">
+          <div class="card__media"><img src="../assets/sample-wave-teal.svg" alt="Sample image: teal hills under a pale sun" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Environment · 2026</p>
+          <h3 class="card__title"><a class="card__link" href="#projects">Every drop counts</a></h3>
+          <p class="card__body">A tuna can on the lawn helped 41,000 households water 9% less.</p>
+          <div class="card__foot"><span class="tag tag--teal">Environment</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-area="health" data-year="2026" data-search="vaping teens quit">
+          <div class="card__media"><img src="../assets/sample-arcs-plum.svg" alt="Sample image: plum and red arcs" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Health · 2026</p>
+          <h3 class="card__title"><a class="card__link" href="#projects">Breathe easy</a></h3>
+          <p class="card__body">Helping teens who vape find a reason, and a plan, to stop.</p>
+          <div class="card__foot"><span class="tag tag--pink">Health</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-area="safety" data-year="2025" data-search="driving phones distracted">
+          <div class="card__media"><img src="../assets/sample-field.svg" alt="Sample image: dusk over a dark field" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Safety · 2025</p>
+          <h3 class="card__title"><a class="card__link" href="#projects">Eyes up</a></h3>
+          <p class="card__body">A phone-down pact for new drivers and the parents who ride with them.</p>
+          <div class="card__foot"><span class="tag tag--deep-plum">Safety</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-area="education" data-year="2025" data-search="reading literacy families">
+          <div class="card__media"><img src="../assets/sample-rings-pink.svg" alt="Sample image: pink rings" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Education · 2025</p>
+          <h3 class="card__title"><a class="card__link" href="#projects">Ready, set, read</a></h3>
+          <p class="card__body">Ten minutes a night, made easy for busy families.</p>
+          <div class="card__foot"><span class="tag tag--sage">Education</span></div>
+        </article>
+        <article class="card card--link" data-filter-item data-area="environment" data-year="2024" data-search="air transit commute">
+          <div class="card__media"><img src="../assets/sample-glow-bars.svg" alt="Sample image: warm gradient bars on cream" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Environment · 2024</p>
+          <h3 class="card__title"><a class="card__link" href="#projects">Clear the air</a></h3>
+          <p class="card__body">A one-week transit challenge that moved 4,000 drivers onto the bus.</p>
+          <div class="card__foot"><span class="tag tag--teal">Environment</span></div>
+        </article>
+        <article class="card surface-forest" data-filter-item data-area="health" data-year="2024" data-search="vaccines clinics">
+          <p class="card__eyebrow">Health · 2024</p>
+          <h3 class="card__title">Shots for tots</h3>
+          <p class="card__body">Text reminders, timed to paydays, lifted on-time vaccinations by 12 points.</p>
+          <div class="card__foot"><span class="tag tag--pink">Health</span></div>
+        </article>
+      </div>
+      <div class="empty" id="projects-empty" hidden style="margin-top:var(--space-6)">
+        <p class="empty__title">No projects match.</p>
+        <p>Try a different area or year, or clear the search.</p>
+        <button class="btn btn--secondary btn--sm" type="reset" form="project-filters">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel surface-pink cta" id="contact" aria-labelledby="cta-h" style="margin-top:var(--edge)">
+    <h2 class="cta__title display" id="cta-h">Have a habit worth changing?</h2>
+    <p class="cta__deck">Tell us what you want people to do. We'll help them do it.</p>
+    <a class="btn btn--lg btn--arrow" href="mailto:hello@example.com">Start a conversation</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">We help people make better choices.</p>
+      <div class="site-footer__cols">
+        <div><h2>Site</h2><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h2>Contact</h2><p>hello@example.com<br>Sample address, replace before publishing.</p></div>
+        <div><h2>Note</h2><p>Sample site for illustration. Names, projects and numbers are not real.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../../logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span></p></div>
+  </div>
+</footer>
+</body>
+</html>

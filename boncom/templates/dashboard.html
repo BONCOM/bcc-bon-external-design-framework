@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign dashboard · Boncom</title>
+<meta name="description" content="Weekly results for a behaviour-change campaign. Sample data.">
+<link rel="icon" href="../logos/boncom-mark-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../charts.js" defer></script>
+<script src="../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: dashboard. Every number on this page is SAMPLE DATA.
+     Replace the words and the numbers in the tables; the charts redraw
+     from the tables. Keep the "Sample data" tags until the data is real. -->
+
+<header class="site-header surface-black">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img data-brand-logo src="../logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+      <span class="brand__name">Campaign dashboard</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Dashboard sections">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#trends">Trends</a></li>
+        <li><a href="#channels">Channels</a></li>
+        <li><a href="#audiences">Audiences</a></li>
+        <li><a href="#next">Next steps</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-black" id="top">
+    <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="eyebrow">Spring campaign · <span class="sample-tag">Sample data</span></p>
+      <h1 class="page-header__title display">Every drop <span class="hl">counts.</span></h1>
+      <p class="lede">Week 13 of 13. Reach passed the goal, and households in the campaign zones are using 9% less water than last spring.</p>
+      <dl class="page-header__meta">
+        <div><dt>Client</dt><dd>Canyon Water District</dd></div>
+        <div><dt>Period</dt><dd>1 Mar – 31 May 2026</dd></div>
+        <div><dt>Updated</dt><dd>2 June 2026</dd></div>
+        <div><dt>Contact</dt><dd>Your account team</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- ── Headline numbers ───────────────────────────────────────────── -->
+  <section class="section section--tight" id="overview" aria-labelledby="overview-h">
+    <div class="wrap">
+      <div class="toolbar section__head">
+        <div>
+          <p class="eyebrow">01 · Overview</p>
+          <h2 class="title-lg display" id="overview-h">Where we are.</h2>
+        </div>
+        <a class="btn btn--secondary btn--sm btn--out no-print" href="#channels">Channel detail</a>
+      </div>
+      <div class="grid grid--4">
+        <div class="stat">
+          <p class="stat__label">People reached</p>
+          <p class="stat__value">3.4<span class="stat__unit">M</span></p>
+          <span class="spark" data-values="0.4,0.9,1.3,1.6,1.9,2.2,2.4,2.6,2.8,3.0,3.1,3.3,3.4" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-up is-good">+21%</span><span class="stat__note">vs goal of 2.8M</span></div>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Water use, campaign zones</p>
+          <p class="stat__value">−9<span class="stat__unit">%</span></p>
+          <span class="spark" data-values="0,-1,-1,-2,-3,-4,-5,-5,-6,-7,-8,-8,-9" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-down is-good">−9 pts</span><span class="stat__note">vs spring 2025; lower is better</span></div>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Tuna-can kits requested</p>
+          <p class="stat__value">8,240</p>
+          <span class="spark" data-values="210,480,690,720,640,610,580,620,700,690,660,640,600" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-down is-bad">−6%</span><span class="stat__note">vs last 4 weeks</span></div>
+        </div>
+        <div class="stat surface-black">
+          <p class="stat__label">Budget spent</p>
+          <p class="stat__value">$83<span class="stat__unit">K</span></p>
+          <span class="spark" data-values="6,12,19,25,31,38,45,51,58,64,71,77,83" aria-hidden="true"></span>
+          <div class="stat__foot"><span class="delta is-flat">On plan</span><span class="stat__note">of $90K</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Trends ─────────────────────────────────────────────────────── -->
+  <section class="section section--tight surface-gray" id="trends" aria-labelledby="trends-h">
+    <div class="wrap">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow">02 · Trends</p>
+          <h2 class="title-lg display" id="trends-h">What moved.</h2>
+        </div>
+        <p class="lede">Recall climbed fastest in weeks 2 to 5, when TV and social ran together. It has held since, with half the spend.</p>
+      </div>
+      <div class="grid grid--2">
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="line" data-format="percent" data-y-min="0">
+            <figcaption><span class="chart-title">Ad recall by week</span><span class="chart-sub">Share of adults who recall the campaign · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Week</th><th>Campaign zones</th><th>Other zones</th></tr></thead>
+              <tbody>
+                <tr><th>W1</th><td>12</td><td>11</td></tr><tr><th>W2</th><td>18</td><td>12</td></tr>
+                <tr><th>W3</th><td>24</td><td>13</td></tr><tr><th>W4</th><td>29</td><td>14</td></tr>
+                <tr><th>W5</th><td>33</td><td>15</td></tr><tr><th>W6</th><td>35</td><td>15</td></tr>
+                <tr><th>W7</th><td>36</td><td>16</td></tr><tr><th>W8</th><td>36</td><td>16</td></tr>
+                <tr><th>W9</th><td>37</td><td>16</td></tr><tr><th>W10</th><td>38</td><td>17</td></tr>
+                <tr><th>W11</th><td>38</td><td>17</td></tr><tr><th>W12</th><td>39</td><td>17</td></tr>
+                <tr><th>W13</th><td>39</td><td>18</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="column" data-format="compact">
+            <figcaption><span class="chart-title">Impressions by month</span><span class="chart-sub">Paid channels · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Month</th><th>Connected TV</th><th>Paid social</th><th>Search</th></tr></thead>
+              <tbody>
+                <tr><th>March</th><td>720000</td><td>910000</td><td>58000</td></tr>
+                <tr><th>April</th><td>680000</td><td>840000</td><td>64000</td></tr>
+                <tr><th>May</th><td>520000</td><td>660500</td><td>64200</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="bar" data-format="percent">
+            <figcaption><span class="chart-title">Why people water less</span><span class="chart-sub">Survey of 1,204 households, May · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Reason given</th><th>Share</th></tr></thead>
+              <tbody>
+                <tr><th>Tried the tuna-can test</th><td>41</td></tr>
+                <tr><th>Saw the water bill message</th><td>27</td></tr>
+                <tr><th>A neighbour mentioned it</th><td>18</td></tr>
+                <tr><th>Other</th><td>14</td></tr>
+              </tbody>
+            </table>
+          </figure>
+        </div>
+        <div class="card chart-card surface-white">
+          <figure class="chart" data-chart="segmented" data-format="currency">
+            <figcaption><span class="chart-title">Where the budget went</span><span class="chart-sub">$83,030 spent of $90,000 · Sample data</span></figcaption>
+            <table>
+              <thead><tr><th>Line</th><th>Spend</th></tr></thead>
+              <tbody>
+                <tr><th>Connected TV</th><td>42300</td></tr>
+                <tr><th>Paid social</th><td>18750</td></tr>
+                <tr><th>Out of home</th><td>12000</td></tr>
+                <tr><th>Search</th><td>9980</td></tr>
+              </tbody>
+            </table>
+          </figure>
+          <div class="meter" style="margin-top:var(--space-5)">
+            <div class="meter__top"><span>Budget used</span><strong>92%</strong></div>
+            <span class="meter__track"><span class="meter__fill" style="--value:92%"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Channels ───────────────────────────────────────────────────── -->
+  <section class="section section--tight" id="channels" aria-labelledby="channels-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">03 · Channels</p>
+        <h2 class="title-lg display" id="channels-h">Channel by channel.</h2>
+      </div>
+      <form class="filters no-print" data-filters="#channel-rows" data-filters-empty="#channel-empty" aria-label="Filter channels">
+        <fieldset class="filter-group">
+          <legend>Type</legend>
+          <div class="chips">
+            <button class="chip" type="button" data-filter="type" data-value="*" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="type" data-value="paid" aria-pressed="false">Paid</button>
+            <button class="chip" type="button" data-filter="type" data-value="owned" aria-pressed="false">Owned</button>
+            <button class="chip" type="button" data-filter="type" data-value="earned" aria-pressed="false">Earned</button>
+          </div>
+        </fieldset>
+        <div class="filter-group">
+          <label class="filter-group__label" for="status-filter">Status</label>
+          <select class="select" id="status-filter" name="status">
+            <option value="*">Any status</option>
+            <option value="good">On track</option>
+            <option value="warn">Watch</option>
+            <option value="bad">Behind</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-group__label" for="channel-search">Search</label>
+          <input class="field field--search" id="channel-search" type="search" placeholder="Channel name">
+        </div>
+        <p class="filters__count" aria-live="polite"></p>
+      </form>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Channel results, sample data" style="margin-top:var(--space-5)">
+        <table class="table">
+          <caption>All figures 1 March – 31 May 2026 · <span class="sample-tag">Sample data</span></caption>
+          <thead>
+            <tr><th scope="col">Channel</th><th scope="col">Type</th><th scope="col" class="num">Spend</th><th scope="col" class="num">Impressions</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Cost per click</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody id="channel-rows">
+            <tr data-filter-item data-type="paid" data-status="good"><th scope="row">Connected TV</th><td>Paid</td><td class="num">$42,300</td><td class="num">1,920,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="paid" data-status="good"><th scope="row">Paid social</th><td>Paid</td><td class="num">$18,750</td><td class="num">2,410,500</td><td class="num">34,230</td><td class="num">$0.55</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="paid" data-status="warn"><th scope="row">Search</th><td>Paid</td><td class="num">$9,980</td><td class="num">186,200</td><td class="num">11,358</td><td class="num">$0.88</td><td><span class="badge badge--warn">Watch</span></td></tr>
+            <tr data-filter-item data-type="paid" data-status="bad"><th scope="row">Out of home</th><td>Paid</td><td class="num">$12,000</td><td class="num">880,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--bad">Behind</span></td></tr>
+            <tr data-filter-item data-type="owned" data-status="good"><th scope="row">Email to customers</th><td>Owned</td><td class="num">$0</td><td class="num">96,400</td><td class="num">7,712</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="owned" data-status="warn"><th scope="row">Bill insert</th><td>Owned</td><td class="num">$0</td><td class="num">104,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--warn">Watch</span></td></tr>
+            <tr data-filter-item data-type="earned" data-status="good"><th scope="row">Local news</th><td>Earned</td><td class="num">$0</td><td class="num">412,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="channel-empty" hidden style="margin-top:var(--space-5)">
+        <p class="empty__title">No channels match.</p>
+        <p>Try another type or status, or clear the search.</p>
+      </div>
+      <div class="grid grid--2" style="margin-top:var(--space-6)">
+        <div class="callout callout--warn"><p class="callout__title">Search costs are up</p><p>Cost per click rose 14% after another advertiser started bidding on "lawn watering". We have moved $1,500 to paid social for June.</p></div>
+        <div class="callout callout--bad"><p class="callout__title">Two billboards went up late</p><p>The I-15 and State Street boards went live three weeks late. The vendor has added two free weeks in June.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Audiences ──────────────────────────────────────────────────── -->
+  <section class="section section--tight surface-teal-tint" id="audiences" aria-labelledby="audiences-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">04 · Audiences</p>
+        <h2 class="title-lg display" id="audiences-h">Who acted.</h2>
+      </div>
+      <div class="tabs" data-tabs aria-label="Results by audience">
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">Families</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">52%</p><p class="stat__label">tried the test</p></div>
+              <div><p class="stat__value">−11%</p><p class="stat__label">water use</p></div>
+            </div>
+            <p class="lede">Families were the most likely to try the tuna-can test and to tell a neighbour. Kids asked to do it again the next week.</p>
+          </div>
+        </section>
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">Retirees</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">38%</p><p class="stat__label">tried the test</p></div>
+              <div><p class="stat__value">−14%</p><p class="stat__label">water use</p></div>
+            </div>
+            <p class="lede">Retirees cut the most water per household, mostly by moving watering to early morning.</p>
+          </div>
+        </section>
+        <section class="tabs__panel">
+          <h3 class="tabs__panel-title">Renters</h3>
+          <div class="split split--center">
+            <div class="stat-row">
+              <div><p class="stat__value">9%</p><p class="stat__label">tried the test</p></div>
+              <div><p class="stat__value">−2%</p><p class="stat__label">water use</p></div>
+            </div>
+            <p class="lede">Most renters don't control the sprinklers. Next season speaks to landlords and HOAs instead.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Next steps ─────────────────────────────────────────────────── -->
+  <section class="section section--tight" id="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">05 · Next steps</p>
+        <h2 class="title-lg display" id="next-h">What happens next.</h2>
+      </div>
+      <ol class="timeline timeline--across">
+        <li class="timeline__item is-done"><p class="timeline__date">31 May</p><p class="timeline__title">Spring flight ends</p><p class="timeline__body">All paid media off. Owned channels continue.</p></li>
+        <li class="timeline__item is-current"><p class="timeline__date">14 June</p><p class="timeline__title">Results readout</p><p class="timeline__body">Full report and survey findings with the district board.</p></li>
+        <li class="timeline__item"><p class="timeline__date">1 July</p><p class="timeline__title">Summer flight</p><p class="timeline__body">Landlord and HOA push, if approved.</p></li>
+        <li class="timeline__item"><p class="timeline__date">September</p><p class="timeline__title">Season review</p><p class="timeline__body">Compare with metered use for the year.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Change behavior for good.</p>
+      <div class="site-footer__cols">
+        <div><h2>This dashboard</h2><ul><li><a href="#overview">Overview</a></li><li><a href="#trends">Trends</a></li><li><a href="#channels">Channels</a></li><li><a href="#next">Next steps</a></li></ul></div>
+        <div><h2>About the data</h2><p>Sample data for illustration. Replace with figures from the media platforms and the district's meter reads.</p></div>
+        <div><h2>Questions</h2><p>Contact your <span data-brand-name>Boncom</span> account team.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span>. Prepared for Canyon Water District.</p><p>Updated 2 June 2026</p></div>
+  </div>
+</footer>
+</body>
+</html>

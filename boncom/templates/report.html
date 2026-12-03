@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring results report · Boncom</title>
+<meta name="description" content="A results report for a behaviour-change campaign. Sample data.">
+<link rel="icon" href="../logos/boncom-mark-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../components.css">
+<script src="../charts.js" defer></script>
+<script src="../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: report. Long-form findings that also print well (File > Print >
+     Save as PDF). Every number and quote here is SAMPLE content. -->
+
+<header class="site-header surface-black">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img data-brand-logo src="../logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+      <span class="brand__name">Results report</span>
+    </a>
+    <button class="btn btn--sm btn--secondary no-print" type="button" data-print hidden>Save as PDF</button>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-deep-plum" id="top">
+    <div class="art-bars art-bars--plum" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="eyebrow">Results report · <span class="sample-tag">Sample data</span></p>
+      <h1 class="page-header__title display">Spring, by the <span class="hl">numbers.</span></h1>
+      <p class="lede">What the Every Drop Counts campaign changed, what people told us, and what we recommend for summer.</p>
+      <dl class="page-header__meta">
+        <div><dt>Prepared for</dt><dd>Canyon Water District</dd></div>
+        <div><dt>Campaign</dt><dd>1 Mar – 31 May 2026</dd></div>
+        <div><dt>Published</dt><dd>14 June 2026</dd></div>
+        <div><dt>Reading time</dt><dd>8 minutes</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap report">
+    <nav class="report__nav" aria-label="Contents">
+      <p class="eyebrow">Contents</p>
+      <ol class="toc">
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#brief">The brief</a></li>
+        <li><a href="#results">What happened</a></li>
+        <li><a href="#voices">What people said</a></li>
+        <li><a href="#channels">Channel results</a></li>
+        <li><a href="#recommend">What we recommend</a></li>
+        <li><a href="#method">How we measured</a></li>
+      </ol>
+    </nav>
+
+    <article class="report__body">
+
+      <section class="report__section" id="summary" aria-labelledby="summary-h">
+        <p class="eyebrow">Section 1</p>
+        <h2 class="display" id="summary-h">Summary.</h2>
+        <p class="lede">Households in the campaign zones used 9% less water this spring than last, while use elsewhere fell by 2%. The tuna-can test did most of the work: it gave people one easy thing to do.</p>
+        <div class="stat-row">
+          <div><p class="stat__value">−9%</p><p class="stat__label">water use in campaign zones, against −2% elsewhere</p></div>
+          <div><p class="stat__value">3.4M</p><p class="stat__label">people reached, 21% above the goal</p></div>
+          <div><p class="stat__value">41%</p><p class="stat__label">of people who cut back did so after trying the test</p></div>
+        </div>
+        <div class="callout callout--good">
+          <p class="callout__title">Our recommendation</p>
+          <p>Run a summer flight aimed at landlords and HOAs, who control watering for most renters. Keep the tuna-can test at the centre.</p>
+        </div>
+      </section>
+
+      <section class="report__section" id="brief" aria-labelledby="brief-h">
+        <p class="eyebrow">Section 2</p>
+        <h2 class="display" id="brief-h">The brief.</h2>
+        <div>
+          <div class="module">
+            <h3 class="label">The challenge</h3>
+            <div class="module__body"><p>Summer demand was outgrowing supply. Most residents already agreed water was worth saving, but use kept rising.</p></div>
+          </div>
+          <div class="module">
+            <h3 class="label">The insight</h3>
+            <div class="module__body"><p>People didn't know how much water their lawn needed, so they watered "to be safe". Facts about the drought didn't change that.</p></div>
+          </div>
+          <div class="module">
+            <h3 class="label">The ask</h3>
+            <div class="module__body"><p>Put an empty tuna can on the lawn, run the sprinkler until it's full, and set the timer to that.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="report__section" id="results" aria-labelledby="results-h">
+        <p class="eyebrow">Section 3</p>
+        <h2 class="display" id="results-h">What happened.</h2>
+        <p>Recall rose quickly once TV and social ran together in weeks 2 to 5, then held steady at around 38% with half the spend. People who remembered the campaign were three times as likely to have tried the test.</p>
+        <figure class="chart" data-chart="line" data-format="percent" data-y-min="0">
+          <figcaption><span class="chart-title">Ad recall by week</span><span class="chart-sub">Share of adults who recall the campaign · Sample data</span></figcaption>
+          <table>
+            <thead><tr><th>Week</th><th>Campaign zones</th><th>Other zones</th></tr></thead>
+            <tbody>
+              <tr><th>W1</th><td>12</td><td>11</td></tr><tr><th>W2</th><td>18</td><td>12</td></tr>
+              <tr><th>W3</th><td>24</td><td>13</td></tr><tr><th>W4</th><td>29</td><td>14</td></tr>
+              <tr><th>W5</th><td>33</td><td>15</td></tr><tr><th>W6</th><td>35</td><td>15</td></tr>
+              <tr><th>W7</th><td>36</td><td>16</td></tr><tr><th>W8</th><td>36</td><td>16</td></tr>
+              <tr><th>W9</th><td>37</td><td>16</td></tr><tr><th>W10</th><td>38</td><td>17</td></tr>
+              <tr><th>W11</th><td>38</td><td>17</td></tr><tr><th>W12</th><td>39</td><td>17</td></tr>
+              <tr><th>W13</th><td>39</td><td>18</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <p>Water use followed. The gap between campaign zones and the rest of the district opened in April, when lawns start to need water, and widened every week after.</p>
+        <figure class="chart" data-chart="column" data-format="number" data-unit="%">
+          <figcaption><span class="chart-title">Change in water use against spring 2025</span><span class="chart-sub">Metered use by month · Sample data</span></figcaption>
+          <table>
+            <thead><tr><th>Month</th><th>Campaign zones</th><th>Other zones</th></tr></thead>
+            <tbody>
+              <tr><th>March</th><td>-3</td><td>-1</td></tr>
+              <tr><th>April</th><td>-8</td><td>-2</td></tr>
+              <tr><th>May</th><td>-12</td><td>-3</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section class="report__section" id="voices" aria-labelledby="voices-h">
+        <p class="eyebrow">Section 4</p>
+        <h2 class="display" id="voices-h">What people said.</h2>
+        <p>We surveyed 1,204 households in May and spoke to 24 in person. Most people who cut back said the test made the decision for them.</p>
+        <figure class="chart" data-chart="bar" data-format="percent">
+          <figcaption><span class="chart-title">Main reason for watering less</span><span class="chart-sub">Households who cut back, n = 512 · Sample data</span></figcaption>
+          <table>
+            <thead><tr><th>Reason</th><th>Share</th></tr></thead>
+            <tbody>
+              <tr><th>Tried the tuna-can test</th><td>41</td></tr>
+              <tr><th>Saw the water bill message</th><td>27</td></tr>
+              <tr><th>A neighbour mentioned it</th><td>18</td></tr>
+              <tr><th>Other</th><td>14</td></tr>
+            </tbody>
+          </table>
+        </figure>
+        <blockquote class="pull-quote">
+          <p>I'd been watering for an hour. The can filled up in <em>eighteen minutes.</em></p>
+          <cite>Homeowner, interview, May 2026 (sample quote)</cite>
+        </blockquote>
+        <div class="grid grid--2">
+          <figure class="quote surface-teal-tint">
+            <blockquote><p>My kids wanted to do the test every Saturday. It turned into a game.</p></blockquote>
+            <figcaption><span class="avatar avatar--sm avatar--pink" aria-hidden="true">P</span><span><span class="quote__name">Parent</span><span class="quote__role">Sample quote · survey</span></span></figcaption>
+          </figure>
+          <figure class="quote surface-gray">
+            <blockquote><p>I rent. I'd love to water less, but the sprinklers aren't mine to change.</p></blockquote>
+            <figcaption><span class="avatar avatar--sm" aria-hidden="true">R</span><span><span class="quote__name">Renter</span><span class="quote__role">Sample quote · interview</span></span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="report__section" id="channels" aria-labelledby="channels-h">
+        <p class="eyebrow">Section 5</p>
+        <h2 class="display" id="channels-h">Channel results.</h2>
+        <p>Connected TV built recall fastest. Paid social was the cheapest way to get people to request a test kit. Search costs rose in May and are worth watching.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Channel results, sample data">
+          <table class="table">
+            <caption>1 March – 31 May 2026 · <span class="sample-tag">Sample data</span></caption>
+            <thead><tr><th scope="col">Channel</th><th scope="col" class="num">Spend</th><th scope="col" class="num">Reach</th><th scope="col" class="num">Kit requests</th><th scope="col" class="num">Cost per request</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Connected TV</th><td class="num">$42,300</td><td class="num">1.4M</td><td class="num">2,180</td><td class="num">$19.40</td></tr>
+              <tr><th scope="row">Paid social</th><td class="num">$18,750</td><td class="num">1.2M</td><td class="num">3,960</td><td class="num">$4.73</td></tr>
+              <tr><th scope="row">Search</th><td class="num">$9,980</td><td class="num">0.2M</td><td class="num">1,410</td><td class="num">$7.08</td></tr>
+              <tr><th scope="row">Out of home</th><td class="num">$12,000</td><td class="num">0.6M</td><td class="num">690</td><td class="num">$17.39</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td class="num">$83,030</td><td class="num">3.4M</td><td class="num">8,240</td><td class="num">$10.08</td></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="report__section" id="recommend" aria-labelledby="recommend-h">
+        <p class="eyebrow">Section 6</p>
+        <h2 class="display" id="recommend-h">What we recommend.</h2>
+        <ol class="steps">
+          <li><p class="steps__title">Talk to the people who control the sprinklers</p><p class="steps__body">Landlords and HOAs set watering for most renters. A short landlord kit and two HOA presentations would reach about 14,000 homes.</p></li>
+          <li><p class="steps__title">Keep the tuna-can test at the centre</p><p class="steps__body">It was the main reason people changed. New creative should show it, not explain the drought.</p></li>
+          <li><p class="steps__title">Shift search budget to social</p><p class="steps__body">Move $1,500 a month while search costs stay high, and review in August.</p></li>
+          <li><p class="steps__title">Measure against the meter, not just the survey</p><p class="steps__body">Agree a meter-read comparison with the district before the summer flight starts.</p></li>
+        </ol>
+        <div class="callout">
+          <p class="callout__title">Decision needed by 21 June</p>
+          <p>Approve the summer flight budget of $38,000 so media can be booked for 1 July.</p>
+        </div>
+      </section>
+
+      <section class="report__section" id="method" aria-labelledby="method-h">
+        <p class="eyebrow">Section 7</p>
+        <h2 class="display" id="method-h">How we measured.</h2>
+        <dl class="dl-grid">
+          <dt>Water use</dt><dd>District meter reads for 41,000 homes, compared with the same months in 2025.</dd>
+          <dt>Recall</dt><dd>Weekly online panel of 300 adults, campaign and other zones.</dd>
+          <dt>Survey</dt><dd>1,204 households, 6–20 May 2026. Margin of error ±2.8 points.</dd>
+          <dt>Media</dt><dd>Platform reports, checked against invoices.</dd>
+        </dl>
+        <p class="small muted">All figures in this template are sample data for illustration.</p>
+        <h3>The team</h3>
+        <ul class="people">
+          <li class="person"><span class="avatar" aria-hidden="true">SL</span><p class="person__name">Sam Lee</p><p class="person__role">Account director</p></li>
+          <li class="person"><span class="avatar" aria-hidden="true">PK</span><p class="person__name">Priya Kaur</p><p class="person__role">Strategy and research</p></li>
+          <li class="person"><span class="avatar" aria-hidden="true">DM</span><p class="person__name">Diego Martín</p><p class="person__role">Creative director</p></li>
+          <li class="person"><span class="avatar" aria-hidden="true">TO</span><p class="person__name">Taylor Osei</p><p class="person__role">Media</p></li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">We help people make better choices.</p>
+      <div class="site-footer__cols">
+        <div><h2>This report</h2><ul><li><a href="#summary">Summary</a></li><li><a href="#results">What happened</a></li><li><a href="#recommend">What we recommend</a></li></ul></div>
+        <div><h2>About the data</h2><p>Sample data for illustration. Replace before sharing.</p></div>
+        <div><h2>Questions</h2><p>Contact your <span data-brand-name>Boncom</span> account team.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span>. Prepared for Canyon Water District.</p><p>Published 14 June 2026</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample image: teal and forest waves</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4DDDF"/>
+      <stop offset="1" stop-color="#9EC7C9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <path d="M0 560C260 470 520 470 800 560S1340 650 1600 560V1000H0Z" fill="#B4C0B2"/>
+  <path d="M0 680C300 600 560 610 820 690S1360 770 1600 680V1000H0Z" fill="#6F857A"/>
+  <path d="M0 800C320 730 600 740 860 810S1380 880 1600 800V1000H0Z" fill="#374C45"/>
+  <circle cx="1190" cy="300" r="120" fill="#FFFFFF" fill-opacity="0.55"/>
+</svg>

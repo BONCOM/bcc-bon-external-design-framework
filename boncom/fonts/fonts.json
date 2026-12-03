@@ -1,0 +1,180 @@
+[
+  {
+    "family": "Mona Sans",
+    "file": "mona-sans-variable.woff2",
+    "style": "normal",
+    "weightRange": [
+      200.0,
+      900.0
+    ],
+    "stretchRange": [
+      75.0,
+      125.0
+    ],
+    "axes": {
+      "wdth": {
+        "min": 75.0,
+        "default": 100.0,
+        "max": 125.0
+      },
+      "wght": {
+        "min": 200.0,
+        "default": 200.0,
+        "max": 900.0
+      },
+      "opsz": {
+        "min": 0.0,
+        "default": 0.0,
+        "max": 100.0
+      }
+    },
+    "version": "2.0.27",
+    "source": "https://github.com/github/mona-sans/releases/download/v2.0.27/mona-sans-webfonts-v2.0.27.zip#fonts/webfonts/variable/MonaSansVF%5Bwdth,opsz,wght%5D.woff2",
+    "sha256": "875ad1fab0c1f4854927fa8086963fb6ddd4608b04a58b267cddf8a9d78f80d3",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-MonaSans.txt",
+    "converted": false
+  },
+  {
+    "family": "Mona Sans",
+    "file": "mona-sans-variable-italic.woff2",
+    "style": "italic",
+    "weightRange": [
+      200.0,
+      900.0
+    ],
+    "stretchRange": [
+      75.0,
+      125.0
+    ],
+    "axes": {
+      "wdth": {
+        "min": 75.0,
+        "default": 100.0,
+        "max": 125.0
+      },
+      "wght": {
+        "min": 200.0,
+        "default": 200.0,
+        "max": 900.0
+      },
+      "opsz": {
+        "min": 0.0,
+        "default": 0.0,
+        "max": 100.0
+      }
+    },
+    "version": "2.0.27",
+    "source": "https://github.com/github/mona-sans/releases/download/v2.0.27/mona-sans-webfonts-v2.0.27.zip#fonts/webfonts/variable/MonaSansVF-Italic%5Bwdth,opsz,wght%5D.woff2",
+    "sha256": "ec496d04d5eb562acae2a5d60c3168719bb08d7d42b8228d56a28c2f486e3ee8",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-MonaSans.txt",
+    "converted": false
+  },
+  {
+    "family": "Oswald",
+    "file": "oswald-variable.woff2",
+    "style": "normal",
+    "weightRange": [
+      200.0,
+      700.0
+    ],
+    "stretchRange": [
+      100,
+      100
+    ],
+    "axes": {
+      "wght": {
+        "min": 200.0,
+        "default": 400.0,
+        "max": 700.0
+      }
+    },
+    "version": "4.103",
+    "source": "https://raw.githubusercontent.com/googlefonts/OswaldFont/89795261ac9eeb9aa8cd99f43982c4e4b0e53261/fonts/webfonts/Oswald%5Bwght%5D.woff2",
+    "sha256": "1d7901c75959faac4964cf2e2811d8084ecc09dd73cb03be752941fc33c5d3bb",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Oswald.txt",
+    "converted": false
+  },
+  {
+    "family": "Playfair 144pt",
+    "file": "playfair-144pt-bold.woff2",
+    "style": "normal",
+    "weightRange": [
+      700,
+      700
+    ],
+    "stretchRange": [
+      100,
+      100
+    ],
+    "axes": {},
+    "version": "2.203",
+    "source": "https://github.com/clauseggers/Playfair/releases/download/2.203/Playfair_2_203_fonts.zip#VF-TTF/PlayfairRomanVF.ttf",
+    "sha256": "f93a152bcfb9e73335648a6fb5357b09a9749e8427bd25ed7deede503d62a382",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Playfair.txt",
+    "converted": true
+  },
+  {
+    "family": "Playfair 144pt",
+    "file": "playfair-144pt-black.woff2",
+    "style": "normal",
+    "weightRange": [
+      900,
+      900
+    ],
+    "stretchRange": [
+      100,
+      100
+    ],
+    "axes": {},
+    "version": "2.203",
+    "source": "https://github.com/clauseggers/Playfair/releases/download/2.203/Playfair_2_203_fonts.zip#VF-TTF/PlayfairRomanVF.ttf",
+    "sha256": "93f4425e332dec0a065c3a95a7a4b1d113c8ecf1357077537ec64e8d0d9cd67a",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Playfair.txt",
+    "converted": true
+  },
+  {
+    "family": "Playfair 144pt",
+    "file": "playfair-144pt-bold-italic.woff2",
+    "style": "italic",
+    "weightRange": [
+      700,
+      700
+    ],
+    "stretchRange": [
+      100,
+      100
+    ],
+    "axes": {},
+    "version": "2.203",
+    "source": "https://github.com/clauseggers/Playfair/releases/download/2.203/Playfair_2_203_fonts.zip#VF-TTF/PlayfairItalicVF.ttf",
+    "sha256": "322cf914b4d991584df87edc7aececccaffa6a5080cfcfe1fa67fc5b35642bb5",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Playfair.txt",
+    "converted": true
+  },
+  {
+    "family": "Playfair 144pt",
+    "file": "playfair-144pt-black-italic.woff2",
+    "style": "italic",
+    "weightRange": [
+      900,
+      900
+    ],
+    "stretchRange": [
+      100,
+      100
+    ],
+    "axes": {},
+    "version": "2.203",
+    "source": "https://github.com/clauseggers/Playfair/releases/download/2.203/Playfair_2_203_fonts.zip#VF-TTF/PlayfairItalicVF.ttf",
+    "sha256": "78703b249e7ed2c66ce6274109236b0e4063e6059c273d0bd62eb991f7e4d3fc",
+    "licence": "OFL-1.1",
+    "licenceFile": "OFL-Playfair.txt",
+    "converted": true
+  }
+]

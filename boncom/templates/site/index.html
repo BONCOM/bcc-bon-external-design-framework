@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Habits Lab · Boncom</title>
+<meta name="description" content="A small multi-page site. Sample content.">
+<link rel="icon" href="../../logos/boncom-mark-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../base.css">
+<link rel="stylesheet" href="../../components.css">
+<script src="../../charts.js" defer></script>
+<script src="../../ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- TEMPLATE: small site, home page. The site has three pages: index.html,
+     work.html and about.html. Keep the header and footer the same on each.
+     Names, projects, numbers and quotes are SAMPLE content. -->
+
+<header class="site-header surface-black">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html">
+      <img data-brand-logo src="../../logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+      <span class="brand__name">Good Habits Lab</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Main">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero surface-black" aria-labelledby="hero-title">
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-20 720C320 500 760 420 1460 360"/><path d="M-20 800C360 580 820 520 1460 480"/><path d="M900 -20C960 260 1160 460 1460 540"/></svg>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">A <span data-brand-name>Boncom</span> lab · <span class="sample-tag">Sample site</span></p>
+      <h1 class="hero__title display rise" id="hero-title">Small changes. Big good.</h1>
+      <div class="split split--end" style="margin-top:var(--space-7)">
+        <p class="lede">We test the small, easy actions that help people live healthier, safer and greener, then turn the ones that work into campaigns.</p>
+        <div class="cluster" style="justify-content:flex-end">
+          <a class="btn btn--arrow" href="work.html">See the work</a>
+          <a class="btn btn--secondary" href="about.html">How we work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="do-h">
+    <div class="wrap">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="eyebrow">What we do</p>
+          <h2 class="title-lg display" id="do-h">Four ways in.</h2>
+        </div>
+        <p class="lede">Every project starts with what people do today, not what we wish they'd do.</p>
+      </div>
+      <ol class="index-list">
+        <li><a class="index-list__link" href="work.html"><span class="index-list__num">01</span><span class="index-list__title">Research<span class="index-list__meta">Home visits, surveys and behavioural audits</span></span></a></li>
+        <li><a class="index-list__link" href="work.html"><span class="index-list__num">02</span><span class="index-list__title">Strategy<span class="index-list__meta">Find the one action worth asking for</span></span></a></li>
+        <li><a class="index-list__link" href="work.html"><span class="index-list__num">03</span><span class="index-list__title">Creative<span class="index-list__meta">Campaigns people remember and repeat</span></span></a></li>
+        <li><a class="index-list__link" href="work.html"><span class="index-list__num">04</span><span class="index-list__title">Measurement<span class="index-list__meta">Did behaviour change? We check.</span></span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--flush-top" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="toolbar section__head">
+        <div>
+          <p class="eyebrow">Featured</p>
+          <h2 class="title-lg display" id="work-h">Recent work.</h2>
+        </div>
+        <a class="link-arrow" href="work.html">All projects</a>
+      </div>
+      <article class="feature">
+        <div class="feature__media"><img src="../assets/sample-glow-bars.svg" alt="Sample image: warm gradient bars on cream" width="1600" height="1000"></div>
+        <div class="feature__body">
+          <p class="eyebrow">Environment · 2026</p>
+          <h3 class="card__title" style="font-size:var(--fs-h3)">Every drop counts</h3>
+          <p class="muted">A tuna can on the lawn helped 41,000 households water 9% less.</p>
+          <a class="link-arrow" href="work.html">View project</a>
+        </div>
+      </article>
+      <div class="grid grid--3" style="margin-top:var(--space-5)">
+        <article class="card card--link">
+          <div class="card__media"><img src="../assets/sample-arcs-plum.svg" alt="Sample image: plum and red arcs" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Health</p>
+          <h3 class="card__title"><a class="card__link" href="work.html">Breathe easy</a></h3>
+          <p class="card__body">Helping teens who vape find a reason, and a plan, to stop.</p>
+        </article>
+        <article class="card card--link">
+          <div class="card__media"><img src="../assets/sample-field.svg" alt="Sample image: dusk over a dark field" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Safety</p>
+          <h3 class="card__title"><a class="card__link" href="work.html">Eyes up</a></h3>
+          <p class="card__body">A phone-down pact for new drivers and the parents who ride with them.</p>
+        </article>
+        <article class="card card--link">
+          <div class="card__media"><img src="../assets/sample-rings-pink.svg" alt="Sample image: pink rings" width="1600" height="1000"></div>
+          <p class="card__eyebrow">Education</p>
+          <h3 class="card__title"><a class="card__link" href="work.html">Ready, set, read</a></h3>
+          <p class="card__body">Ten minutes a night, made easy for busy families.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight surface-teal" aria-label="Results">
+    <div class="wrap">
+      <div class="stat-row">
+        <div><p class="stat__value">35</p><p class="stat__label">years changing behaviour</p></div>
+        <div><p class="stat__value">120+</p><p class="stat__label">campaigns a year</p></div>
+        <div><p class="stat__value">9%</p><p class="stat__label">less water used, spring 2026</p></div>
+        <div><p class="stat__value">1 in 3</p><p class="stat__label">teens in the pilot made a quit plan</p></div>
+      </div>
+      <p class="small" style="padding-block:var(--space-3) var(--space-6)"><span class="sample-tag">Sample numbers</span></p>
+    </div>
+  </section>
+
+  <section class="section surface-gray" aria-labelledby="said-h">
+    <div class="wrap">
+      <div class="split split--center">
+        <div>
+          <p class="eyebrow">What partners say</p>
+          <h2 class="title-lg display" id="said-h">In their words.</h2>
+        </div>
+        <div class="stack stack--lg">
+          <figure class="quote quote--tilt surface-white">
+            <blockquote><p>They found the one thing people would actually do, and made it impossible to forget.</p></blockquote>
+            <figcaption><span class="avatar avatar--sm" aria-hidden="true">JM</span><span><span class="quote__name">Jordan Miles</span><span class="quote__role">Sample · Communications director</span></span></figcaption>
+          </figure>
+          <figure class="quote quote--tilt quote--tilt-right surface-deep-plum">
+            <blockquote><p>The research changed what we thought the problem was.</p></blockquote>
+            <figcaption><span class="avatar avatar--sm avatar--pink" aria-hidden="true">AR</span><span><span class="quote__name">Avery Ruiz</span><span class="quote__role">Sample · Executive director</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel surface-pink cta" id="contact" aria-labelledby="cta-h" style="margin-top:var(--edge)">
+    <h2 class="cta__title display" id="cta-h">Ready to change behavior for good?</h2>
+    <p class="cta__deck">Tell us the one thing you want people to do. We'll help them do it.</p>
+    <a class="btn btn--lg btn--arrow" href="mailto:hello@example.com">Start a conversation</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">We help people make better choices.</p>
+      <div class="site-footer__cols">
+        <div><h2>Site</h2><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li></ul></div>
+        <div><h2>Contact</h2><p>hello@example.com<br>Sample address, replace before publishing.</p></div>
+        <div><h2>Note</h2><p>Sample site for illustration. Names, projects and numbers are not real.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="../../logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span></p></div>
+  </div>
+</footer>
+</body>
+</html>

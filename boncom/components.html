@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components · Boncom look</title>
+<meta name="description" content="Every component in the Boncom look, with the markup to copy.">
+<link rel="icon" href="logos/boncom-mark-black.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Gallery-only layout. Pages never need these rules. */
+  .g-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-9) var(--space-11); }
+  @media (min-width: 1100px) {
+    .g-layout { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-9); }
+    .g-toc { position: sticky; top: 6rem; align-self: start; max-height: calc(100vh - 7rem); overflow: auto; }
+  }
+  .g-toc .eyebrow { margin-bottom: var(--space-3); }
+  .g-toc .toc a { font-size: var(--fs-small); padding-block: 0.4rem; }
+  .g-section { padding-bottom: var(--space-10); scroll-margin-top: 6rem; }
+  .g-section + .g-section { padding-top: var(--space-8); border-top: var(--rule-w) solid var(--color-text); }
+  .g-section > h2 { font-size: var(--fs-h2); }
+  .g-section > .lede { margin-top: var(--space-4); }
+  .g-section > .g-sub { margin-top: var(--space-8); font-size: var(--fs-label); font-weight: var(--weight-strong); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .demo-item { min-width: 0; }
+  .grid > .demo-item > .demo { height: calc(100% - 2.5rem); }
+  .demo { margin-top: var(--space-4); padding: clamp(1rem, 0.6rem + 1.6vw, 2rem); border: var(--line-w) solid var(--color-line); border-radius: var(--radius-md); background: var(--surface, var(--color-bg)); min-width: 0; }
+  .demo--flush { padding: 0; overflow: hidden; }
+  .demo--soft { background: var(--color-surface-soft); }
+  .demo[class*="surface-"] { border-color: transparent; }
+  .demo-code { margin-top: var(--space-2); }
+  .demo-code summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; font-size: var(--fs-label); font-weight: var(--weight-strong); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+  .demo-code summary:hover { color: var(--color-text); }
+  .demo-code pre { margin-top: var(--space-2); max-height: 26rem; overflow: auto; padding: var(--space-4); background: var(--theme-dark-1); color: #F3F3F3; border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.55; tab-size: 2; }
+  .demo-code pre code { white-space: pre; }
+  .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+  .swatch { display: grid; border-radius: var(--radius-md); overflow: hidden; border: var(--line-w) solid var(--color-line); }
+  .swatch__chip { min-height: 6.5rem; padding: var(--space-3); display: flex; align-items: flex-end; font-weight: var(--weight-heading); font-size: var(--fs-ui); }
+  .swatch__tint { min-height: 2rem; }
+  .swatch__meta { padding: var(--space-3); font-size: var(--fs-small); line-height: 1.45; }
+  .swatch__meta code { font-family: var(--font-mono); font-size: 0.8125rem; }
+  .swatch__meta span { display: block; color: var(--color-text-muted); }
+  .type-row { display: grid; gap: var(--space-2) var(--space-6); padding-block: var(--space-5); border-bottom: var(--line-w) solid var(--color-line); }
+  @media (min-width: 900px) { .type-row { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } }
+  .type-row__meta { font-size: var(--fs-small); color: var(--color-text-muted); }
+  .surface-grid { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  .surface-grid > div { padding: var(--space-5); border-radius: var(--radius-md); display: grid; gap: var(--space-3); align-content: start; min-height: 11rem; }
+  .surface-grid .surface-white { box-shadow: inset 0 0 0 1px var(--color-line); }
+  .surface-grid code { font-family: var(--font-mono); font-size: 0.8125rem; }
+  .surface-grid .btn { justify-self: start; }
+  .row-gap { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+</style>
+<script src="charts.js" defer></script>
+<script src="ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header surface-black">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top">
+      <img data-brand-logo src="logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+      <span class="brand__name">Components</span>
+    </a>
+    <nav class="site-nav" data-nav aria-label="Gallery">
+      <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+      <ul class="site-nav__list">
+        <li><a href="#colour">Foundations</a></li>
+        <li><a href="#header">Page parts</a></li>
+        <li><a href="#stats">Data</a></li>
+        <li><a href="#callouts">Content</a></li>
+        <li><a href="#tabs">Interaction</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-header surface-deep-plum" id="top">
+    <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+    <div class="page-header__inner">
+      <p class="eyebrow"><span data-brand-name>Boncom</span> look · version 0.1.0</p>
+      <h1 class="page-header__title display">Components.</h1>
+      <p class="lede">Every part a page needs, in the brand's colours and type. Copy the markup under each example, then swap in your own words and numbers.</p>
+      <dl class="page-header__meta">
+        <div><dt>Type</dt><dd>Mona Sans, Oswald, Playfair 144</dd></div>
+        <div><dt>Colours</dt><dd>Style Guide 2026</dd></div>
+        <div><dt>Files</dt><dd>tokens.css · base.css · components.css</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap g-layout">
+    <nav class="g-toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol class="toc">
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#surfaces">Surfaces</a></li>
+        <li><a href="#header">Header and nav</a></li>
+        <li><a href="#hero">Hero and page header</a></li>
+        <li><a href="#sections">Sections</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#stats">KPI tiles</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#charts">Charts</a></li>
+        <li><a href="#callouts">Callouts and quotes</a></li>
+        <li><a href="#buttons">Buttons and links</a></li>
+        <li><a href="#tags">Tags and badges</a></li>
+        <li><a href="#tabs">Tabs</a></li>
+        <li><a href="#filters">Filters</a></li>
+        <li><a href="#timeline">Timeline and steps</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#media">Image with caption</a></li>
+        <li><a href="#empty">Empty state</a></li>
+        <li><a href="#footer">Footer</a></li>
+      </ol>
+    </nav>
+
+    <div class="g-main">
+
+      <!-- ═════ Colour ═════ -->
+      <section class="g-section" id="colour" aria-labelledby="colour-h">
+        <h2 id="colour-h">Colour.</h2>
+        <p class="lede">The Style Guide 2026 palette. Core colours lead: black, white and gray carry most pages. Secondary colours add hierarchy. Accents are used sparingly, each with a lighter tint.</p>
+
+        <p class="g-sub">Core</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background:#000;color:#fff">Black</div><div class="swatch__meta"><code>#000000</code><span>Text, headers, buttons</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#fff">White</div><div class="swatch__meta"><code>#FFFFFF</code><span>Page background</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#E4E4E4">Gray</div><div class="swatch__meta"><code>#E4E4E4</code><span>Bands, tags, sidebars</span></div></div>
+        </div>
+        <p class="g-sub">Secondary</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background:#FF4037">Red</div><div class="swatch__meta"><code>#FF4037</code><span>Fills and big type only. 3.5:1 on white, so never small text.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#401320;color:#fff">Deep Plum</div><div class="swatch__meta"><code>#401320</code><span>Dark bands, headings. 15.8:1 on white.</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#803E52;color:#fff">Plum</div><div class="swatch__meta"><code>#803E52</code><span>Links and accents on light. 7.7:1 on white.</span></div></div>
+        </div>
+        <p class="g-sub">Accent, with tints</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background:#9EC7C9">Teal</div><div class="swatch__tint" style="background:#C4DDDF"></div><div class="swatch__meta"><code>#9EC7C9</code> · <code>#C4DDDF</code><span>Footer, list rows, bands</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#374C45;color:#fff">Forest</div><div class="swatch__tint" style="background:#B4C0B2"></div><div class="swatch__meta"><code>#374C45</code> · <code>#B4C0B2</code><span>Good news, footer text</span></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:#F77ACE">Pink</div><div class="swatch__tint" style="background:#F79FDA"></div><div class="swatch__meta"><code>#F77ACE</code> · <code>#F79FDA</code><span>Display type on black, highlights</span></div></div>
+        </div>
+
+        <p class="g-sub">Chart colours, in order</p>
+        <p class="small muted">Always use them in this order so the same thing keeps the same colour. Checked for colour-blind separation and contrast on white. On dark bands the charts switch to the brand tints automatically.</p>
+        <div class="swatches" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,7rem),1fr))">
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-1);color:#fff">1</div><div class="swatch__meta"><code>Plum</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-2)">2</div><div class="swatch__meta"><code>Teal, deeper</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-3)">3</div><div class="swatch__meta"><code>Red</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-4);color:#fff">4</div><div class="swatch__meta"><code>Forest</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-5)">5</div><div class="swatch__meta"><code>Pink, deeper</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-6)">6</div><div class="swatch__meta"><code>Sage</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-7);color:#fff">7</div><div class="swatch__meta"><code>Deep Plum</code></div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--chart-8)">8</div><div class="swatch__meta"><code>Gray</code></div></div>
+        </div>
+      </section>
+
+      <!-- ═════ Type ═════ -->
+      <section class="g-section" id="type" aria-labelledby="type-h">
+        <h2 id="type-h">Type.</h2>
+        <p class="lede">Mona Sans does almost everything: Black for headlines, Light for reading. Big titles use its narrow width in capitals, like boncom.com. Oswald and Playfair 144 are for special moments only.</p>
+        <div class="type-row"><div class="type-row__meta">Display · <code>.display</code><br>Mona Sans 75% width, caps</div><p class="display title-lg" style="max-width:none">Change behavior for good.</p></div>
+        <div class="type-row"><div class="type-row__meta">Headline · <code>.headline</code><br>Mona Sans Black</div><p class="headline" style="font-size:var(--fs-h3);max-width:none">Mona Sans Black is the primary headline face.</p></div>
+        <div class="type-row"><div class="type-row__meta">h3 · Mona Sans Black</div><h3 style="margin:0">Campaign results by quarter</h3></div>
+        <div class="type-row"><div class="type-row__meta">h4 · Mona Sans Extra Bold</div><h4 style="margin:0">What we heard from families</h4></div>
+        <div class="type-row"><div class="type-row__meta">Lede · <code>.lede</code><br>Mona Sans Light</div><p class="lede">We help mission-driven organisations change behaviour, with research, strategy and creative that people remember.</p></div>
+        <div class="type-row"><div class="type-row__meta">Body · Mona Sans Light 300</div><p>Mona Sans Light is the primary body typeface. It is the default for paragraphs, captions and longer-form content. Other weights add emphasis, <strong>like this bold</strong>, and links look <a href="#type">like this</a>.</p></div>
+        <div class="type-row"><div class="type-row__meta">Eyebrow · <code>.eyebrow</code></div><p class="eyebrow">Section 4 · Visual direction</p></div>
+        <div class="type-row"><div class="type-row__meta">Label · <code>.label</code><br>Mona Sans, narrow caps</div><p class="label">The insight</p></div>
+        <div class="type-row"><div class="type-row__meta">Oswald Semibold · <code>.tag</code></div><p><span class="tag">Oswald semibold</span></p></div>
+        <div class="type-row"><div class="type-row__meta">Playfair 144 · <code>.serif</code><br>Pull quotes, one word</div><p class="headline" style="font-size:var(--fs-h3);max-width:none">We create <span class="serif">good work</span> for good causes.</p></div>
+      </section>
+
+      <!-- ═════ Surfaces ═════ -->
+      <section class="g-section" id="surfaces" aria-labelledby="surfaces-h">
+        <h2 id="surfaces-h">Surfaces.</h2>
+        <p class="lede">Put a surface class on any section, panel or card. Text, links, lines, buttons, focus rings and chart colours inside it all switch to pass contrast.</p>
+        <div class="surface-grid">
+          <div class="surface-white"><code>.surface-white</code><p class="headline">Default.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-gray"><code>.surface-gray</code><p class="headline">Quiet band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-black"><code>.surface-black</code><p class="headline hl">Hero, header.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-deep-plum"><code>.surface-deep-plum</code><p class="headline hl">Page header.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-plum"><code>.surface-plum</code><p class="headline">Feature band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-red"><code>.surface-red</code><p class="headline">Big statement.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-teal"><code>.surface-teal</code><p class="headline">List band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-teal-tint"><code>.surface-teal-tint</code><p class="headline">Soft band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-forest"><code>.surface-forest</code><p class="headline hl">Good news.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-forest-tint"><code>.surface-forest-tint</code><p class="headline">Calm band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-pink"><code>.surface-pink</code><p class="headline">Energy.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-pink-tint"><code>.surface-pink-tint</code><p class="headline">Warm band.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+          <div class="surface-gradient"><code>.surface-gradient</code><p class="headline hl">Moments.</p><a class="btn btn--sm" href="#surfaces">Button</a></div>
+        </div>
+      </section>
+
+      <!-- ═════ Header and nav ═════ -->
+      <section class="g-section" id="header" aria-labelledby="header-h">
+        <h2 id="header-h">Header and nav.</h2>
+        <p class="lede">A black bar with the white logo, like boncom.com. On phones the links fold behind a Menu button (needs <code>ui.js</code>). Keep clear space around the logo equal to the height of its "o".</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="site-header surface-black" style="position:relative">
+            <div class="wrap site-header__inner">
+              <a class="brand" href="#header">
+                <img data-brand-logo src="logos/logo-on-dark.svg" alt="Boncom" width="104" height="21">
+                <span class="brand__name">Q3 Impact Report</span>
+              </a>
+              <nav class="site-nav" data-nav aria-label="Main">
+                <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+                <ul class="site-nav__list">
+                  <li><a href="#header" aria-current="page">Overview</a></li>
+                  <li><a href="#header">Channels</a></li>
+                  <li><a href="#header">Audiences</a></li>
+                  <li><a href="#header">Next steps</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+        </div>
+        <p class="g-sub">On white</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="site-header surface-white" style="position:relative">
+            <div class="wrap site-header__inner">
+              <a class="brand" href="#header">
+                <img data-brand-logo src="logos/logo-on-light.svg" alt="Boncom" width="104" height="21">
+                <span class="brand__name">Media plan</span>
+              </a>
+              <nav class="site-nav" data-nav aria-label="Main, light">
+                <button class="menu-toggle" type="button"><span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>Menu</button>
+                <ul class="site-nav__list">
+                  <li><a href="#header" aria-current="page">Summary</a></li>
+                  <li><a href="#header">Budget</a></li>
+                  <li><a href="#header">Flighting</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- ═════ Hero and page header ═════ -->
+      <section class="g-section" id="hero" aria-labelledby="hero-h">
+        <h2 id="hero-h">Hero and page header.</h2>
+        <p class="lede">The hero opens a site or one-pager: huge narrow capitals in pink tint on black, set low. The page header opens a dashboard or report: an inset dark panel with the title, a short summary and the key facts.</p>
+        <p class="g-sub">Hero</p>
+        <div class="demo demo--flush" data-demo>
+          <section class="hero hero--short surface-black" aria-labelledby="hero-demo-title">
+            <div class="hero__art" aria-hidden="true">
+              <svg viewBox="0 0 1440 800" preserveAspectRatio="none"><path d="M-20 620C320 420 760 360 1460 300"/><path d="M-20 700C360 500 820 450 1460 410"/></svg>
+            </div>
+            <div class="wrap hero__inner">
+              <p class="eyebrow">Behavior change agency</p>
+              <h1 class="hero__title display rise" id="hero-demo-title">Change behavior for good.</h1>
+            </div>
+          </section>
+        </div>
+        <p class="g-sub">Hero with warm lines</p>
+        <div class="demo demo--flush" data-demo>
+          <section class="hero hero--short surface-deep-plum" aria-labelledby="hero-glow-title">
+            <div class="wrap hero__inner">
+              <h1 class="hero__title display glow-lines" id="hero-glow-title"><span>We create</span><span>change</span><span>for good.</span></h1>
+              <p class="lede">Research, strategy and creative for organisations that want people to act.</p>
+            </div>
+          </section>
+        </div>
+        <p class="g-sub">Page header</p>
+        <div class="demo demo--flush" data-demo>
+          <header class="page-header surface-black">
+            <div class="art-bars" aria-hidden="true"><span></span><span></span></div>
+            <div class="page-header__inner">
+              <p class="eyebrow">Dashboard · <span class="sample-tag">Sample data</span></p>
+              <h1 class="page-header__title display">Campaign <span class="hl">pulse.</span></h1>
+              <p class="lede">How the spring water-saving campaign is landing, week by week.</p>
+              <dl class="page-header__meta">
+                <div><dt>Client</dt><dd>Canyon Water District</dd></div>
+                <div><dt>Period</dt><dd>1 Mar – 31 May 2026</dd></div>
+                <div><dt>Updated</dt><dd>2 June 2026</dd></div>
+              </dl>
+            </div>
+          </header>
+        </div>
+      </section>
+
+      <!-- ═════ Sections ═════ -->
+      <section class="g-section" id="sections" aria-labelledby="sections-h">
+        <h2 id="sections-h">Sections.</h2>
+        <p class="lede">A section heading, an inset band, the case-study module and the numbered list rows from boncom.com.</p>
+        <p class="g-sub">Section heading, split</p>
+        <div class="demo" data-demo>
+          <div class="section__head section__head--split">
+            <div>
+              <p class="eyebrow">01 · Overview</p>
+              <h2 class="title-lg display">What changed.</h2>
+            </div>
+            <p class="lede">Water use fell in every zone we reached, and fastest where people saw the campaign more than three times.</p>
+          </div>
+        </div>
+        <p class="g-sub">Case-study module</p>
+        <div class="demo" data-demo>
+          <div class="module">
+            <h3 class="label">The insight</h3>
+            <div class="module__body"><p>Homeowners already believed in saving water. What they lacked was a simple way to know their lawn had enough.</p></div>
+          </div>
+          <div class="module">
+            <h3 class="label">The idea</h3>
+            <div class="module__body"><p>A tuna-can test anyone can do: set a can on the lawn, run the sprinkler, stop when it is full.</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Numbered list rows</p>
+        <div class="demo" data-demo>
+          <ol class="index-list">
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">01</span><span class="index-list__title">Research<span class="index-list__meta">Surveys, interviews and behavioural audits</span></span></a></li>
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">02</span><span class="index-list__title">Strategy<span class="index-list__meta">Audiences, barriers and the one action to ask for</span></span></a></li>
+            <li><a class="index-list__link" href="#sections"><span class="index-list__num">03</span><span class="index-list__title">Creative<span class="index-list__meta">Campaigns people remember and repeat</span></span></a></li>
+          </ol>
+        </div>
+        <p class="g-sub">Inset band</p>
+        <div class="demo demo--flush" data-demo>
+          <div class="panel surface-teal-tint" style="margin:var(--space-3)">
+            <p class="eyebrow">Next step</p>
+            <p class="headline" style="font-size:var(--fs-h3);margin-top:var(--space-3)">Approve the summer flight by 14 June.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Cards ═════ -->
+      <section class="g-section" id="cards" aria-labelledby="cards-h">
+        <h2 id="cards-h">Cards.</h2>
+        <p class="lede">For a set of things a reader picks between. The whole card is the link. Use a surface class for a coloured card.</p>
+        <div class="demo" data-demo>
+          <div class="grid grid--3">
+            <article class="card card--link">
+              <div class="card__media"><img src="templates/assets/sample-wave-teal.svg" alt="Sample image: teal and forest waves"></div>
+              <p class="card__eyebrow">Case study</p>
+              <h3 class="card__title"><a class="card__link" href="#cards">Every drop counts</a></h3>
+              <p class="card__body">A water-saving campaign that cut summer use by 9% in its first season.</p>
+              <div class="card__foot"><span class="tag tag--teal">Environment</span></div>
+            </article>
+            <article class="card card--link">
+              <div class="card__media"><img src="templates/assets/sample-arcs-plum.svg" alt="Sample image: plum and red arcs"></div>
+              <p class="card__eyebrow">Report</p>
+              <h3 class="card__title"><a class="card__link" href="#cards">Teens and vaping</a></h3>
+              <p class="card__body">What 1,200 students told us about why they start, and what helps them stop.</p>
+              <div class="card__foot"><span class="tag tag--pink">Health</span></div>
+            </article>
+            <article class="card surface-forest">
+              <p class="card__eyebrow">Result</p>
+              <h3 class="card__title">3.4 million people reached</h3>
+              <p class="card__body">Across TV, social and search, against a goal of 2.8 million.</p>
+              <div class="card__foot"><a class="link-arrow" href="#cards">See the breakdown</a></div>
+            </article>
+          </div>
+        </div>
+        <p class="g-sub">Feature tile</p>
+        <div class="demo" data-demo>
+          <article class="feature">
+            <div class="feature__media"><img src="templates/assets/sample-glow-bars.svg" alt="Sample image: brand gradient bars"></div>
+            <div class="feature__body">
+              <p class="eyebrow">Featured work</p>
+              <h3 class="card__title" style="font-size:var(--fs-h3)">Clean air, one commute at a time</h3>
+              <p class="muted">A trip-planning nudge that moved 4,000 drivers onto transit for a week.</p>
+              <a class="link-arrow" href="#cards">View project</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═════ KPI tiles ═════ -->
+      <section class="g-section" id="stats" aria-labelledby="stats-h">
+        <h2 id="stats-h">KPI tiles.</h2>
+        <p class="lede">One number, what it measures, and how it moved. The arrow shape and the words say up or down; colour only adds to it. Good is not always up, so say which it is.</p>
+        <div class="demo" data-demo>
+          <div class="grid grid--4">
+            <div class="stat">
+              <p class="stat__label">People reached</p>
+              <p class="stat__value">3.4<span class="stat__unit">M</span></p>
+              <span class="spark" data-values="1.1,1.6,1.9,2.4,2.6,3.0,3.4" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-up is-good">+21%</span><span class="stat__note">vs goal of 2.8M</span></div>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Cost per completed view</p>
+              <p class="stat__value">$0.03</p>
+              <span class="spark" data-values="5,4.6,4.1,3.8,3.5,3.2,3.0" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-down is-good">−18%</span><span class="stat__note">lower is better</span></div>
+            </div>
+            <div class="stat">
+              <p class="stat__label">Site sign-ups</p>
+              <p class="stat__value">8,240</p>
+              <span class="spark" data-values="900,1300,1250,1100,1000,1340,1350" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-down is-bad">−6%</span><span class="stat__note">vs last quarter</span></div>
+            </div>
+            <div class="stat surface-black">
+              <p class="stat__label">Water saved</p>
+              <p class="stat__value">412<span class="stat__unit">M gal</span></p>
+              <span class="spark" data-values="40,62,70,58,66,55,61" aria-hidden="true"></span>
+              <div class="stat__foot"><span class="delta is-flat">0%</span><span class="stat__note">on plan</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="g-sub">Big numbers on a band</p>
+        <div class="demo surface-teal" data-demo>
+          <div class="stat-row">
+            <div><p class="stat__value">35</p><p class="stat__label">years changing behaviour</p></div>
+            <div><p class="stat__value">120+</p><p class="stat__label">campaigns a year</p></div>
+            <div><p class="stat__value">9%</p><p class="stat__label">less water used</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Meter</p>
+        <div class="demo" data-demo>
+          <div class="stack">
+            <div class="meter"><div class="meter__top"><span>Budget spent</span><strong>68%</strong></div><span class="meter__track"><span class="meter__fill" style="--value:68%"></span></span></div>
+            <div class="meter"><div class="meter__top"><span>Survey responses</span><strong>1,204 of 1,500</strong></div><span class="meter__track"><span class="meter__fill" style="--value:80%;--meter-fill:var(--chart-4)"></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Tables ═════ -->
+      <section class="g-section" id="tables" aria-labelledby="tables-h">
+        <h2 id="tables-h">Tables.</h2>
+        <p class="lede">Numbers line up on the right in tabular figures. Wide tables scroll inside their frame on phones, never the page.</p>
+        <div class="demo" data-demo>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Channel results, sample data">
+            <table class="table">
+              <caption>Channel results, spring flight · <span class="sample-tag">Sample data</span></caption>
+              <thead><tr><th scope="col">Channel</th><th scope="col" class="num">Spend</th><th scope="col" class="num">Impressions</th><th scope="col" class="num">CTR</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Connected TV</th><td class="num">$42,300</td><td class="num">1,920,000</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+                <tr><th scope="row">Paid social</th><td class="num">$18,750</td><td class="num">2,410,500</td><td class="num">1.42%</td><td><span class="badge badge--good">On track</span></td></tr>
+                <tr><th scope="row">Search</th><td class="num">$9,980</td><td class="num">186,200</td><td class="num">6.10%</td><td><span class="badge badge--warn">Watch</span></td></tr>
+                <tr><th scope="row">Out of home</th><td class="num">$12,000</td><td class="num">880,000</td><td class="num">—</td><td><span class="badge badge--bad">Behind</span></td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td class="num">$83,030</td><td class="num">5,396,700</td><td class="num"></td><td></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <p class="g-sub">PowerPoint style: coloured headers</p>
+        <div class="demo" data-demo>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Timeline by phase, sample data">
+            <table class="table table--deck table--compact">
+              <thead><tr><th scope="col">Discover</th><th scope="col">Define</th><th scope="col">Design</th><th scope="col">Deliver</th><th scope="col">Measure</th></tr></thead>
+              <tbody>
+                <tr><td>Kick-off and audit</td><td>Audience segments</td><td>Three routes</td><td>Production</td><td>Weekly dashboard</td></tr>
+                <tr><td>Weeks 1–2</td><td>Weeks 3–4</td><td>Weeks 5–7</td><td>Weeks 8–11</td><td>Ongoing</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Charts ═════ -->
+      <section class="g-section" id="charts" aria-labelledby="charts-h">
+        <h2 id="charts-h">Charts.</h2>
+        <p class="lede">Write the numbers as a table inside a figure and <code>charts.js</code> draws the chart. The table stays for screen readers and behind "Show data". Hover or use the arrow keys for exact values.</p>
+        <div class="grid grid--2">
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="column" data-format="compact">
+              <figcaption><span class="chart-title">Impressions by month</span><span class="chart-sub">Sample data · thousands</span></figcaption>
+              <table>
+                <thead><tr><th>Month</th><th>Paid social</th><th>Connected TV</th></tr></thead>
+                <tbody>
+                  <tr><th>Mar</th><td>620000</td><td>540000</td></tr>
+                  <tr><th>Apr</th><td>810000</td><td>660000</td></tr>
+                  <tr><th>May</th><td>980000</td><td>720000</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="line" data-format="percent" data-y-min="0">
+              <figcaption><span class="chart-title">Awareness over time</span><span class="chart-sub">Sample data · share of adults who recall the ad</span></figcaption>
+              <table>
+                <thead><tr><th>Week</th><th>Target zones</th><th>Other zones</th></tr></thead>
+                <tbody>
+                  <tr><th>W1</th><td>12</td><td>11</td></tr>
+                  <tr><th>W2</th><td>18</td><td>12</td></tr>
+                  <tr><th>W3</th><td>24</td><td>13</td></tr>
+                  <tr><th>W4</th><td>29</td><td>15</td></tr>
+                  <tr><th>W5</th><td>33</td><td>15</td></tr>
+                  <tr><th>W6</th><td>36</td><td>16</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="bar" data-format="percent">
+              <figcaption><span class="chart-title">Why people water less</span><span class="chart-sub">Sample data · survey, n = 1,204</span></figcaption>
+              <table>
+                <thead><tr><th>Reason</th><th>Share</th></tr></thead>
+                <tbody>
+                  <tr><th>Saw the tuna-can test</th><td>41</td></tr>
+                  <tr><th>Water bill</th><td>27</td></tr>
+                  <tr><th>Neighbours</th><td>18</td></tr>
+                  <tr><th>Other</th><td>14</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="stacked-column" data-format="currency">
+              <figcaption><span class="chart-title">Spend by quarter</span><span class="chart-sub">Sample data · USD</span></figcaption>
+              <table>
+                <thead><tr><th>Quarter</th><th>Media</th><th>Production</th><th>Research</th></tr></thead>
+                <tbody>
+                  <tr><th>Q1</th><td>42000</td><td>18000</td><td>6000</td></tr>
+                  <tr><th>Q2</th><td>51000</td><td>12000</td><td>4000</td></tr>
+                  <tr><th>Q3</th><td>47000</td><td>9000</td><td>8000</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+        <p class="g-sub">Share of a whole, and a chart on black</p>
+        <div class="grid grid--2">
+          <div class="demo" data-demo>
+            <figure class="chart" data-chart="segmented" data-format="percent">
+              <figcaption><span class="chart-title">Budget split</span><span class="chart-sub">Sample data</span></figcaption>
+              <table>
+                <thead><tr><th>Line</th><th>Share</th></tr></thead>
+                <tbody>
+                  <tr><th>Media</th><td>64</td></tr>
+                  <tr><th>Production</th><td>22</td></tr>
+                  <tr><th>Research</th><td>9</td></tr>
+                  <tr><th>Reporting</th><td>5</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+          <div class="demo surface-black" data-demo>
+            <figure class="chart" data-chart="area" data-format="number">
+              <figcaption><span class="chart-title">Daily site visits</span><span class="chart-sub">Sample data</span></figcaption>
+              <table>
+                <thead><tr><th>Day</th><th>Visits</th></tr></thead>
+                <tbody>
+                  <tr><th>Mon</th><td>1820</td></tr><tr><th>Tue</th><td>2140</td></tr><tr><th>Wed</th><td>2310</td></tr>
+                  <tr><th>Thu</th><td>2050</td></tr><tr><th>Fri</th><td>2680</td></tr><tr><th>Sat</th><td>3120</td></tr><tr><th>Sun</th><td>2890</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Callouts and quotes ═════ -->
+      <section class="g-section" id="callouts" aria-labelledby="callouts-h">
+        <h2 id="callouts-h">Callouts and quotes.</h2>
+        <p class="lede">Callouts flag something the reader must not miss. Each kind has its own shape as well as colour. Quotes are for real words from real people.</p>
+        <div class="demo" data-demo>
+          <div class="stack">
+            <div class="callout"><p class="callout__title">Note</p><p>Figures are for 1 March to 31 May and exclude the pilot zone.</p></div>
+            <div class="callout callout--good"><p class="callout__title">On track</p><p>Reach passed the goal in week 9.</p></div>
+            <div class="callout callout--warn"><p class="callout__title">Watch</p><p>Search costs rose 14% after a competitor started bidding.</p></div>
+            <div class="callout callout--bad"><p class="callout__title">Behind</p><p>Two billboard sites went up three weeks late.</p></div>
+          </div>
+        </div>
+        <p class="g-sub">Testimonial cards</p>
+        <div class="demo demo--soft" data-demo>
+          <div class="grid grid--2 grid--loose">
+            <figure class="quote quote--tilt surface-white">
+              <blockquote><p>They found the one thing people would actually do, and made it impossible to forget.</p></blockquote>
+              <figcaption><span class="avatar avatar--sm" aria-hidden="true">JM</span><span><span class="quote__name">Jordan Miles</span><span class="quote__role">Sample · Communications director</span></span></figcaption>
+            </figure>
+            <figure class="quote quote--tilt quote--tilt-right surface-deep-plum">
+              <blockquote><p>The dashboard became the first thing our board asks for.</p></blockquote>
+              <figcaption><span class="avatar avatar--sm avatar--pink" aria-hidden="true">AR</span><span><span class="quote__name">Avery Ruiz</span><span class="quote__role">Sample · Executive director</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="g-sub">Pull quote</p>
+        <div class="demo" data-demo>
+          <blockquote class="pull-quote">
+            <p>People don't need more facts. They need <em>one easy thing</em> to do.</p>
+            <cite>From the spring research readout</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ═════ Buttons and links ═════ -->
+      <section class="g-section" id="buttons" aria-labelledby="buttons-h">
+        <h2 id="buttons-h">Buttons and links.</h2>
+        <p class="lede">Small capitals, 4px corners and an arrow that slides on hover. One main button per view; the rest are secondary or quiet.</p>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <a class="btn btn--arrow" href="#buttons">Get in touch</a>
+            <a class="btn btn--secondary" href="#buttons">Download PDF</a>
+            <a class="btn btn--quiet btn--out" href="#buttons">Open the deck</a>
+            <button class="btn btn--sm" type="button">Small</button>
+            <button class="btn" type="button" disabled>Disabled</button>
+          </div>
+        </div>
+        <div class="demo surface-black" data-demo>
+          <div class="row-gap">
+            <a class="btn btn--arrow" href="#buttons">Get in touch</a>
+            <a class="btn btn--secondary" href="#buttons">Download PDF</a>
+            <a class="link-arrow" href="#buttons">See all work</a>
+          </div>
+        </div>
+        <div class="demo surface-pink" data-demo>
+          <div class="cta">
+            <h2 class="cta__title display">Ready to change behavior for good?</h2>
+            <p class="cta__deck">Tell us what you want people to do. We'll help them do it.</p>
+            <a class="btn btn--lg btn--arrow" href="#buttons">Start a project</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Tags and badges ═════ -->
+      <section class="g-section" id="tags" aria-labelledby="tags-h">
+        <h2 id="tags-h">Tags and badges.</h2>
+        <p class="lede">Tags name a topic. Badges show a status, and each status has its own shape: circle for good, diamond for watch, square for behind, ring for info.</p>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <span class="tag">General</span>
+            <span class="tag tag--teal">Environment</span>
+            <span class="tag tag--forest">Community</span>
+            <span class="tag tag--sage">Education</span>
+            <span class="tag tag--pink">Health</span>
+            <span class="tag tag--plum">Research</span>
+            <span class="tag tag--deep-plum">Strategy</span>
+            <span class="tag tag--red">New</span>
+            <span class="tag tag--outline">Draft</span>
+            <span class="sample-tag">Sample data</span>
+          </div>
+        </div>
+        <div class="demo" data-demo>
+          <div class="row-gap">
+            <span class="badge badge--good">On track</span>
+            <span class="badge badge--warn">Watch</span>
+            <span class="badge badge--bad">Behind</span>
+            <span class="badge badge--info">In review</span>
+            <span class="badge badge--neutral">Not started</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Tabs ═════ -->
+      <section class="g-section" id="tabs" aria-labelledby="tabs-h">
+        <h2 id="tabs-h">Tabs.</h2>
+        <p class="lede">Each panel's title becomes its tab. Arrow keys move between tabs. Without <code>ui.js</code> the panels simply stack.</p>
+        <div class="demo" data-demo>
+          <div class="tabs" data-tabs aria-label="Results by audience">
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">Parents</h3>
+              <p>Parents were the most likely to try the tuna-can test (52%) and to tell a neighbour about it.</p>
+            </section>
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">Retirees</h3>
+              <p>Retirees cut use the most per household, mostly by watering earlier in the day.</p>
+            </section>
+            <section class="tabs__panel">
+              <h3 class="tabs__panel-title">Renters</h3>
+              <p>Renters rarely control watering. The next phase speaks to landlords and HOAs instead.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Filters ═════ -->
+      <section class="g-section" id="filters" aria-labelledby="filters-h">
+        <h2 id="filters-h">Filters.</h2>
+        <p class="lede">One row of controls above the thing they filter. Chips for a few choices, a menu for many, a search box for names.</p>
+        <div class="demo" data-demo>
+          <form class="filters" data-filters="#demo-filter-list" data-filters-empty="#demo-filter-empty" aria-label="Filter projects">
+            <fieldset class="filter-group">
+              <legend>Area</legend>
+              <div class="chips">
+                <button class="chip" type="button" data-filter="area" data-value="*" aria-pressed="true">All</button>
+                <button class="chip" type="button" data-filter="area" data-value="health" aria-pressed="false">Health</button>
+                <button class="chip" type="button" data-filter="area" data-value="environment" aria-pressed="false">Environment</button>
+                <button class="chip" type="button" data-filter="area" data-value="education" aria-pressed="false">Education</button>
+              </div>
+            </fieldset>
+            <div class="filter-group">
+              <label class="filter-group__label" for="demo-year">Year</label>
+              <select class="select" id="demo-year" name="year">
+                <option value="*">All years</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-group__label" for="demo-search">Search</label>
+              <input class="field field--search" id="demo-search" type="search" placeholder="Project name">
+            </div>
+            <p class="filters__count" aria-live="polite"></p>
+          </form>
+          <ul class="stack stack--sm" id="demo-filter-list" style="list-style:none;padding:0;margin-top:var(--space-4)">
+            <li data-filter-item data-area="health" data-year="2026">Teens and vaping <span class="tag tag--pink">Health</span></li>
+            <li data-filter-item data-area="environment" data-year="2026">Every drop counts <span class="tag tag--teal">Environment</span></li>
+            <li data-filter-item data-area="environment" data-year="2025">Clean air commute <span class="tag tag--teal">Environment</span></li>
+            <li data-filter-item data-area="education" data-year="2025">Ready for kindergarten <span class="tag tag--sage">Education</span></li>
+          </ul>
+          <div class="empty" id="demo-filter-empty" hidden style="margin-top:var(--space-4)"><p class="empty__title">Nothing here.</p><p>No projects match. Try fewer filters.</p></div>
+        </div>
+      </section>
+
+      <!-- ═════ Timeline ═════ -->
+      <section class="g-section" id="timeline" aria-labelledby="timeline-h">
+        <h2 id="timeline-h">Timeline and steps.</h2>
+        <p class="lede">A timeline for dates and milestones, filled dots for done and red for now. Chevrons for a short process, coloured like the PowerPoint template.</p>
+        <div class="demo" data-demo>
+          <ol class="timeline timeline--across">
+            <li class="timeline__item is-done"><p class="timeline__date">March</p><p class="timeline__title">Research</p><p class="timeline__body">Survey and interviews in six zones.</p></li>
+            <li class="timeline__item is-done"><p class="timeline__date">April</p><p class="timeline__title">Launch</p><p class="timeline__body">TV, social and billboards go live.</p></li>
+            <li class="timeline__item is-current"><p class="timeline__date">May</p><p class="timeline__title">Optimise</p><p class="timeline__body">Shift budget to what works.</p></li>
+            <li class="timeline__item"><p class="timeline__date">June</p><p class="timeline__title">Report</p><p class="timeline__body">Results and next season's plan.</p></li>
+          </ol>
+        </div>
+        <div class="demo" data-demo>
+          <ol class="chevrons">
+            <li><span class="chevrons__step">Discover</span><span class="chevrons__text">What people do now, and why</span></li>
+            <li><span class="chevrons__step">Define</span><span class="chevrons__text">The one action to ask for</span></li>
+            <li><span class="chevrons__step">Design</span><span class="chevrons__text">Ideas tested with real people</span></li>
+            <li><span class="chevrons__step">Deliver</span><span class="chevrons__text">Make it, place it, launch it</span></li>
+            <li><span class="chevrons__step">Measure</span><span class="chevrons__text">Did behaviour change?</span></li>
+          </ol>
+        </div>
+        <p class="g-sub">Numbered steps</p>
+        <div class="demo surface-black" data-demo>
+          <ol class="stack" style="list-style:none;padding:0">
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">1</span><p>Put an empty tuna can on the lawn.</p></li>
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">2</span><p>Run the sprinkler until the can is full.</p></li>
+            <li class="cluster" style="align-items:flex-start;flex-wrap:nowrap"><span class="step-dot">3</span><p>That's your watering time. Set the timer.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ═════ People ═════ -->
+      <section class="g-section" id="people" aria-labelledby="people-h">
+        <h2 id="people-h">People.</h2>
+        <p class="lede">Round portrait, name in capitals, role below, like the PowerPoint team slide. No staff photos ship with the framework: initials stand in until you add an approved photo.</p>
+        <div class="demo" data-demo>
+          <ul class="people">
+            <li class="person"><span class="avatar" aria-hidden="true">SL</span><p class="person__name">Sam Lee</p><p class="person__role">Account director</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">PK</span><p class="person__name">Priya Kaur</p><p class="person__role">Strategy lead</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">DM</span><p class="person__name">Diego Martín</p><p class="person__role">Creative director</p></li>
+            <li class="person"><span class="avatar" aria-hidden="true">TO</span><p class="person__name">Taylor Osei</p><p class="person__role">Media planner</p></li>
+          </ul>
+        </div>
+        <div class="demo" data-demo>
+          <div class="person person--row">
+            <span class="avatar avatar--lg avatar--forest" aria-hidden="true">PK</span>
+            <div><p class="person__name">Priya Kaur</p><p class="person__role">Strategy lead · Sample</p><p class="person__bio">Runs the research behind every campaign, from first survey to final readout.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Media ═════ -->
+      <section class="g-section" id="media" aria-labelledby="media-h">
+        <h2 id="media-h">Image with caption.</h2>
+        <p class="lede">Every image needs alt text that says what it shows. Captions say why it matters. The offset plate is from boncom.com; the curved edge is from the PowerPoint template.</p>
+        <div class="grid grid--3">
+          <div class="demo" data-demo>
+            <figure class="media media--wide">
+              <img src="templates/assets/sample-field.svg" alt="Sample image: a dusk sky over a dark field">
+              <figcaption>Sample image. Replace with an approved photo.</figcaption>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="media media--plate">
+              <div class="media__frame"><img src="templates/assets/sample-wave-teal.svg" alt="Sample image: teal and forest waves"></div>
+              <figcaption>Offset plate, slightly turned.</figcaption>
+            </figure>
+          </div>
+          <div class="demo" data-demo>
+            <figure class="media media--curve">
+              <img src="templates/assets/sample-rings-pink.svg" alt="Sample image: pink rings">
+              <figcaption>Curved edge.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Empty ═════ -->
+      <section class="g-section" id="empty" aria-labelledby="empty-h">
+        <h2 id="empty-h">Empty state.</h2>
+        <p class="lede">When there is nothing to show yet, say so plainly and say what to do next.</p>
+        <div class="demo" data-demo>
+          <div class="empty">
+            <p class="empty__title">Nothing here yet.</p>
+            <p>Results appear after the first full week of the campaign.</p>
+            <a class="btn btn--secondary btn--sm" href="#empty">See the plan</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═════ Footer ═════ -->
+      <section class="g-section" id="footer" aria-labelledby="footer-h">
+        <h2 id="footer-h">Footer.</h2>
+        <p class="lede">A teal panel with the mission line, links and the black logo. The logo keeps clear space equal to the height of its "o" on every side.</p>
+        <div class="demo demo--flush" data-demo>
+          <footer class="site-footer">
+            <div class="site-footer__panel" style="margin-top:var(--edge)">
+              <div class="site-footer__top">
+                <p class="site-footer__statement">We help people make better choices.</p>
+                <div class="site-footer__cols">
+                  <div><h2>This report</h2><ul><li><a href="#footer">Overview</a></li><li><a href="#footer">Channels</a></li><li><a href="#footer">Next steps</a></li></ul></div>
+                  <div><h2>Contact</h2><p>Your account team, or hello@example.com</p></div>
+                  <div><h2>Data</h2><p>Sample data for illustration only.</p></div>
+                </div>
+              </div>
+              <div class="site-footer__brand">
+                <img class="site-footer__wordmark" data-brand-logo src="logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+              </div>
+              <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span>. For Boncom work only.</p><p>Made with the <span data-brand-name>Boncom</span> design framework</p></div>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__panel">
+    <div class="site-footer__top">
+      <p class="site-footer__statement">Clean, confident and approachable.</p>
+      <div class="site-footer__cols">
+        <div><h2>Files</h2><ul><li><a href="GUIDE.md">Brand guide</a></li><li><a href="templates/dashboard.html">Dashboard</a></li><li><a href="templates/report.html">Report</a></li><li><a href="templates/one-pager.html">One-pager</a></li><li><a href="templates/site/index.html">Small site</a></li></ul></div>
+        <div><h2>Source</h2><p>Boncom Brand Hub, Style Guide 2026, and boncom.com.</p></div>
+      </div>
+    </div>
+    <div class="site-footer__brand">
+      <img class="site-footer__wordmark" data-brand-logo src="logos/logo-on-light.svg" alt="Boncom" width="214" height="43">
+    </div>
+    <div class="site-footer__legal"><p>© <span data-current-year>2026</span> <span data-brand-name>Boncom</span>. Brand assets for Boncom work only. Code MIT.</p></div>
+  </div>
+</footer>
+
+<script>
+  /* Gallery only: show each example's markup under it, before ui.js and
+     charts.js add their own elements. */
+  (function () {
+    var demos = document.querySelectorAll("[data-demo]");
+    Array.prototype.forEach.call(demos, function (demo) {
+      var html = demo.innerHTML.replace(/^\n+|\s+$/g, "");
+      var lines = html.split("\n");
+      var indent = Infinity;
+      lines.forEach(function (line) {
+        if (line.trim()) indent = Math.min(indent, line.match(/^\s*/)[0].length);
+      });
+      html = lines.map(function (line) { return line.slice(indent === Infinity ? 0 : indent); }).join("\n");
+      var details = document.createElement("details");
+      details.className = "demo-code";
+      var summary = document.createElement("summary");
+      summary.textContent = "Markup";
+      var pre = document.createElement("pre");
+      var code = document.createElement("code");
+      code.textContent = html;
+      pre.appendChild(code);
+      details.appendChild(summary);
+      details.appendChild(pre);
+      var item = document.createElement("div");
+      item.className = "demo-item";
+      demo.parentNode.insertBefore(item, demo);
+      item.appendChild(demo);
+      item.appendChild(details);
+    });
+  })();
+</script>
+</body>
+</html>

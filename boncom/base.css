@@ -1,0 +1,352 @@
+/* Boncom look: base styles.
+   boncom-design-framework 0.1.0. Code: MIT.
+   Load order: fonts/fonts.css, tokens.css, base.css, components.css. */
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+ol[class], ul[class] { padding: 0; list-style: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+img, video { height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+table { border-collapse: collapse; }
+[hidden] { display: none !important; }
+
+/* ── Page ──────────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  background: var(--surface, var(--color-bg));
+  color: var(--on-surface, var(--color-text));
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--weight-body);
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+::selection { background: var(--color-selection); color: var(--color-text); }
+
+/* ── Type ──────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-on-surface, var(--color-heading));
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* h1 and h2 default to the boncom.com display style: condensed caps */
+h1, h2 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-case);
+}
+h1 { font-size: var(--fs-title); line-height: var(--lh-title); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-title); }
+h3 { font-size: var(--fs-h3); font-weight: var(--weight-black); letter-spacing: -0.01em; }
+h4 { font-size: var(--fs-h4); font-weight: var(--weight-heading); }
+h5, h6 { font-size: var(--fs-body); font-weight: var(--weight-strong); }
+
+p, :where(ul, ol):not([class]) > li, dd { max-width: var(--measure); text-wrap: pretty; }
+p:not([class]) + p:not([class]) { margin-top: 1em; }   /* prose only; components set their own spacing */
+strong, b { font-weight: var(--weight-strong); }
+em, i { font-style: italic; }
+small { font-size: var(--fs-small); }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+a {
+  color: var(--link-on-surface, var(--color-link));
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-std), text-decoration-thickness var(--dur-fast) var(--ease-std);
+}
+a:hover { text-decoration-thickness: 2px; }
+a:visited { color: var(--link-visited-on-surface, var(--color-link-visited)); }
+
+hr {
+  border: 0;
+  border-top: var(--line-w) solid var(--line-on-surface, var(--color-line));
+  margin: var(--space-8) 0;
+}
+
+code, kbd, samp { font-family: var(--font-mono); font-size: 0.9em; }
+
+ul:not([class]), ol:not([class]) { padding-left: 1.25em; }
+ul:not([class]) li + li, ol:not([class]) li + li { margin-top: 0.4em; }
+ul:not([class]) li::marker { color: var(--accent-on-surface, var(--color-accent-text)); }
+
+/* Numbers in columns line up */
+td, th, .num, time { font-variant-numeric: tabular-nums; }
+
+/* ── Focus: visible on every surface ───────────────────────────────────── */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus-on-surface, var(--color-focus));
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Helpers ───────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--edge); top: -100px; z-index: 1000;
+  padding: var(--space-3) var(--space-4);
+  background: var(--theme-dark-1); color: var(--theme-light-1);
+  font-weight: var(--weight-strong); border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-3); color: var(--theme-light-1); }
+
+.muted { color: var(--on-surface-muted, var(--color-text-muted)); }
+.subtle { color: var(--on-surface-muted, var(--color-text-subtle)); }
+.lede {
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+  font-weight: var(--weight-body);
+  max-width: 34ch;
+}
+.lede--wide { max-width: 48ch; }
+.small { font-size: var(--fs-small); }
+.num { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.center { text-align: center; }
+.upper { text-transform: uppercase; }
+
+/* Display styles you can put on any element */
+.display {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  line-height: var(--lh-display);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--display-case);
+  text-wrap: balance;
+}
+.title-xl { font-size: var(--fs-title); }
+.title-lg { font-size: var(--fs-h2); }
+/* Normal-width Mona Sans Black: the style guide's primary headline */
+.headline {
+  font-family: var(--font-heading);
+  font-stretch: 100%;
+  font-weight: var(--weight-black);
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+/* Small caps label: "SECTION 3", "CORE COLORS" (style guide) */
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-wide);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--on-surface-muted, var(--color-text-muted));
+}
+/* Bold caps label: "THE INSIGHT", "THE SOLUTION" (boncom.com case studies) */
+.label {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--heading-on-surface, var(--color-heading));
+}
+/* One emphasised phrase in Playfair 144 italic (style guide: "special moments") */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 100%;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+/* Highlight a word inside a large headline or quote (PowerPoint template slide 49) */
+.hl { color: var(--accent-on-surface, var(--color-accent-text)); }
+/* Full stop that ends a display headline ("THANK YOU.") stays in the text colour */
+
+/* ── Layout primitives ─────────────────────────────────────────────────── */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--edge));
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+.wrap--text { max-width: calc(var(--container-text) + 2 * var(--edge)); }
+.wrap--full { max-width: none; }
+
+.stack > * + * { margin-top: var(--stack-gap, var(--space-5)); }
+.stack--sm { --stack-gap: var(--space-3); }
+.stack--lg { --stack-gap: var(--space-8); }
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, var(--space-3));
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap, var(--space-4));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+}
+/* Fixed column counts, so a 2 × 2 dashboard stays 2 × 2 on any desktop */
+.grid--2, .grid--3 { grid-template-columns: minmax(0, 1fr); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+@media (min-width: 640px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.grid--tight { --grid-gap: var(--space-2); }
+.grid--loose { --grid-gap: var(--space-6); }
+
+/* Two columns that stack on phones: heading left, text right (boncom.com) */
+.split {
+  display: grid;
+  gap: var(--space-6) var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split--wide-left { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .split--center { align-items: center; }
+  .split--end { align-items: end; }
+}
+
+/* ── Surfaces: a colour band and the text colours that go with it ─────────
+   Put one of these classes on a section, panel or card. Every component inside
+   picks up the right text, line, link, button and focus colours. */
+.surface-white, .surface-gray, .surface-teal, .surface-teal-tint, .surface-forest-tint,
+.surface-black, .surface-deep-plum, .surface-plum, .surface-forest,
+.surface-red, .surface-pink, .surface-pink-tint {
+  background: var(--surface);
+  color: var(--on-surface);
+  --on-surface-muted: color-mix(in srgb, var(--on-surface) 76%, var(--surface));
+  --heading-on-surface: var(--on-surface);
+  --line-on-surface: color-mix(in srgb, var(--on-surface) 16%, transparent);
+  --link-on-surface: var(--on-surface);
+  --link-visited-on-surface: var(--on-surface);
+}
+/* Light surfaces: black text, plum accents, black buttons */
+.surface-white, .surface-gray, .surface-teal, .surface-teal-tint, .surface-forest-tint {
+  --on-surface: var(--theme-dark-1);
+  --accent-on-surface: var(--theme-link);
+  --focus-on-surface: var(--theme-dark-1);
+  --btn-bg: var(--theme-dark-1);
+  --btn-fg: var(--theme-light-1);
+  --btn-hover-bg: var(--theme-dark-2);
+  --btn-hover-fg: var(--theme-light-1);
+}
+.surface-white { --surface: var(--theme-light-1); --link-on-surface: var(--color-link); --link-visited-on-surface: var(--color-link-visited); }
+.surface-gray { --surface: var(--bc-gray); }
+.surface-teal { --surface: var(--theme-accent-2); --accent-on-surface: var(--theme-dark-1); }
+.surface-teal-tint { --surface: var(--theme-accent-3); --accent-on-surface: var(--theme-accent-4); }
+.surface-forest-tint { --surface: var(--theme-accent-5); --accent-on-surface: var(--theme-dark-1); }
+/* Dark surfaces: light text, pink-tint display accents and buttons (boncom.com) */
+.surface-black, .surface-deep-plum, .surface-plum, .surface-forest {
+  --on-surface: var(--theme-light-1);
+  --accent-on-surface: var(--bc-pink-tint);
+  --focus-on-surface: var(--bc-pink-tint);
+  --btn-bg: var(--bc-pink-tint);
+  --btn-fg: var(--theme-dark-2);
+  --btn-hover-bg: var(--theme-light-1);
+  --btn-hover-fg: var(--theme-dark-2);
+  --surface-chart: var(--surface);
+  --chart-grid: color-mix(in srgb, var(--on-surface) 14%, var(--surface));
+  --chart-axis: color-mix(in srgb, var(--on-surface) 38%, var(--surface));
+  --chart-label: var(--on-surface-muted);
+  --chart-value: var(--on-surface);
+  /* On black and Deep Plum: Light Pink, deep teal, Red, Light Forest, White.
+     dataviz validator, dark mode: CVD worst adjacent ΔE 11.6, normal-vision
+     ΔE ≥ 20.7, every colour ≥ 3:1 on #000000 and #401320. Teal #9EC7C9 is not
+     used here: it matches Light Pink for deuteranopes (ΔE 1.9). */
+  --chart-1: var(--bc-pink-tint);
+  --chart-2: var(--theme-chart-2);
+  --chart-3: var(--theme-accent-1);
+  --chart-4: var(--theme-accent-5);
+  --chart-5: var(--theme-light-1);
+  --chart-muted: color-mix(in srgb, var(--on-surface) 30%, var(--surface));
+}
+.surface-black { --surface: var(--theme-dark-1); }
+.surface-deep-plum { --surface: var(--theme-dark-2); }
+.surface-plum { --surface: var(--theme-link); --accent-on-surface: var(--theme-light-1); }
+.surface-forest { --surface: var(--theme-accent-4); --accent-on-surface: var(--theme-accent-3); --btn-bg: var(--theme-accent-3); --btn-fg: var(--theme-accent-4); }
+/* Bright surfaces: dark text; buttons are gray with deep plum text (boncom.com CTA band) */
+.surface-red, .surface-pink, .surface-pink-tint {
+  --accent-on-surface: var(--theme-dark-2);
+  --focus-on-surface: var(--theme-dark-1);
+  --btn-bg: var(--bc-gray);
+  --btn-fg: var(--theme-dark-2);
+  --btn-hover-bg: var(--theme-light-1);
+  --btn-hover-fg: var(--theme-dark-2);
+}
+.surface-red { --surface: var(--theme-accent-1); --on-surface: var(--theme-dark-1); }
+.surface-pink { --surface: var(--theme-accent-6); --on-surface: var(--theme-dark-2); }
+.surface-pink-tint { --surface: var(--bc-pink-tint); --on-surface: var(--theme-dark-2); }
+/* Gradient surfaces: light text stays on the dark end */
+.surface-gradient {
+  background: var(--gradient-plum-red);
+  --surface: var(--theme-dark-2);
+  --on-surface: var(--theme-light-1);
+  color: var(--on-surface);
+  --on-surface-muted: color-mix(in srgb, var(--on-surface) 82%, var(--surface));
+  --heading-on-surface: var(--on-surface);
+  --accent-on-surface: var(--bc-pink-tint);
+  --focus-on-surface: var(--theme-light-1);
+  --line-on-surface: color-mix(in srgb, var(--on-surface) 22%, transparent);
+  --link-on-surface: var(--on-surface);
+  --btn-bg: var(--theme-light-1);
+  --btn-fg: var(--theme-dark-2);
+  --btn-hover-bg: var(--bc-pink-tint);
+  --btn-hover-fg: var(--theme-dark-2);
+}
+
+/* ── Motion: respect the reader's setting ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Print: reports and one-pagers print cleanly ───────────────────────── */
+@media print {
+  @page { margin: 14mm 12mm; }
+  html { font-size: 11pt; }
+  body { background: #fff; color: #000; }
+  .site-header, .site-nav, .no-print, .chart-tools, .skip-link, .tabs__list, .filters { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .card, .stat, figure, table, .callout, .quote { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .section { padding-block: 1.5rem !important; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

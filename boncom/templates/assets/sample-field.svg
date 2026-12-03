@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <title>Sample image: dusk over a field</title>
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#401320"/>
+      <stop offset="0.55" stop-color="#803E52"/>
+      <stop offset="1" stop-color="#FF4037"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#dusk)"/>
+  <circle cx="520" cy="640" r="170" fill="#F79FDA" fill-opacity="0.85"/>
+  <path d="M0 640C380 560 760 600 1100 650S1500 690 1600 660V1000H0Z" fill="#374C45"/>
+  <path d="M0 760C420 700 900 720 1240 780S1560 820 1600 800V1000H0Z" fill="#1F2B27"/>
+</svg>

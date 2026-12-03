@@ -1,0 +1,56 @@
+/* Boncom look: font faces. All files here are SIL Open Font License 1.1;
+   the licence texts sit next to them. Mona Sans has the Reserved Font Name
+   "Mona": ship these files unmodified (no subsetting, no renaming).
+   Sources and hashes: fonts.json and ../../SOURCES.md. */
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("mona-sans-variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("mona-sans-variable-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oswald";
+  src: url("oswald-variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair 144pt";
+  src: url("playfair-144pt-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair 144pt";
+  src: url("playfair-144pt-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair 144pt";
+  src: url("playfair-144pt-bold-italic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Playfair 144pt";
+  src: url("playfair-144pt-black-italic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
