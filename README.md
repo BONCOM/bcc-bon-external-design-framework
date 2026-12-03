@@ -9,7 +9,7 @@ The pages are plain HTML files that work anywhere, including Boncom Folio, with 
 | Look | Use it for | Status |
 |---|---|---|
 | **Boncom** ([`boncom/`](boncom/)) | Anything made by or for Boncom: client reports, dashboards, pitches, one-pagers and small sites under the Boncom name | Ready |
-| **The Visible Hand** ([`visible-hand/`](visible-hand/)) | Pages for The Visible Hand, Andrew Bagley's behaviour-change course | Draft until Andrew confirms the fonts, colours and logo use |
+| **The Visible Hand** ([`visible-hand/`](visible-hand/)) | Pages for The Visible Hand, Andrew Bagley's behaviour-change course | Ready |
 
 Client looks made from a client's PowerPoint template will be added as `client-<name>/` folders.
 
@@ -107,6 +107,6 @@ Set `BONCOM_PPTX` to a local PowerPoint file to also run the real-deck import te
 - **Code** (CSS, JavaScript, HTML templates, tools): [MIT](LICENSE).
 - **Fonts**: SIL Open Font License 1.1. Each font folder holds its licence file.
 - **Boncom logos and brand artwork**: © Boncom, for Boncom work only. Not covered by the MIT licence.
-- **The Visible Hand logos and brand artwork**: © The Visible Hand (Andrew Bagley), included as a draft for Boncom's work with The Visible Hand. Not covered by the MIT licence.
+- **The Visible Hand logos and brand artwork**: © The Visible Hand (Andrew Bagley), for Boncom's work with The Visible Hand. Not covered by the MIT licence.
 
 See [NOTICE.md](NOTICE.md) and [SOURCES.md](SOURCES.md) for every source and licence.

@@ -8,9 +8,9 @@
   },
   {
     "id": "visible-hand",
-    "name": "The Visible Hand (draft)",
-    "status": "draft",
-    "useWhen": "Pages for The Visible Hand, Andrew Bagley's behaviour-change course. Draft until Andrew confirms the fonts, colours and logo use.",
+    "name": "The Visible Hand",
+    "status": "ready",
+    "useWhen": "Pages for The Visible Hand, Andrew Bagley's behaviour-change course.",
     "path": "visible-hand/"
   }
 ]

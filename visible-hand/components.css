@@ -1260,7 +1260,7 @@
 /* ══ Visible Hand look layer ══ */
 /* Everything above this line is the shared component set, copied unchanged
    from boncom/components.css. Everything below restyles it as The Visible
-   Hand (DRAFT) and adds three pieces of its own: .label-box, .vh-shapes and
+   Hand and adds three pieces of its own: .label-box, .vh-shapes and
    .hero--poster. Sources: thevisiblehand.co and the course posters (GUIDE.md). */
 
 /* ══ Header ══════════════════════════════════════════════════════════════
@@ -1784,8 +1784,8 @@ p.label-box { max-width: 100%; }
 .site-footer__cols a { color: var(--theme-dark-1); font-weight: var(--weight-body); }
 .site-footer__cols a:visited { color: var(--theme-dark-1); }
 .site-footer__cols p { color: var(--vh-gray); font-weight: var(--weight-body); }
-/* Clear space: a quarter of the logo's height on every side (DRAFT: the
-   Visible Hand has no published logo rules; confirm with Andrew Bagley). */
+/* Clear space: a quarter of the logo's height on every side. The
+   Visible Hand has no published logo rules. */
 .site-footer__brand {
   --logo-h: clamp(4.5rem, 3.4rem + 3.4vw, 7.25rem);
   padding-block: calc(var(--logo-h) * 0.25);

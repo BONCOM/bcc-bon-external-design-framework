@@ -10,7 +10,7 @@ Every file in this repository either was made for it or comes from a source list
 | Sample art in `*/templates/assets/` and the line icons in `components.css` | MIT, made for this framework |
 | Fonts | SIL Open Font License 1.1, licence file beside each font |
 | Boncom logos (`boncom/logos/`) | © Boncom. Brand artwork for Boncom work only. Not MIT. |
-| The Visible Hand logos (`visible-hand/logos/`) | © The Visible Hand (Andrew Bagley). Draft use for Boncom's work with The Visible Hand, pending written confirmation. Not MIT. |
+| The Visible Hand logos (`visible-hand/logos/`) | © The Visible Hand (Andrew Bagley). For Boncom's work with The Visible Hand. Not MIT. |
 
 See [NOTICE.md](NOTICE.md) for the brand asset terms.
 
@@ -73,7 +73,7 @@ The course cards are set in **Pragmatica**, a commercial typeface from ParaType.
 
 ## The Visible Hand: shipped fonts
 
-Stand-ins chosen by Boncom until Andrew confirms the type: Archivo for Pragmatica on the course cards, Open Sans as used for body text on the course site. Both are open-licence.
+Stand-ins chosen by Boncom: Archivo for Pragmatica on the course cards, Open Sans as used for body text on the course site. Both are open-licence.
 
 | File | Family | Version | Upstream | Processing | SHA-256 |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Licence files, copied verbatim from upstream: `visible-hand/fonts/OFL-Archivo.tx
 
 ## The Visible Hand: shipped logos
 
-Downloaded from the public course site. No redistribution licence has been supplied; they are included as a draft for Boncom's work with The Visible Hand and must be confirmed by Andrew Bagley before the look is marked ready.
+Downloaded from the public course site for Boncom's work with The Visible Hand. No redistribution licence came with them.
 
 | File | Processing | SHA-256 |
 |---|---|---|
@@ -118,7 +118,7 @@ Made for this framework from the course colours. No photos and no copy of the co
 | Pragmatica (ParaType) | Commercial font used on the Radical Influence course cards. Named in `visible-hand/GUIDE.md`; Archivo stands in. |
 | FAIRE Sprig | Commercial font listed in the course platform's stylesheet. Not used. |
 | The Radical Influence card PDF, its halftone hand artwork and the photos in it | Course material owned by The Visible Hand. Only colour values and font names were read from it. |
-| Andrew Bagley's story and quotes from his About page | Not approved for reuse yet. The About and home templates hold sample text. |
+| Andrew Bagley's story and quotes from his About page | Not reused. The About and home templates hold sample text. |
 | Inter | Used for buttons on boncom.com but not a Boncom brand font. |
 | The Brand Hub font package link and the Style Guide's font archive link | Internal links; the same open fonts come from their public releases. |
 

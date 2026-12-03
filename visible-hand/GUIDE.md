@@ -1,8 +1,6 @@
-# The Visible Hand look (draft)
+# The Visible Hand look
 
 How pages for The Visible Hand should look, in plain words. Every rule says where it comes from, so you can check it or change it.
-
-> **This is a draft.** Andrew Bagley has not approved any of it yet. The colours, fonts, logo use and sample copy all need his sign-off before anything made with this look goes out under The Visible Hand's name. The questions to ask him are listed in [Open questions for Andrew](#open-questions-for-andrew).
 
 **Sources used**
 
@@ -32,11 +30,11 @@ The capture folder is a local reference archive. It is not part of this repo, an
 - There are two logos, and both are **PNG images taken from the site**. *(Capture notes, Logos and imagery)*
   - **Square mark**: "THE VISIBLE HAND" stacked in black capitals. The home page uses it at 50px in the header and footer.
   - **Hand wordmark**: "THE VISIBLE HAND" in blue over an engraved open hand. The About and Contact headers use it at 200px wide on off-white.
-- **Flag: no vector file and no licence.** No SVG, EPS or PDF version was found, and Andrew has not given written permission to reuse the files. They are included as a draft only. Get vectors and a written OK before this look is marked ready.
+- **No vector files.** No SVG, EPS or PDF version was found, so pages use the site's PNG files.
 - **The wordmark has an off-white background baked into the image.** Only put it on off-white `#EFEDE9` (`.surface-offwhite`). On any other colour, a light box shows around it.
 - **The square mark** goes on white as the transparent version. On charcoal, use the original file with its own light tile, the way the site's home footer does.
 - Don't recolour the logos, crop the hand, stretch them or add effects.
-- **Clear space**: the site gives no rule. The framework keeps at least a quarter of the logo's height clear on every side. This needs Andrew's confirmation.
+- **Clear space**: the site gives no rule. The framework keeps at least a quarter of the logo's height clear on every side.
 
 **Files** (in `logos/`; hashes and processing in [SOURCES.md](../SOURCES.md)):
 
@@ -119,9 +117,9 @@ The cards come in two kinds. **Title cards** (Welcome, each module, each princip
 | Quotes | Open Sans italic | Open Sans italic testimonials | Site, home |
 | Subhead (`.serif`) | Archivo Extra Bold italic | Fira Sans Bold italic H4 on About | Site, About |
 
-- **The course's own font is Pragmatica**, a commercial typeface from ParaType, in Bold, Condensed Bold and Condensed Book. *(Course cards)* It needs a paid web licence, so it is **not included**. If Andrew holds a web licence, add the files and change `--theme-font-heading` and `--theme-font-condensed` in `tokens.css`.
+- **The course's own font is Pragmatica**, a commercial typeface from ParaType, in Bold, Condensed Bold and Condensed Book. *(Course cards)* It needs a paid web licence, so it is **not included**. With a web licence, add the files and change `--theme-font-heading` and `--theme-font-condensed` in `tokens.css`.
 - **Archivo stands in for Pragmatica.** Like Pragmatica it is a plain grotesque, and its width axis covers both the normal and the condensed cuts. Open Sans is what the site really uses for body text. Both are free, open-licence fonts (SIL OFL 1.1) and ship in `fonts/` with their licences.
-- **Fira Sans is the main alternative.** It is what the site's headings really use, and it is open-licence (SIL OFL 1.1). It is not shipped. To switch, add its files and change `--theme-font-heading` in `tokens.css`. It is lighter and narrower than the poster capitals, which is why Archivo is the draft choice.
+- **Fira Sans is the main alternative.** It is what the site's headings really use, and it is open-licence (SIL OFL 1.1). It is not shipped. To switch, add its files and change `--theme-font-heading` in `tokens.css`. It is lighter and narrower than the poster capitals, which is why the framework uses Archivo.
 - **FAIRE Sprig is not included.** It is a commercial serif from Faire Type. It shows up in the course platform's shared stylesheet but was not seen on any captured page. It needs a paid licence, so it is left out. If Andrew wants a serif, Fraunces is the nearest open-licence option; it is not included either.
 - **The highlighter** (`.hl`): a yellow bar behind the lower half of one word or phrase per heading, like "Homework" on the course cards. On dark bands it becomes yellow text instead. *(Course images)*
 - **The label box** (`.label-box`): white capitals in a black box, as on the posters, or a blue box, as on the course cards. *(My Story poster; course images)*
@@ -167,7 +165,7 @@ Every component is in [components.html](components.html) with its markup. The on
 | Call-to-action band | Yellow band, label box, black capitals, black button | Site, About call-to-action; My Story poster |
 | Footer | Off-white band with the hand wordmark; or charcoal with the square mark on its light tile (`.site-footer--dark`) | Site, About and Contact; Site, home |
 
-**Status** (good, watch, behind, info) always shows a shape and a word as well as a colour: circle, diamond, square, ring. The site has no green, so **good is blue** (blue tint with a dark blue word), watch is yellow and behind is coral. This needs Andrew's OK.
+**Status** (good, watch, behind, info) always shows a shape and a word as well as a colour: circle, diamond, square, ring. The site has no green, so **good is blue** (blue tint with a dark blue word), watch is yellow and behind is coral.
 
 ## Charts and data
 
@@ -189,13 +187,13 @@ Every component is in [components.html](components.html) with its markup. The on
 - **The framework ships no photos.** No portrait of Andrew, and none of the site's captured images (portraits, course screenshots, video stills, testimonial stars).
 - The images in `templates/assets/` are abstract art made for this repo from the brand shapes and colours. They are placeholders. Replace them with approved images.
 - **People get initials** in round avatars until there is an approved, consented photo.
-- The site's own imagery is engraved anatomy drawings (the hand, a brain), warm editorial portraits and course mockups. *(Capture notes, Logos and imagery)* Ask Andrew for approved versions before using any of them.
+- The site's own imagery is engraved anatomy drawings (the hand, a brain), warm editorial portraits and course mockups. *(Capture notes, Logos and imagery)*
 
 ## Writing
 
 - The templates are about the course, **Radical Influence**: eight modules, 26 lessons and 50 behavior-change principles, with homework, quizzes and working sessions. These counts come from the home page. *(Site, home)*
 - **Everything else is sample content**: module titles, cohort numbers, survey results, names and quotes. Every template says so on the page.
-- The About template and the teacher section on the home page hold **sample text** where Andrew's story goes. His public About page tells that story, but the framework doesn't repeat or quote it until he approves the words.
+- The About template and the teacher section on the home page hold **sample text** where Andrew's story goes. His public About page tells that story; the framework doesn't repeat or quote it.
 - The site lists brands Andrew worked on and shows a course price. Neither is repeated here.
 - Plain words, short sentences, sentence case for headings that aren't poster titles. American spelling ("behavior"), as on the site.
 
@@ -226,24 +224,11 @@ Every component is in [components.html](components.html) with its markup. The on
 | Status colours | No status colours on the site | — | Blue for good, yellow for watch, coral for behind |
 | Bands | Full width | Full bleed | Full width with square corners |
 
-## Open questions for Andrew
-
-1. **Colours.** Are the nine colours above right? Is the coral right (it was sampled from a see-through bar)? Is it OK to use the darker blue `#2F7097` for buttons and links, since the site blue doesn't pass with white text?
-2. **Fonts.** The course cards use Pragmatica. Is there a web licence for it? If not, is Archivo a fair stand-in, or would he rather use Fira Sans, as the site does?
-3. **Logo files and licence.** Can he send vector logos (SVG or PDF), a version of the wordmark without the off-white background, and written permission to use them?
-4. **Logo clear space and minimum size.** Is there a rule?
-5. **Status colours.** Is blue OK for "good" (there is no green), with yellow for "watch" and coral for "behind"?
-6. **Course name and line.** Can pages use the name "Radical Influence" and the line "Turning psychology into performance."?
-7. **About copy.** Can he send a short approved bio and one quote for the About and home templates? They hold sample text for now.
-8. **The yellow highlighter.** Is the yellow bar behind one word per heading a fair reading of the course cards, and OK to use widely?
-9. **Portrait.** Which photo of him, if any, can replace the sample art on the About template?
-10. **Module count.** The site home page says eight modules; the course cards run from Module 1 to Module 10. Which is current? The templates use eight as sample content.
-
 ## Not included
 
 - **Photos**: Andrew's portrait, the About composite, course screenshots, video stills and the testimonial stars.
 - **Pragmatica** (commercial, ParaType): the course cards' font. Archivo stands in.
-- **FAIRE Sprig** (commercial), **Fira Sans** and **Fraunces** (open, but not chosen for the draft), and the site's icon and platform fonts (Font Awesome, Inter).
+- **FAIRE Sprig** (commercial), **Fira Sans** and **Fraunces** (open, but not chosen), and the site's icon and platform fonts (Font Awesome, Inter).
 - **The course card PDF itself**, the halftone hand artwork and the photos in it. Only its colour values and font names were used.
 - **Prices, checkout and login pages**, and the brand names from Andrew's career story.
 - **Real testimonials** from the site. All quotes in the templates are invented samples.
