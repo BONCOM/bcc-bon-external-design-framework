@@ -43,7 +43,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);  /* the logo's clear space: the height of its "o", about 0.76 x 1.3rem */
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -437,6 +437,7 @@
 
 /* ══ Tables ═════════════════════════════════════════════════════════════ */
 .table-wrap {
+  position: relative;  /* keeps .sr-only text in wide tables inside the scroller */
   width: 100%;
   overflow-x: auto;
   border: var(--line-w) solid var(--line-on-surface, var(--color-line));

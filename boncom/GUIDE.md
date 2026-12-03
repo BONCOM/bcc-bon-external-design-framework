@@ -75,6 +75,7 @@ All three families are free, open-licence fonts and ship in `fonts/`. *(Brand Hu
 | Expressive headlines, pull quotes, one word of emphasis | **Playfair 144** Bold or Black (the 144 cut, not regular Playfair) | Style Guide, section 2: "be sure you're using the 144 version" |
 
 - Mona Sans stays the main typeface. Oswald and Playfair 144 add moments; they never replace it. *(Style Guide, section 2)*
+- Use a small capitals label (`.eyebrow`) above a heading only when it adds something: the page type and client in a header, a section number in a long report or dashboard, or the "Sample" tag. Don't label every section; the Brand Hub asks for Oswald capitals "selectively". *(Brand Hub, Typography)*
 - Big display titles end with a full stop: "WHAT CHANGED." *(Website: "CHANGE BEHAVIOR FOR GOOD", the deck's "WE CREATE CHANGE FOR GOOD.")*
 - Lines that warm from white to Light Pink to Red, one per line, are a brand moment for heroes (`.glow-lines`). *(Style Guide, section 4: "We create change for good")*
 - Numbers in tables and KPI tiles use tabular figures so columns line up.

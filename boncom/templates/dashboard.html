@@ -60,8 +60,7 @@
     <div class="wrap">
       <div class="toolbar section__head">
         <div>
-          <p class="eyebrow">01 · Overview</p>
-          <h2 class="title-lg display" id="overview-h">Where we are.</h2>
+          <h2 class="title-lg display" id="overview-h">Overview.</h2>
         </div>
         <a class="btn btn--secondary btn--sm btn--out no-print" href="#channels">Channel detail</a>
       </div>
@@ -99,8 +98,7 @@
     <div class="wrap">
       <div class="section__head section__head--split">
         <div>
-          <p class="eyebrow">02 · Trends</p>
-          <h2 class="title-lg display" id="trends-h">What moved.</h2>
+          <h2 class="title-lg display" id="trends-h">Trends.</h2>
         </div>
         <p class="lede">Recall climbed fastest in weeks 2 to 5, when TV and social ran together. It has held since, with half the spend.</p>
       </div>
@@ -175,8 +173,7 @@
   <section class="section section--tight" id="channels" aria-labelledby="channels-h">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">03 · Channels</p>
-        <h2 class="title-lg display" id="channels-h">Channel by channel.</h2>
+        <h2 class="title-lg display" id="channels-h">Channels.</h2>
       </div>
       <form class="filters no-print" data-filters="#channel-rows" data-filters-empty="#channel-empty" aria-label="Filter channels">
         <fieldset class="filter-group">
@@ -210,13 +207,13 @@
             <tr><th scope="col">Channel</th><th scope="col">Type</th><th scope="col" class="num">Spend</th><th scope="col" class="num">Impressions</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Cost per click</th><th scope="col">Status</th></tr>
           </thead>
           <tbody id="channel-rows">
-            <tr data-filter-item data-type="paid" data-status="good"><th scope="row">Connected TV</th><td>Paid</td><td class="num">$42,300</td><td class="num">1,920,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="paid" data-status="good"><th scope="row">Connected TV</th><td>Paid</td><td class="num">$42,300</td><td class="num">1,920,000</td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td><span class="badge badge--good">On track</span></td></tr>
             <tr data-filter-item data-type="paid" data-status="good"><th scope="row">Paid social</th><td>Paid</td><td class="num">$18,750</td><td class="num">2,410,500</td><td class="num">34,230</td><td class="num">$0.55</td><td><span class="badge badge--good">On track</span></td></tr>
             <tr data-filter-item data-type="paid" data-status="warn"><th scope="row">Search</th><td>Paid</td><td class="num">$9,980</td><td class="num">186,200</td><td class="num">11,358</td><td class="num">$0.88</td><td><span class="badge badge--warn">Watch</span></td></tr>
-            <tr data-filter-item data-type="paid" data-status="bad"><th scope="row">Out of home</th><td>Paid</td><td class="num">$12,000</td><td class="num">880,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--bad">Behind</span></td></tr>
-            <tr data-filter-item data-type="owned" data-status="good"><th scope="row">Email to customers</th><td>Owned</td><td class="num">$0</td><td class="num">96,400</td><td class="num">7,712</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
-            <tr data-filter-item data-type="owned" data-status="warn"><th scope="row">Bill insert</th><td>Owned</td><td class="num">$0</td><td class="num">104,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--warn">Watch</span></td></tr>
-            <tr data-filter-item data-type="earned" data-status="good"><th scope="row">Local news</th><td>Earned</td><td class="num">$0</td><td class="num">412,000</td><td class="num">—</td><td class="num">—</td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="paid" data-status="bad"><th scope="row">Out of home</th><td>Paid</td><td class="num">$12,000</td><td class="num">880,000</td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td><span class="badge badge--bad">Behind</span></td></tr>
+            <tr data-filter-item data-type="owned" data-status="good"><th scope="row">Email to customers</th><td>Owned</td><td class="num">$0</td><td class="num">96,400</td><td class="num">7,712</td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td><span class="badge badge--good">On track</span></td></tr>
+            <tr data-filter-item data-type="owned" data-status="warn"><th scope="row">Bill insert</th><td>Owned</td><td class="num">$0</td><td class="num">104,000</td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td><span class="badge badge--warn">Watch</span></td></tr>
+            <tr data-filter-item data-type="earned" data-status="good"><th scope="row">Local news</th><td>Earned</td><td class="num">$0</td><td class="num">412,000</td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td class="num"><span aria-hidden="true">—</span><span class="sr-only">none</span></td><td><span class="badge badge--good">On track</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -235,8 +232,7 @@
   <section class="section section--tight surface-teal-tint" id="audiences" aria-labelledby="audiences-h">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">04 · Audiences</p>
-        <h2 class="title-lg display" id="audiences-h">Who acted.</h2>
+        <h2 class="title-lg display" id="audiences-h">Audiences.</h2>
       </div>
       <div class="tabs" data-tabs aria-label="Results by audience">
         <section class="tabs__panel">
@@ -277,8 +273,7 @@
   <section class="section section--tight" id="next" aria-labelledby="next-h">
     <div class="wrap">
       <div class="section__head">
-        <p class="eyebrow">05 · Next steps</p>
-        <h2 class="title-lg display" id="next-h">What happens next.</h2>
+        <h2 class="title-lg display" id="next-h">Next steps.</h2>
       </div>
       <ol class="timeline timeline--across">
         <li class="timeline__item is-done"><p class="timeline__date">31 May</p><p class="timeline__title">Spring flight ends</p><p class="timeline__body">All paid media off. Owned channels continue.</p></li>
