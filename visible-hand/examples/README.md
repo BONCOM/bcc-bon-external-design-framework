@@ -1,6 +1,6 @@
 # The Visible Hand look examples
 
-These full-page screenshots show the draft look with sample content. They were taken in Chromium with reduced motion on, at desktop (1440 × 900) and mobile (390 × 844) viewport sizes.
+These full-page screenshots show the look with sample content. They were taken in Chromium with reduced motion on, at desktop (1440 × 900) and mobile (390 × 844) viewport sizes.
 
 - Component gallery — [1440 px](components-1440.png) · [390 px](components-390.png)
 - Dashboard — [1440 px](dashboard-1440.png) · [390 px](dashboard-390.png)

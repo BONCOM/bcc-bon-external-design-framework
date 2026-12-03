@@ -8,7 +8,7 @@ The Boncom name, logos (`boncom/logos/`) and brand artwork are © Boncom. They a
 
 ## The Visible Hand
 
-The Visible Hand name, logos (`visible-hand/logos/`) and brand artwork are © The Visible Hand (Andrew Bagley). They are included as a **draft** for Boncom's work with The Visible Hand, pending Andrew's written confirmation. Don't use them for anything else. The MIT License does not apply to them.
+The Visible Hand name, logos (`visible-hand/logos/`) and brand artwork are © The Visible Hand (Andrew Bagley). They are included for Boncom's work with The Visible Hand. Don't use them for anything else. The MIT License does not apply to them.
 
 ## Fonts
 
