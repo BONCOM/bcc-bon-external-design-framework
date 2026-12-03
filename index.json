@@ -1,0 +1,16 @@
+[
+  {
+    "id": "boncom",
+    "name": "Boncom",
+    "status": "ready",
+    "useWhen": "Anything made by or for Boncom: client reports, dashboards, pitches, one-pagers and small sites under the Boncom name.",
+    "path": "boncom/"
+  },
+  {
+    "id": "visible-hand",
+    "name": "The Visible Hand (draft)",
+    "status": "draft",
+    "useWhen": "Pages for The Visible Hand, Andrew Bagley's behaviour-change course. Draft until Andrew confirms the fonts, colours and logo use.",
+    "path": "visible-hand/"
+  }
+]

@@ -1,0 +1,31 @@
+# Changelog
+
+## 0.1.0 · 3 December 2026
+
+First release.
+
+### Looks
+
+- **Boncom** (ready): colours, type and logo rules from the Boncom Brand Hub and Style Guide 2026, layout patterns from boncom.com, and table, process, team and quote layouts from the Brand Hub Example Deck.
+  - Open fonts: Mona Sans (variable, 75–125% width), Oswald and Playfair 144pt.
+  - Black and white logo and "b" brand mark as SVG.
+  - Twelve colour surfaces and a gradient that keep text, links, buttons, focus rings and charts readable.
+  - Every component shown in `components.html` with its markup: header, hero, page header, cards, stats, tables, charts, callouts, buttons, tags, tabs, filters, timeline, steps, people, quotes, media and footer.
+  - Templates: dashboard, report, one-pager and a three-page site, with sample content.
+  - `GUIDE.md` with every rule traced to its source.
+- **The Visible Hand** (draft): colours and layout from thevisiblehand.co, Archivo and Open Sans standing in for the course's commercial display font. Waiting on Andrew Bagley to confirm fonts, colours and logo use.
+
+### Charts and interaction
+
+- `charts.js` draws column, stacked column, bar, stacked bar, line, area and segmented charts and sparklines from HTML tables. No libraries. Chart colours are checked for colour-blind readers and contrast, with a separate set for dark backgrounds.
+- `ui.js` adds the phone menu, tabs, filters with an empty state, reveal on scroll, a print button and the current year. Everything works without it.
+
+### Tools
+
+- `tools/new-page.mjs` starts a self-contained page or site from a template and records the look in `.folio.json`.
+- `tools/pptx-to-framework.mjs` makes a draft client look from a PowerPoint theme, fixing colours that fail contrast and listing every change.
+- Tests run with `npm test` (Node.js 22 or later).
+
+### Checks
+
+- Every template and gallery checked in Chromium at 1440px and 390px: no sideways scrolling, no console errors, every chart drawn, every text colour pair passing WCAG AA.

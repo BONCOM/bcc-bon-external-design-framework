@@ -1,0 +1,14 @@
+# Local tool state
+.impeccable/
+node_modules/
+.DS_Store
+*.log
+
+# Scratch output from tools and checks
+/tmp/
+/out/
+/.cache/
+*.pptx
+*.potx
+*.key
+*.zip
