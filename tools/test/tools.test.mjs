@@ -307,6 +307,10 @@ test('imports the optional real PPTX into a temporary root', { skip: !process.en
   assert.ok(existsSync(join(fx.root, result.id, 'tokens.css')));
 });
 
+test('the shipped Visible Hand look includes the current shared styles and scripts', () => {
+  run('sync-look', ['visible-hand', '--check']);
+});
+
 test('sync-look rebuilds layered CSS from the source look and keeps the layer', t => {
   const fx = fixture(t);
   const layer = '/* ══ Other look layer ══ */\n.other { color: red; }\n';

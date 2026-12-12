@@ -34,6 +34,9 @@
       nav.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && nav.classList.contains("is-open")) { set(false); button.focus(); }
       });
+      nav.addEventListener("focusout", function (event) {
+        if (event.relatedTarget && !nav.contains(event.relatedTarget)) set(false);
+      });
       list.addEventListener("click", function (event) { if (event.target.closest("a")) set(false); });
     });
   }
@@ -56,7 +59,6 @@
         tab.className = "tabs__tab";
         tab.id = id + "-tab";
         tab.setAttribute("role", "tab");
-        tab.setAttribute("aria-controls", id);
         tab.textContent = title ? title.textContent.trim() : "Tab " + (i + 1);
         panel.id = panel.id || id;
         tab.setAttribute("aria-controls", panel.id);

@@ -34,3 +34,18 @@ The Visible Hand look starts its `base.css` and `components.css` with an exact c
 You can also run `node --test tools/test/tools.test.mjs`.
 
 Set `BONCOM_PPTX` to the path of a local PowerPoint file to enable an additional import test. The test writes the resulting draft to a temporary directory.
+
+### Testing in a browser
+
+The optional Playwright suite opens the galleries and generated pages from disk at 390 and 1440 pixels. It checks chart rendering, label contrast, keyboard controls, print layout and phone navigation without scripts. It creates pages in a temporary directory and removes them after the run.
+
+    npm install --no-save --package-lock=false playwright
+    npx playwright install chromium
+    npm run test:browser
+
+To run the same checks in WebKit, install that browser and set `BONCOM_BROWSER`.
+
+    npx playwright install webkit
+    BONCOM_BROWSER=webkit npm run test:browser
+
+Playwright is only needed for these checks. The templates, command-line tools and `npm test` still work without installing packages.

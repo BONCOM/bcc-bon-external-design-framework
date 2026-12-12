@@ -2,8 +2,18 @@
 
 ## Unreleased
 
+### Added
+
+- An optional browser test suite generates every template in both looks and checks the pages and component galleries at 390 and 1440 pixels. It also covers keyboard navigation, chart labels, printing and dashboards with JavaScript turned off.
+- `npm test` checks that The Visible Hand includes Boncom's latest shared styles and scripts.
+
 ### Fixed
 
+- Horizontal bars now show negative values to the left of zero and positive values to the right. Stacked bars total each side separately. Single-series bars label zero values.
+- Chart labels stay inside the plot, percentages use contrasting text, and wider data tables scroll inside the chart. Charts remain visible when you return to a tab.
+- Dashboard PDFs include every tab with its heading. Both sample dashboards fit their status column on Letter paper.
+- Section links clear the sticky header. Phone menus close when keyboard focus leaves, and links wrap when scripts are off.
+- The Boncom gallery has one main heading. Both looks disable transitions for print and reduced motion.
 - **Boncom:** between about 900 and 1280 pixels wide, page header text (the lede and the details row) ran over the gradient bars. The text column now stops where the bars begin.
 - **The Visible Hand:** big figures in two-up stat rows scale down sooner, so "72%" no longer spills out of its column at 900 pixels wide.
 

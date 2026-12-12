@@ -143,6 +143,31 @@
     return measureCtx.measureText(text).width;
   }
 
+  // The tooltip and table always keep the complete category name.
+  function fitLabel(text, font, width) {
+    if (textWidth(text, font) <= width) return text;
+    var chars = Array.from(text), lo = 0, hi = chars.length;
+    while (lo + 1 < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (textWidth(chars.slice(0, mid).join("") + "…", font) <= width) lo = mid;
+      else hi = mid;
+    }
+    return chars.slice(0, lo).join("").trimEnd() + "…";
+  }
+
+  // Try a second line before skipping any column labels.
+  function columnLabel(text, font, width) {
+    if (textWidth(text, font) <= width) return [text];
+    var words = text.split(/\s+/);
+    for (var i = 1; i < words.length; i++) {
+      var first = words.slice(0, i).join(" ");
+      if (textWidth(first, font) > width) break;
+      var second = words.slice(i).join(" ");
+      if (textWidth(second, font) <= width) return [first, second];
+    }
+    return [text];
+  }
+
   function fontOf(node, cls) {
     // Read the font the CSS gives axis text, so measuring matches drawing.
     var probe = svg("text", { "class": cls, x: -9999, y: -9999 });
@@ -224,6 +249,25 @@
     return { categoryLabel: headCells[0] ? headCells[0].textContent.trim() : "", categories: categories, series: series };
   }
 
+  // Both orientations use a common zero. Positive and negative stacks
+  // extend from it independently, even when their sum is zero.
+  function valueBounds(data, stacked) {
+    var lo = 0, hi = 0;
+    data.categories.forEach(function (_, i) {
+      var pos = 0, neg = 0;
+      data.series.forEach(function (s) {
+        var v = s.values[i];
+        if (!isFinite(v)) return;
+        if (!stacked) { pos = Math.max(pos, v); neg = Math.min(neg, v); }
+        else if (v >= 0) pos += v;
+        else neg += v;
+      });
+      hi = Math.max(hi, pos);
+      lo = Math.min(lo, neg);
+    });
+    return { min: lo, max: hi };
+  }
+
   /* ---------- the chart frame (legend, plot, tooltip, table toggle) ---------- */
 
   function setupFrame(fig, data, type) {
@@ -260,6 +304,8 @@
     toggle.type = "button";
     var tableWrap = html("div", "chart-table");
     tableWrap.id = id + "-table";
+    tableWrap.setAttribute("role", "region");
+    tableWrap.setAttribute("aria-label", title + " data");
     toggle.setAttribute("aria-controls", tableWrap.id);
     toggle.setAttribute("aria-expanded", "false");
     if (table) {
@@ -272,6 +318,8 @@
       toggle.setAttribute("aria-expanded", open ? "false" : "true");
       toggle.textContent = open ? "Show data" : "Hide data";
       tableWrap.classList.toggle("is-collapsed", open);
+      if (open) tableWrap.removeAttribute("tabindex");
+      else tableWrap.tabIndex = 0;
     });
 
     // Order: caption, tools, legend, plot, table
@@ -321,28 +369,34 @@
     var isLine = type === "line" || type === "area";
     var n = data.categories.length;
 
-    var lo = 0, hi = 0;
-    data.categories.forEach(function (_, i) {
-      if (stacked) {
-        var pos = 0, neg = 0;
-        data.series.forEach(function (s) { var v = s.values[i]; if (isFinite(v)) { if (v >= 0) pos += v; else neg += v; } });
-        hi = Math.max(hi, pos); lo = Math.min(lo, neg);
-      } else {
-        data.series.forEach(function (s) { var v = s.values[i]; if (isFinite(v)) { hi = Math.max(hi, v); lo = Math.min(lo, v); } });
-      }
-    });
-    if (isLine && fig.getAttribute("data-y-min") !== null) lo = parseFloat(fig.getAttribute("data-y-min"));
+    var bounds = valueBounds(data, stacked);
+    var lo = bounds.min, hi = bounds.max;
+    var yMin = parseFloat(fig.getAttribute("data-y-min"));
     var yMax = parseFloat(fig.getAttribute("data-y-max"));
-    if (isFinite(yMax)) hi = yMax;
+    if (isLine && isFinite(yMin) && yMin < hi) lo = yMin;
+    var fixedMax = isFinite(yMax) && yMax >= hi && yMax > lo;
+    if (fixedMax) hi = yMax;
     var scale = niceTicks(lo, hi, height < 240 ? 4 : 5);
-    if (isFinite(yMax)) { scale.max = yMax; scale.ticks = scale.ticks.filter(function (t) { return t <= yMax; }); }
+    if (fixedMax) {
+      scale.max = yMax;
+      // Include the declared upper bound even if it falls between nice ticks.
+      scale.ticks = scale.ticks.filter(function (t) { return (yMax - t) / (yMax - scale.min) * height > 24; });
+      scale.ticks.push(yMax);
+    }
 
     var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
     frame.plot.insertBefore(root, frame.tip);
     var axisFont = fontOf(frame.plot, "chart-axis-text");
     var maxAbs = Math.max(Math.abs(scale.min), Math.abs(scale.max));
-    var tickLabels = scale.ticks.map(function (t) { return fmt.axis(t, maxAbs); });
-    var left = Math.ceil(Math.max.apply(null, tickLabels.map(function (t) { return textWidth(t, axisFont); }))) + 10;
+    // Measure the actual SVG labels. Canvas uses proportional figures even
+    // when the chart's CSS requests tabular numbers.
+    var grid = svg("g", { "class": "chart-grid" }, root);
+    var tickLabels = scale.ticks.map(function (t) {
+      var label = svg("text", { "class": "chart-axis-text", "text-anchor": "end", "dominant-baseline": "middle" }, grid);
+      label.textContent = fmt.axis(t, maxAbs);
+      return label;
+    });
+    var left = Math.ceil(grid.getBBox().width) + 10;
 
     // End labels for lines need room on the right
     var endLabels = isLine && data.series.length <= 4;
@@ -353,38 +407,46 @@
         if (last) right = Math.max(right, textWidth(fmt.full(last.v), axisFont) + 14);
       });
     }
-    var top = 10, bottom = 28;
-    var pw = Math.max(40, width - left - right), ph = height - top - bottom;
+    var pw = Math.max(40, width - left - right);
+    var band = pw / n;
+    var labels = data.categories.map(function (c) {
+      return isLine ? [c] : columnLabel(c, axisFont, band - 12);
+    });
+    var top = 10, bottom = labels.some(function (lines) { return lines.length > 1; }) ? 42 : 28;
+    var ph = height - top - bottom;
     function y(v) { return top + ph - ((v - scale.min) / (scale.max - scale.min)) * ph; }
 
     // grid + y axis
-    var grid = svg("g", { "class": "chart-grid" }, root);
     scale.ticks.forEach(function (t, i) {
       var yy = Math.round(y(t)) + 0.5;
       svg("line", { x1: left, x2: left + pw, y1: yy, y2: yy, "class": t === 0 ? "is-baseline" : null }, grid);
-      var label = svg("text", { x: left - 8, y: yy, "class": "chart-axis-text", "text-anchor": "end", "dominant-baseline": "middle" }, grid);
-      label.textContent = tickLabels[i];
+      tickLabels[i].setAttribute("x", left - 8);
+      tickLabels[i].setAttribute("y", yy);
     });
 
     // x positions
-    var band = pw / n;
     function cx(i) { return isLine ? (n === 1 ? left + pw / 2 : left + (pw * i) / (n - 1)) : left + band * i + band / 2; }
 
     // x labels, thinned so they never collide
-    var labelW = Math.max.apply(null, data.categories.map(function (c) { return textWidth(c, axisFont); }));
+    function labelWidth(lines) {
+      return Math.max.apply(null, lines.map(function (line) { return textWidth(line, axisFont); }));
+    }
+    var labelW = Math.max.apply(null, labels.map(labelWidth));
     var spacing = isLine ? (n > 1 ? pw / (n - 1) : pw) : band;
     var every = Math.max(1, Math.ceil((labelW + 12) / spacing));
     var xAxis = svg("g", { "class": "chart-x" }, root);
     var shown = [];
-    data.categories.forEach(function (c, i) {
+    labels.forEach(function (lines, i) {
       var isLast = i === n - 1;
       if (i % every !== 0 && !(isLine && isLast && (n - 1) % every >= every / 2)) return;
       var anchor = "middle";
       if (isLine && i === 0) anchor = "start";
       if (isLine && isLast && n > 1) anchor = "end";
-      var w = textWidth(c, axisFont);
+      lines = lines.map(function (line) { return fitLabel(line, axisFont, width - 4); });
+      var w = labelWidth(lines);
       var x0 = anchor === "start" ? cx(i) : anchor === "end" ? cx(i) - w : cx(i) - w / 2;
-      shown.push({ text: c, x: cx(i), anchor: anchor, x0: x0, x1: x0 + w });
+      var shift = Math.max(2 - x0, Math.min(0, width - 2 - x0 - w));
+      shown.push({ lines: lines, x: cx(i) + shift, anchor: anchor, x0: x0 + shift, x1: x0 + shift + w });
     });
     // The first and last labels sit flush with the plot edges, so they can
     // crowd their neighbours: drop a middle label that comes within 12px.
@@ -393,7 +455,8 @@
     }
     shown.forEach(function (l) {
       var t = svg("text", { x: l.x, y: top + ph + 18, "class": "chart-axis-text", "text-anchor": l.anchor }, xAxis);
-      t.textContent = l.text;
+      t.textContent = l.lines[0];
+      if (l.lines.length > 1) svg("tspan", { x: l.x, dy: 14 }, t).textContent = l.lines[1];
     });
 
     var marks = svg("g", { "class": "chart-marks" }, root);
@@ -544,37 +607,39 @@
     var n = data.categories.length;
     var groups = stacked ? 1 : data.series.length;
     var barH = groups > 1 ? 12 : (stacked ? 20 : 16);
-    var rowH = groups * barH + (groups - 1) * GAP + (width < 480 ? 26 : 18);
-    var narrow = width < 480;
-
     var probe = svg("svg", { "class": "chart-svg" });
     frame.plot.insertBefore(probe, frame.tip);
-    var axisFont = fontOf(frame.plot, "chart-axis-text");
+    var categoryFont = fontOf(frame.plot, "chart-axis-text is-category");
     var valueFont = fontOf(frame.plot, "chart-value-text");
     probe.remove();
 
-    var hi = 0;
-    data.categories.forEach(function (_, i) {
-      if (stacked) {
-        var sum = 0;
-        data.series.forEach(function (s) { if (s.values[i] > 0) sum += s.values[i]; });
-        hi = Math.max(hi, sum);
-      } else {
-        data.series.forEach(function (s) { if (s.values[i] > hi) hi = s.values[i]; });
-      }
-    });
+    var bounds = valueBounds(data, stacked);
     var yMax = parseFloat(fig.getAttribute("data-y-max"));
-    if (isFinite(yMax)) hi = yMax;
+    if (isFinite(yMax)) bounds.max = Math.max(bounds.max, yMax);
 
-    // On narrow screens the category label sits above its bar; on wide ones, to the left.
-    var labelCol = narrow ? 0 : Math.min(width * 0.32, Math.ceil(Math.max.apply(null, data.categories.map(function (c) { return textWidth(c, axisFont); }))) + 12);
-    var valueW = stacked || groups > 1 ? 0 : Math.ceil(Math.max.apply(null, data.series[0].values.map(function (v) { return textWidth(fmt.full(v), valueFont); }))) + 10;
+    // Move long category names above the bars instead of clipping them on the left.
+    var labelCol = Math.ceil(Math.max.apply(null, data.categories.map(function (c) { return textWidth(c, categoryFont); }))) + 14;
+    var narrow = width < 480 || labelCol > width * 0.32;
+    if (narrow) labelCol = 0;
+    var rowH = groups * barH + (groups - 1) * GAP + (narrow ? 26 : 18);
+    var showValues = !stacked && groups === 1;
+    var before = 0, after = 0;
+    if (showValues) {
+      data.series[0].values.forEach(function (v) {
+        if (!isFinite(v)) return;
+        var space = Math.ceil(textWidth(fmt.full(v), valueFont)) + 10;
+        if (v < 0) before = Math.max(before, space);
+        else after = Math.max(after, space);
+      });
+      if (before + after > width - labelCol - 44) { showValues = false; before = after = 0; }
+    }
     var top = narrow ? 18 : 4;
-    var pw = Math.max(40, width - labelCol - valueW - 4);
+    var pw = width - labelCol - before - after - 4;
     var height = top + n * rowH + 4;
     var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
     frame.plot.insertBefore(root, frame.tip);
-    function xv(v) { return labelCol + (v / (hi || 1)) * pw; }
+    function xv(v) { return labelCol + before + ((v - bounds.min) / (bounds.max - bounds.min || 1)) * pw; }
+    var zero = xv(0);
 
     var marks = svg("g", { "class": "chart-marks" }, root);
     var track = svg("g", { "class": "chart-tracks" }, root);
@@ -589,32 +654,35 @@
         "text-anchor": narrow ? "start" : "end",
         "dominant-baseline": narrow ? "auto" : "middle"
       }, marks);
-      label.textContent = c;
-      if (narrow) rowTop += 0;
-      var base = 0;
+      label.textContent = narrow ? fitLabel(c, categoryFont, width - 4) : c;
+      var pos = 0, neg = 0;
       data.series.forEach(function (s, si) {
         var v = s.values[i];
-        if (!isFinite(v) || v <= 0) return;
+        if (!isFinite(v)) return;
         var color = seriesColor(fig, s.slot, si);
+        var dir = v < 0 ? "left" : "right";
         var path;
         if (stacked) {
-          var isEnd = isTopPositive(data.series, i, si);
-          var x1 = xv(base) + (base > 0 ? GAP : 0);
-          base += v;
-          var x2 = xv(base);
-          path = isEnd ? barPath(x1, rowTop, Math.max(0, x2 - x1), barH, BAR_RADIUS, "right") : rectPath(x1, rowTop, Math.max(0, x2 - x1), barH);
+          if (v === 0) return;
+          var base = v < 0 ? neg : pos;
+          if (v < 0) neg += v; else pos += v;
+          var isEnd = v < 0 ? isTopNegative(data.series, i, si) : isTopPositive(data.series, i, si);
+          var x1 = xv(base) + Math.sign(base) * GAP;
+          var x2 = xv(base + v);
+          var x = Math.min(x1, x2), w = (x2 - x1) * Math.sign(v);
+          path = isEnd ? barPath(x, rowTop, w, barH, BAR_RADIUS, dir) : rectPath(x, rowTop, w, barH);
         } else {
           var by = rowTop + si * (barH + GAP);
-          path = barPath(labelCol, by, Math.max(1, xv(v) - labelCol), barH, BAR_RADIUS, "right");
-          if (groups === 1) {
-            var vt = svg("text", { x: xv(v) + 8, y: by + barH / 2, "class": "chart-value-text", "dominant-baseline": "middle" }, marks);
+          path = barPath(Math.min(zero, xv(v)), by, Math.abs(xv(v) - zero), barH, BAR_RADIUS, dir);
+          if (showValues) {
+            var vt = svg("text", { x: xv(v) + (v < 0 ? -8 : 8), y: by + barH / 2, "class": "chart-value-text", "text-anchor": v < 0 ? "end" : "start", "dominant-baseline": "middle" }, marks);
             vt.textContent = fmt.full(v);
           }
         }
         if (path) svg("path", { d: path, "class": "chart-mark", style: "--series:" + color, "data-i": i }, marks);
       });
-      if (!stacked) {
-        svg("line", { x1: labelCol, x2: labelCol, y1: rowTop - 2, y2: rowTop + groups * barH + (groups - 1) * GAP + 2, "class": "chart-baseline" }, track);
+      if (!stacked || bounds.min < 0) {
+        svg("line", { x1: zero, x2: zero, y1: rowTop - 2, y2: rowTop + groups * barH + (groups - 1) * GAP + 2, "class": "chart-baseline" }, track);
       }
     });
 
@@ -627,7 +695,7 @@
       });
       var rows = data.series.map(function (s, si) { return { name: s.name, value: fmt.full(s.values[i]), color: seriesColor(fig, s.slot, si) }; });
       var rowTop = top + i * rowH;
-      showTip(frame, Math.min(width - 10, labelCol + pw * 0.5), rowTop + 4, data.categories[i], rows, width);
+      showTip(frame, labelCol + before + pw * 0.5, rowTop + 4, data.categories[i], rows, width);
     }
     function clear() {
       current = -1;
@@ -639,8 +707,8 @@
       var i = Math.floor((evt.clientY - rect.top - top + (narrow ? 18 : 0)) / rowH);
       if (i >= 0 && i < n) focusIndex(i); else clear();
     }, clear, function (key) {
-      if (key === "ArrowDown" || key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1));
-      else if (key === "ArrowUp" || key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1));
+      if (key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1));
+      else if (key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1));
       else if (key === "Home") focusIndex(0);
       else if (key === "End") focusIndex(n - 1);
     });
@@ -656,6 +724,8 @@
     var root = svg("svg", { "class": "chart-svg", width: width, height: height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-hidden": "true", focusable: "false" });
     frame.plot.insertBefore(root, frame.tip);
     var font = fontOf(frame.plot, "chart-inset-text");
+    var ink = luminance(cssVar(fig, "--theme-ink") || cssVar(fig, "--theme-dark-1")) + 0.05;
+    var paper = luminance(cssVar(fig, "--theme-light-1")) + 0.05;
     var marks = svg("g", { "class": "chart-marks" }, root);
     var parts = s.values.map(function (v, i) { return { v: v > 0 ? v : 0, i: i }; }).filter(function (p) { return p.v > 0; });
     var avail = width - GAP * (parts.length - 1);
@@ -669,9 +739,14 @@
       var share = Math.round((p.v / total) * 100) + "%";
       var tw = textWidth(share, font);
       if (tw + 16 <= w) {
-        var fill = cssVar(fig, "--chart-" + Math.min(MAX_SERIES, p.i + 1));
-        var t = svg("text", { x: x + 8, y: height / 2, "class": "chart-inset-text " + (luminance(fill) > 0.32 ? "on-light" : "on-dark"), "dominant-baseline": "middle" }, marks);
-        t.textContent = share;
+        var fill = luminance(cssVar(fig, "--chart-" + Math.min(MAX_SERIES, p.i + 1))) + 0.05;
+        var darkText = Math.max(ink / fill, fill / ink);
+        var lightText = Math.max(paper / fill, fill / paper);
+        // If neither theme colour passes AA, leave the value to the tooltip and table.
+        if (Math.max(darkText, lightText) >= 4.5) {
+          var t = svg("text", { x: x + 8, y: height / 2, "class": "chart-inset-text " + (darkText > lightText ? "on-light" : "on-dark"), "dominant-baseline": "middle" }, marks);
+          t.textContent = share;
+        }
       }
       boxes.push({ x: x, w: w, i: p.i });
       x += w + GAP;
@@ -681,13 +756,13 @@
       if (k < 0 || k >= boxes.length) return;
       current = k;
       var b = boxes[k];
-      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.toggle("is-dim", +m.getAttribute("data-i") !== b.i); });
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.toggle("is-active", +m.getAttribute("data-i") === b.i); });
       var v = s.values[b.i];
       showTip(frame, b.x + b.w / 2, 0, data.categories[b.i], [{ name: Math.round((v / total) * 100) + "% of " + fmt.full(total), value: fmt.full(v), color: "var(--chart-" + (b.i + 1) + ")" }], width);
     }
     function clear() {
       current = -1;
-      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
+      Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-active"); });
       hideTip(frame);
     }
     bindPointer(frame, root, function (evt) {
@@ -698,6 +773,8 @@
     }, clear, function (key) {
       if (key === "ArrowRight") focusPart(current < 0 ? 0 : Math.min(boxes.length - 1, current + 1));
       else if (key === "ArrowLeft") focusPart(current < 0 ? boxes.length - 1 : Math.max(0, current - 1));
+      else if (key === "Home") focusPart(0);
+      else if (key === "End") focusPart(boxes.length - 1);
     });
   }
 
@@ -710,7 +787,8 @@
       ["pointerleave", function () { onLeave(); }],
       ["blur", function () { onLeave(); }],
       ["keydown", function (e) {
-        if (["ArrowRight", "ArrowLeft", "ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) >= 0) { e.preventDefault(); onKey(e.key); }
+        var key = e.key === "ArrowDown" ? "ArrowRight" : e.key === "ArrowUp" ? "ArrowLeft" : e.key;
+        if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(key) >= 0) { e.preventDefault(); onKey(key); }
         else if (e.key === "Escape") onLeave();
       }]
     ];
@@ -745,11 +823,13 @@
     if (!data || !data.series.length || !data.categories.length) return;
     fig._chartData = data;
     var frame = fig._chartFrame || (fig._chartFrame = setupFrame(fig, data, type));
+    // A hidden tab can reopen at the same width. Keep its last drawing
+    // until there's room to measure and replace it.
+    var width = Math.floor(frame.plot.clientWidth);
+    if (width < 40) return;
     var old = frame.plot.querySelector("svg");
     if (old) old.remove();
     hideTip(frame);
-    var width = Math.floor(frame.plot.clientWidth);
-    if (width < 40) return;
     if (type === "bar" || type === "stacked-bar") drawHorizontal(fig, frame, data, type, width);
     else if (type === "segmented") drawSegmented(fig, frame, data, width);
     else drawVertical(fig, frame, data, type, width);
