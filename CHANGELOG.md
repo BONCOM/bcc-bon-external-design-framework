@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the website’s display weight and keep punctuation where it belongs in the copy. An illustrated sprinkler test replaces the placeholder photo in the Boncom case study. The gallery includes its responsive diagram and optional motion.
+
 ### Added
 
 - An optional browser test suite generates every template in both looks and checks the pages and component galleries at 390 and 1440 pixels. It also covers keyboard navigation, chart labels, printing and dashboards with JavaScript turned off.

@@ -1102,6 +1102,18 @@ html:has(body > .site-header) { scroll-padding-top: var(--space-10); }
 .media img { width: 100%; border-radius: var(--radius-sm); background: var(--color-surface-muted); }
 .media figcaption { display: flex; gap: var(--space-3); font-size: var(--fs-small); color: var(--on-surface-muted, var(--color-text-muted)); }
 .media figcaption::before { content: ""; flex: none; width: 1.5rem; height: 1px; margin-top: 0.7em; background: currentColor; }
+/* A self-contained explanatory drawing. The caption carries the same meaning. */
+.media--diagram svg { width: 100%; height: auto; border-radius: var(--radius-md); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .media--diagram .draw-path {
+    stroke-dasharray: 1;
+    animation: bc-draw-path var(--dur-reveal) var(--ease-out) both;
+  }
+}
+@keyframes bc-draw-path {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 .media--wide img { aspect-ratio: 16 / 9; object-fit: cover; }
 /* Photo on an offset, slightly turned backing plate (boncom.com About).
    Markup: <figure class="media media--plate"><div class="media__frame"><img …></div><figcaption>… */

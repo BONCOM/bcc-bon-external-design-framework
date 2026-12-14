@@ -76,7 +76,7 @@ All three families are free, open-licence fonts and ship in `fonts/`. *(Brand Hu
 
 - Mona Sans stays the main typeface. Oswald and Playfair 144 add moments; they never replace it. *(Style Guide, section 2)*
 - Use a small capitals label (`.eyebrow`) above a heading only when it adds something: the page type and client in a header, a section number in a long report or dashboard, or the "Sample" tag. Don't label every section; the Brand Hub asks for Oswald capitals "selectively". *(Brand Hub, Typography)*
-- Big display titles end with a full stop: "WHAT CHANGED." *(Website: "CHANGE BEHAVIOR FOR GOOD", the deck's "WE CREATE CHANGE FOR GOOD.")*
+- Let the words decide the punctuation. A project title or navigation label stands on its own. Keep the period in a complete statement and the question mark in a question, in the same ink as the last word. *(Website, [home](https://www.boncom.com/), [Work](https://www.boncom.com/work/) and [About](https://www.boncom.com/about/), checked 13 December 2026)*
 - Lines that warm from white to Light Pink to Red, one per line, are a brand moment for heroes (`.glow-lines`). *(Style Guide, section 4: "We create change for good")*
 - Numbers in tables and KPI tiles use tabular figures so columns line up.
 
@@ -125,6 +125,9 @@ Every component is in [components.html](components.html) with its markup. The on
 - Mark sample numbers with the `sample-tag` ("Sample data") until they are real.
 
 ## Images
+
+- When the reader needs to understand a connection or repeat a process, show the relationship. In the one-pager, a sprinkler fills a can beside a timer. Its caption tells the reader what to measure. Use the same approach with a different drawing for a different idea. A short list can stand alone when a picture adds nothing. *(Style Guide, section 4, and the framework one-pager)*
+- The gallery’s `.media--diagram` example uses an inline SVG with a viewBox and a plain-language caption. Give the complete meaning in text, keep the drawing local, and limit motion to one brief trace of the path. The last frame should make sense in print and when motion is off. *(Style Guide, section 4, and the accessibility checklist below)*
 
 - Every image needs alt text saying what it shows; decorative art gets `alt=""` or `aria-hidden`.
 - The framework ships **no photos**: no staff photos, no client work. The images in `templates/assets/` are abstract brand-colour art for placeholders. Replace them with approved photos.
