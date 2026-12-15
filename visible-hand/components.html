@@ -27,7 +27,8 @@
   .demo-item { min-width: 0; }
   .grid > .demo-item > .demo { height: calc(100% - 2.5rem); }
   .demo { margin-top: var(--space-4); padding: clamp(1rem, 0.6rem + 1.6vw, 2rem); border: var(--line-w) solid var(--color-line); border-radius: var(--radius-md); background: var(--surface, var(--color-bg)); min-width: 0; }
-  .demo--flush { padding: 0; overflow: hidden; }
+  .demo--flush { padding: 0; overflow: hidden; isolation: isolate; }
+  .demo--flush:has(.site-nav.is-open) { position: relative; z-index: 1; overflow: visible; }
   .demo--soft { background: var(--color-surface-soft); }
   .demo[class*="surface-"] { border-color: transparent; }
   .demo-code { margin-top: var(--space-2); }
@@ -749,7 +750,10 @@
               <label class="filter-group__label" for="demo-search">Search</label>
               <input class="field field--search" id="demo-search" type="search" placeholder="Module name">
             </div>
-            <p class="filters__count" aria-live="polite"></p>
+            <div class="filters__summary">
+              <p class="filters__count" aria-live="polite"></p>
+              <button class="btn btn--quiet btn--sm" type="reset">Clear filters</button>
+            </div>
           </form>
           <ul class="stack stack--sm" id="demo-filter-list" style="list-style:none;padding:0;margin-top:var(--space-4)">
             <li data-filter-item data-part="foundations" data-format="quiz">My story <span class="tag tag--yellow">Foundations</span></li>

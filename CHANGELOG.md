@@ -6,11 +6,15 @@
 
 ### Added
 
-- An optional browser test suite generates every template in both looks and checks the pages and component galleries at 390 and 1440 pixels. It also covers keyboard navigation, chart labels, printing and dashboards with JavaScript turned off.
+- An optional browser test suite generates every template in both looks and checks the pages and component galleries at 320, 390 and 1440 pixels. It also covers keyboard navigation, filters, chart labels, touch, printing and dashboards with JavaScript turned off.
 - `npm test` checks that The Visible Hand includes Boncom's latest shared styles and scripts.
 
 ### Fixed
 
+- On phones, header labels and action buttons fit the screen, menus close on outside clicks and all three dashboard tabs are visible. The gallery menus also open clear of their frames.
+- Dashboard figures line up even when labels wrap. Sparklines have more contrast, and wide tables keep row names in view as you scroll.
+- Line and area charts use matching stroke patterns in the plot and legend. Chart values stay open after a tap, accept pointer hover and dismiss with Escape.
+- Selecting a filter keeps adjacent controls in place. Clear filters stays beside the result count so resetting a search preserves keyboard focus.
 - Horizontal bars now show negative values to the left of zero and positive values to the right. Stacked bars total each side separately. Single-series bars label zero values.
 - Chart labels stay inside the plot, percentages use contrasting text, and wider data tables scroll inside the chart. Charts remain visible when you return to a tab.
 - Dashboard PDFs include every tab with its heading. Both sample dashboards fit their status column on Letter paper.

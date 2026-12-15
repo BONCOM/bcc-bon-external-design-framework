@@ -94,7 +94,9 @@ This reads the theme colours and fonts from the template, adjusts colours that f
 
 Put a table inside `<figure class="chart" data-chart="line">`. Types: `column`, `stacked-column`, `bar`, `stacked-bar`, `line`, `area`, `segmented`. Options: `data-format` (`number`, `percent`, `currency`, `compact`), `data-unit`, `data-y-min`, `data-y-max`. Sparklines: `<span class="spark" data-values="3,5,4,8">`. Without JavaScript the table still shows.
 
-Use `bar` or `stacked-bar` for gains and losses. Bars start at zero, with losses on the left and gains on the right. Use `segmented` for positive parts of a whole. Focus a chart and use the arrow keys to read values, Home or End to jump to the first or last value, and Escape to dismiss the tooltip.
+Use `bar` or `stacked-bar` for gains and losses. Bars start at zero, with losses on the left and gains on the right. Use `segmented` for positive parts of a whole.
+
+Hover over a chart or tap it to read values. Tap outside to dismiss the tooltip. With a keyboard, focus the chart and use the arrow keys to read values, Home or End to jump to the first or last value, and Escape to dismiss the tooltip.
 
 ### Tests
 

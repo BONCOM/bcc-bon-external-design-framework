@@ -209,7 +209,10 @@
           <label class="filter-group__label" for="module-search">Search</label>
           <input class="field field--search" id="module-search" type="search" placeholder="Module name">
         </div>
-        <p class="filters__count" aria-live="polite"></p>
+        <div class="filters__summary">
+          <p class="filters__count" aria-live="polite"></p>
+          <button class="btn btn--quiet btn--sm" type="reset">Clear filters</button>
+        </div>
       </form>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Module progress, sample data" style="margin-top:var(--space-5)">
         <table class="table">

@@ -74,7 +74,10 @@
           <label class="filter-group__label" for="search">Search</label>
           <input class="field field--search" id="search" type="search" placeholder="Principle or topic">
         </div>
-        <p class="filters__count" aria-live="polite"></p>
+        <div class="filters__summary">
+          <p class="filters__count" aria-live="polite"></p>
+          <button class="btn btn--quiet btn--sm" type="reset">Clear filters</button>
+        </div>
       </form>
 
       <div class="grid grid--3" id="modules" style="margin-top:var(--space-6)">
@@ -137,7 +140,6 @@
       <div class="empty" id="modules-empty" hidden style="margin-top:var(--space-6)">
         <p class="empty__title">No modules match.</p>
         <p>Try another part or format, or clear the search.</p>
-        <button class="btn btn--secondary btn--sm" type="reset" form="module-filters">Clear filters</button>
       </div>
     </div>
   </section>

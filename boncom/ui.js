@@ -31,6 +31,9 @@
         button.setAttribute("aria-expanded", String(open));
       }
       button.addEventListener("click", function () { set(!nav.classList.contains("is-open")); });
+      doc.addEventListener("click", function (event) {
+        if (nav.classList.contains("is-open") && !nav.contains(event.target)) set(false);
+      });
       nav.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && nav.classList.contains("is-open")) { set(false); button.focus(); }
       });

@@ -307,7 +307,7 @@ td, th, .num, time { font-variant-numeric: tabular-nums; }
   --btn-hover-fg: var(--theme-dark-2);
 }
 .surface-red { --surface: var(--theme-accent-1); --on-surface: var(--theme-dark-1); }
-.surface-pink { --surface: var(--theme-accent-6); --on-surface: var(--theme-dark-2); }
+.surface-pink { --surface: var(--theme-accent-6); --on-surface: var(--theme-dark-2); --on-surface-muted: var(--on-surface); }
 .surface-pink-tint { --surface: var(--bc-pink-tint); --on-surface: var(--theme-dark-2); }
 /* Gradient surfaces: light text stays on the dark end */
 .surface-gradient {

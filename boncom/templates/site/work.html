@@ -76,7 +76,10 @@
           <label class="filter-group__label" for="search">Search</label>
           <input class="field field--search" id="search" type="search" placeholder="Project or partner">
         </div>
-        <p class="filters__count" aria-live="polite"></p>
+        <div class="filters__summary">
+          <p class="filters__count" aria-live="polite"></p>
+          <button class="btn btn--quiet btn--sm" type="reset">Clear filters</button>
+        </div>
       </form>
 
       <div class="grid grid--3" id="projects" style="margin-top:var(--space-6)">
@@ -126,7 +129,6 @@
       <div class="empty" id="projects-empty" hidden style="margin-top:var(--space-6)">
         <p class="empty__title">No projects match.</p>
         <p>Try a different area or year, or clear the search.</p>
-        <button class="btn btn--secondary btn--sm" type="reset" form="project-filters">Clear filters</button>
       </div>
     </div>
   </section>

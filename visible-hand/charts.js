@@ -45,6 +45,8 @@
   var BAR_RADIUS = 4;    // rounded data end, square at the baseline
   var GAP = 2;           // surface gap between touching marks
   var uid = 0;
+  // Repeat the same stroke pattern in the plot and its legend.
+  var linePatterns = [null, "6 5", "1 5", "7 4 1 4", "12 5", "3 4", "9 4 3 4", "6 4 1 4 1 4"];
 
   /* ---------- small helpers ---------- */
 
@@ -292,9 +294,14 @@
       var items = type === "segmented" ? data.categories.map(function (c, i) { return { name: c, slot: i + 1 }; }) : data.series;
       items.forEach(function (s, i) {
         var li = html("li", null, legend);
-        var key = html("span", "chart-key " + (type === "line" ? "is-line" : "is-block"), li);
+        var isLine = type === "line" || type === "area";
+        var key = html("span", "chart-key " + (isLine ? "is-line" : "is-block"), li);
         key.style.setProperty("--series", seriesColor(fig, s.slot, i));
         key.setAttribute("aria-hidden", "true");
+        if (isLine) {
+          var sample = svg("svg", { width: 28, height: 4 }, key);
+          svg("path", { d: "M1 2H27", "class": "chart-line", "stroke-dasharray": linePatterns[i] }, sample);
+        }
         html("span", null, li, s.name);
       });
     }
@@ -302,6 +309,7 @@
     var tools = html("div", "chart-tools");
     var toggle = html("button", "chart-toggle", tools, "Show data");
     toggle.type = "button";
+    toggle.setAttribute("aria-label", "Show data for " + title);
     var tableWrap = html("div", "chart-table");
     tableWrap.id = id + "-table";
     tableWrap.setAttribute("role", "region");
@@ -317,6 +325,7 @@
       var open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", open ? "false" : "true");
       toggle.textContent = open ? "Show data" : "Hide data";
+      toggle.setAttribute("aria-label", toggle.textContent + " for " + title);
       tableWrap.classList.toggle("is-collapsed", open);
       if (open) tableWrap.removeAttribute("tabindex");
       else tableWrap.tabIndex = 0;
@@ -337,7 +346,18 @@
     return "var(--chart-" + slot + ")";
   }
 
-  function showTip(frame, x, y, heading, rows, plotWidth) {
+  // A hovered chart need not have keyboard focus. Keep one dismissible tip.
+  var activeFrame = null;
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && activeFrame) activeFrame.clear();
+  });
+  document.addEventListener("pointerdown", function (event) {
+    if (activeFrame && !activeFrame.plot.contains(event.target)) activeFrame.clear();
+  });
+
+  function showTip(frame, x, top, bottom, heading, rows, plotWidth) {
+    if (activeFrame && activeFrame !== frame) activeFrame.clear();
+    activeFrame = frame;
     var tip = frame.tip;
     tip.textContent = "";
     html("div", "chart-tooltip-head", tip, heading);
@@ -351,14 +371,16 @@
     });
     tip.hidden = false;
     var w = tip.offsetWidth, h = tip.offsetHeight;
-    var left = x + 14;
-    if (left + w > plotWidth) left = x - w - 14;
-    if (left < 0) left = Math.max(0, Math.min(plotWidth - w, x - w / 2));
-    tip.style.left = left + "px";
-    tip.style.top = Math.max(0, y - h - 10) + "px";
+    // Keep a direct path to the tip without crossing another category.
+    tip.style.left = Math.max(0, Math.min(plotWidth - w, x - w / 2)) + "px";
+    // Flip below the point or bar if the tip would cover it at the top.
+    tip.style.top = (top >= h + 10 ? top - h - 10 : bottom + 4) + "px";
   }
 
-  function hideTip(frame) { frame.tip.hidden = true; }
+  function hideTip(frame) {
+    frame.tip.hidden = true;
+    if (activeFrame === frame) activeFrame = null;
+  }
 
   /* ---------- category charts: column, stacked-column, line, area ---------- */
 
@@ -409,8 +431,10 @@
     }
     var pw = Math.max(40, width - left - right);
     var band = pw / n;
+    // Tighten the gutter on narrow columns before dropping whole categories.
+    var labelGap = !isLine && band < 64 ? 2 : 12;
     var labels = data.categories.map(function (c) {
-      return isLine ? [c] : columnLabel(c, axisFont, band - 12);
+      return isLine ? [c] : columnLabel(c, axisFont, band - labelGap);
     });
     var top = 10, bottom = labels.some(function (lines) { return lines.length > 1; }) ? 42 : 28;
     var ph = height - top - bottom;
@@ -433,7 +457,7 @@
     }
     var labelW = Math.max.apply(null, labels.map(labelWidth));
     var spacing = isLine ? (n > 1 ? pw / (n - 1) : pw) : band;
-    var every = Math.max(1, Math.ceil((labelW + 12) / spacing));
+    var every = Math.max(1, Math.ceil((labelW + labelGap) / spacing));
     var xAxis = svg("g", { "class": "chart-x" }, root);
     var shown = [];
     labels.forEach(function (lines, i) {
@@ -449,9 +473,9 @@
       shown.push({ lines: lines, x: cx(i) + shift, anchor: anchor, x0: x0 + shift, x1: x0 + shift + w });
     });
     // The first and last labels sit flush with the plot edges, so they can
-    // crowd their neighbours: drop a middle label that comes within 12px.
+    // crowd their neighbours. Drop a middle label if the gutter is too small.
     for (var k = shown.length - 2; k > 0; k--) {
-      if (shown[k].x1 + 12 > shown[k + 1].x0 || shown[k - 1].x1 + 12 > shown[k].x0) shown.splice(k, 1);
+      if (shown[k].x1 + labelGap > shown[k + 1].x0 || shown[k - 1].x1 + labelGap > shown[k].x0) shown.splice(k, 1);
     }
     shown.forEach(function (l) {
       var t = svg("text", { x: l.x, y: top + ph + 18, "class": "chart-axis-text", "text-anchor": l.anchor }, xAxis);
@@ -511,7 +535,7 @@
         if (type === "area") {
           svg("path", { d: d + "L" + pts[pts.length - 1][0].toFixed(1) + "," + zero + "L" + pts[0][0].toFixed(1) + "," + zero + "Z", "class": "chart-area" }, g);
         }
-        svg("path", { d: d, "class": "chart-line" }, g);
+        svg("path", { d: d, "class": "chart-line", "stroke-dasharray": linePatterns[si] }, g);
         var lastPt = pts[pts.length - 1];
         svg("circle", { cx: lastPt[0], cy: lastPt[1], r: 4, "class": "chart-dot" }, g);
       });
@@ -523,8 +547,8 @@
     var hoverDots = svg("g", { "class": "chart-hover-dots" }, root);
     var current = -1;
 
-    function focusIndex(i, fromKeyboard) {
-      if (i < 0 || i >= n) return;
+    function focusIndex(i, pointerY) {
+      if (i < 0 || i >= n || i === current) return;
       current = i;
       var x = cx(i);
       var rows = data.series.map(function (s, si) {
@@ -543,9 +567,12 @@
           svg("circle", { cx: x, cy: y(v), r: 4, "class": "chart-dot", style: "--series:" + seriesColor(fig, s.slot, si) }, hoverDots);
         });
       }
-      var topY = isLine ? Math.min.apply(null, data.series.map(function (s) { return isFinite(s.values[i]) ? y(s.values[i]) : top + ph; })) : top + 4;
-      showTip(frame, x, Math.max(top + 40, topY), data.categories[i], rows, width);
-      if (fromKeyboard) frame.tip.setAttribute("aria-live", "polite");
+      // Keep the pointer's horizontal path clear as it crosses categories.
+      // Keyboard navigation anchors to the highest value instead.
+      var anchor = pointerY == null ? Math.min.apply(null, data.series.map(function (s) {
+        return isFinite(s.values[i]) ? y(s.values[i]) : top + ph;
+      })) : pointerY;
+      showTip(frame, x, anchor, anchor + 8, data.categories[i], rows, width);
     }
     function clear() {
       current = -1;
@@ -554,20 +581,16 @@
       Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
       hideTip(frame);
     }
-    function indexAt(evt) {
+    bindPointer(frame, function (evt) {
       var rect = root.getBoundingClientRect();
       var px = evt.clientX - rect.left;
-      if (isLine) return n === 1 ? 0 : Math.round(((px - left) / pw) * (n - 1));
-      return Math.floor((px - left) / band);
-    }
-    bindPointer(frame, root, function (evt) {
-      var i = indexAt(evt);
-      if (i >= 0 && i < n) focusIndex(i); else clear();
+      var i = isLine ? Math.round(((px - left) / pw) * (n - 1)) : Math.floor((px - left) / band);
+      if (i >= 0 && i < n) focusIndex(i, evt.clientY - rect.top); else clear();
     }, clear, function (key) {
-      if (key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1), true);
-      else if (key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1), true);
-      else if (key === "Home") focusIndex(0, true);
-      else if (key === "End") focusIndex(n - 1, true);
+      if (key === "ArrowRight") focusIndex(current < 0 ? 0 : Math.min(n - 1, current + 1));
+      else if (key === "ArrowLeft") focusIndex(current < 0 ? n - 1 : Math.max(0, current - 1));
+      else if (key === "Home") focusIndex(0);
+      else if (key === "End") focusIndex(n - 1);
     });
   }
 
@@ -688,21 +711,21 @@
 
     var current = -1;
     function focusIndex(i) {
-      if (i < 0 || i >= n) return;
+      if (i < 0 || i >= n || i === current) return;
       current = i;
       Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) {
         m.classList.toggle("is-dim", +m.getAttribute("data-i") !== i);
       });
       var rows = data.series.map(function (s, si) { return { name: s.name, value: fmt.full(s.values[i]), color: seriesColor(fig, s.slot, si) }; });
-      var rowTop = top + i * rowH;
-      showTip(frame, labelCol + before + pw * 0.5, rowTop + 4, data.categories[i], rows, width);
+      var rowTop = top + i * rowH - (narrow ? 18 : 0);
+      showTip(frame, labelCol + before + pw * 0.5, rowTop, rowTop + rowH, data.categories[i], rows, width);
     }
     function clear() {
       current = -1;
       Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-dim"); });
       hideTip(frame);
     }
-    bindPointer(frame, root, function (evt) {
+    bindPointer(frame, function (evt) {
       var rect = root.getBoundingClientRect();
       var i = Math.floor((evt.clientY - rect.top - top + (narrow ? 18 : 0)) / rowH);
       if (i >= 0 && i < n) focusIndex(i); else clear();
@@ -753,19 +776,19 @@
     });
     var current = -1;
     function focusPart(k) {
-      if (k < 0 || k >= boxes.length) return;
+      if (k < 0 || k >= boxes.length || k === current) return;
       current = k;
       var b = boxes[k];
       Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.toggle("is-active", +m.getAttribute("data-i") === b.i); });
       var v = s.values[b.i];
-      showTip(frame, b.x + b.w / 2, 0, data.categories[b.i], [{ name: Math.round((v / total) * 100) + "% of " + fmt.full(total), value: fmt.full(v), color: "var(--chart-" + (b.i + 1) + ")" }], width);
+      showTip(frame, b.x + b.w / 2, 0, height, data.categories[b.i], [{ name: Math.round((v / total) * 100) + "% of " + fmt.full(total), value: fmt.full(v), color: "var(--chart-" + (b.i + 1) + ")" }], width);
     }
     function clear() {
       current = -1;
       Array.prototype.forEach.call(marks.querySelectorAll(".chart-mark"), function (m) { m.classList.remove("is-active"); });
       hideTip(frame);
     }
-    bindPointer(frame, root, function (evt) {
+    bindPointer(frame, function (evt) {
       var rect = root.getBoundingClientRect();
       var px = evt.clientX - rect.left;
       for (var k = 0; k < boxes.length; k++) if (px >= boxes[k].x && px <= boxes[k].x + boxes[k].w + GAP) { focusPart(k); return; }
@@ -778,18 +801,27 @@
     });
   }
 
-  function bindPointer(frame, root, onMove, onLeave, onKey) {
+  function bindPointer(frame, onMove, onLeave, onKey) {
     var plot = frame.plot;
+    frame.clear = onLeave;
+    function point(e) {
+      if (e.pointerType !== "touch" && !frame.tip.contains(e.target)) onMove(e);
+    }
     plot._chartHandlers && plot._chartHandlers.forEach(function (h) { plot.removeEventListener(h[0], h[1]); });
     var handlers = [
-      ["pointermove", function (e) { if (e.pointerType !== "touch" || e.buttons === 0) onMove(e); }],
-      ["pointerdown", function (e) { onMove(e); }],
-      ["pointerleave", function () { onLeave(); }],
+      ["pointermove", point],
+      ["pointerdown", point],
+      // A tap fires pointerleave immediately. Wait for the next tap or blur instead.
+      ["pointerup", function (e) {
+        if (e.pointerType !== "touch") return;
+        if (frame.tip.contains(e.target)) onLeave();
+        else onMove(e);
+      }],
+      ["pointerleave", function (e) { if (e.pointerType !== "touch") onLeave(); }],
       ["blur", function () { onLeave(); }],
       ["keydown", function (e) {
         var key = e.key === "ArrowDown" ? "ArrowRight" : e.key === "ArrowUp" ? "ArrowLeft" : e.key;
         if (["ArrowRight", "ArrowLeft", "Home", "End"].indexOf(key) >= 0) { e.preventDefault(); onKey(key); }
-        else if (e.key === "Escape") onLeave();
       }]
     ];
     handlers.forEach(function (h) { plot.addEventListener(h[0], h[1]); });

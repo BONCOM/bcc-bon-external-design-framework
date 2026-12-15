@@ -20,9 +20,9 @@ after(async () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-async function openPage(t, url, width, javaScriptEnabled = true) {
+async function openPage(t, url, width, options = {}) {
   const page = await browser.newPage({
-    viewport: { width, height: width === 390 ? 844 : 900 }, reducedMotion: 'reduce', javaScriptEnabled,
+    viewport: { width, height: width <= 390 ? 844 : 900 }, reducedMotion: 'reduce', ...options,
   });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -69,7 +69,7 @@ for (const look of ['boncom', 'visible-hand']) {
     }
   }
 
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 1440]) {
     test(look + ' gallery and generated pages at ' + width + 'px', async t => {
       for (const [name, url] of pages) {
         await t.test(name, async t => {
@@ -77,6 +77,11 @@ for (const look of ['boncom', 'visible-hand']) {
           assert.equal(await page.locator('h1').count(), 1);
           await page.keyboard.press(tabKey);
           assert.ok(await page.locator('.skip-link:focus-visible').isVisible());
+          // Page overflow alone misses text clipped inside a header or tab strip.
+          const clipped = await page.locator('.brand__name, .tabs__list, .cta .btn').evaluateAll(nodes =>
+            nodes.filter(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().left < -1 ||
+              el.getBoundingClientRect().right > innerWidth + 1).map(el => el.textContent));
+          assert.deepEqual(clipped, []);
           await checkCharts(page);
           if (name === 'report/index.html') {
             const columns = page.locator('[data-chart="column"]');
@@ -90,6 +95,18 @@ for (const look of ['boncom', 'visible-hand']) {
       }
     });
   }
+
+  test(look + ' phone menus in the gallery are clickable and dismiss on outside clicks', async t => {
+    const page = await openPage(t, pages.get('gallery'), 390);
+    const nav = page.locator('.demo [data-nav]').first();
+    const menu = nav.locator('.menu-toggle');
+    await menu.click();
+    await nav.locator('a').last().click({ timeout: 3000 });
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+    await menu.click();
+    await page.locator('#header-h').click();
+    assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  });
 
   test(look + ' navigation, chart keyboard controls and print', async t => {
     const page = await openPage(t, pages.get('dashboard/index.html'), 390);
@@ -111,6 +128,14 @@ for (const look of ['boncom', 'visible-hand']) {
     await page.keyboard.press('Escape');
     assert.ok(await segmented.locator('.chart-tooltip').isHidden());
 
+    const table = page.locator('.table-wrap');
+    assert.ok(await table.evaluate(el => {
+      const label = el.querySelector('tbody th[scope="row"]');
+      const left = label.getBoundingClientRect().left;
+      el.scrollLeft = el.scrollWidth;
+      return el.scrollLeft > 0 && Math.abs(label.getBoundingClientRect().left - left) <= 1;
+    }), 'The row label should stay visible beside the last column');
+
     const tabs = page.getByRole('tab');
     await tabs.first().press('End');
     assert.equal(await tabs.last().getAttribute('aria-selected'), 'true');
@@ -126,10 +151,53 @@ for (const look of ['boncom', 'visible-hand']) {
     assert.equal(await tabs.last().getAttribute('aria-selected'), 'true');
   });
 
+  test(look + ' chart values stay readable on hover and tap', async t => {
+    const page = await openPage(t, pages.get('dashboard/index.html'), 390, { hasTouch: true });
+    const chart = page.locator('[data-chart="line"]');
+    const plot = chart.locator('.chart-plot');
+    const tip = chart.locator('.chart-tooltip');
+    const patterns = loc => loc.evaluateAll(lines => lines.map(line => getComputedStyle(line).strokeDasharray));
+    const strokes = await patterns(plot.locator('.chart-line'));
+    assert.equal(new Set(strokes).size, 2);
+    assert.deepEqual(await patterns(chart.locator('.chart-key .chart-line')), strokes);
+    await plot.hover();
+    const value = await tip.textContent();
+    await tip.hover();
+    assert.equal(await tip.textContent(), value);
+    await page.keyboard.press('Escape');
+    assert.ok(await tip.isHidden());
+    await plot.tap();
+    assert.ok(await tip.isVisible());
+    await chart.locator('.chart-title').tap();
+    assert.ok(await tip.isHidden());
+  });
+
+  test(look + ' filters keep their position and keyboard focus on reset', async t => {
+    for (const name of ['dashboard/index.html', 'site/work.html']) {
+      const page = await openPage(t, pages.get(name), 390);
+      const chips = page.locator('.chip');
+      const positions = () => chips.evaluateAll(nodes => nodes.map(el => [el.offsetLeft, el.offsetTop]));
+      const before = await positions();
+      await chips.nth(1).press('Space');
+      await chips.nth(2).press('Space');
+      assert.deepEqual(await positions(), before);
+      await page.getByRole('searchbox').fill('no such item');
+      assert.ok(await page.locator('.empty').isVisible());
+      await page.keyboard.press(tabKey);
+      await page.keyboard.press('Enter');
+      await page.locator('.empty').waitFor({ state: 'hidden' });
+      assert.ok(await page.locator('button[type=reset]:focus').isVisible());
+      assert.equal(await page.locator('[data-filter-item][hidden]').count(), 0);
+      await page.keyboard.press(tabKey);
+      assert.ok(await page.locator('.table-wrap:focus, .card__link:focus').isVisible());
+    }
+  });
+
   test(look + ' phone dashboard without scripts', async t => {
-    const page = await openPage(t, pages.get('dashboard/index.html'), 390, false);
+    const page = await openPage(t, pages.get('dashboard/index.html'), 390, { javaScriptEnabled: false });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.ok(await page.locator('.site-nav__list').isVisible());
+    assert.ok(await page.locator('.filters').isHidden());
     assert.equal(await page.locator('.chart table:visible').count(), await page.locator('.chart').count());
   });
 }

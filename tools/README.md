@@ -37,7 +37,7 @@ Set `BONCOM_PPTX` to the path of a local PowerPoint file to enable an additional
 
 ### Testing in a browser
 
-The optional Playwright suite opens the galleries and generated pages from disk at 390 and 1440 pixels. It checks chart rendering, label contrast, keyboard controls, print layout and phone navigation without scripts. It creates pages in a temporary directory and removes them after the run.
+The optional Playwright suite opens the galleries and generated pages from disk at 320, 390 and 1440 pixels. It checks chart rendering, label contrast, hover and touch interaction, keyboard controls, filters, print layout and phone navigation without scripts. It creates pages in a temporary directory and removes them after the run.
 
     npm install --no-save --package-lock=false playwright
     npx playwright install chromium
