@@ -167,7 +167,7 @@
       var second = words.slice(i).join(" ");
       if (textWidth(second, font) <= width) return [first, second];
     }
-    return [text];
+    return [width >= 48 ? fitLabel(text, font, width) : text];
   }
 
   function fontOf(node, cls) {
@@ -527,16 +527,23 @@
     } else {
       data.series.forEach(function (s, si) {
         var color = seriesColor(fig, s.slot, si);
-        var pts = [];
-        s.values.forEach(function (v, i) { if (isFinite(v)) pts.push([cx(i), y(v)]); });
-        if (!pts.length) return;
-        var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join("");
+        var d = "", area = "", startX, lastPt;
+        s.values.forEach(function (v, i) {
+          if (!isFinite(v)) return;
+          var x = cx(i).toFixed(1), point = x + "," + y(v).toFixed(1);
+          var start = !i || !isFinite(s.values[i - 1]);
+          if (start) startX = x;
+          d += (start ? "M" : "L") + point;
+          if (type === "area") {
+            area += (start ? "M" : "L") + point;
+            if (!isFinite(s.values[i + 1])) area += "L" + x + "," + zero + "L" + startX + "," + zero + "Z";
+          }
+          lastPt = [cx(i), y(v)];
+        });
+        if (!lastPt) return;
         var g = svg("g", { "class": "chart-series", style: "--series:" + color }, marks);
-        if (type === "area") {
-          svg("path", { d: d + "L" + pts[pts.length - 1][0].toFixed(1) + "," + zero + "L" + pts[0][0].toFixed(1) + "," + zero + "Z", "class": "chart-area" }, g);
-        }
+        if (area) svg("path", { d: area, "class": "chart-area" }, g);
         svg("path", { d: d, "class": "chart-line", "stroke-dasharray": linePatterns[si] }, g);
-        var lastPt = pts[pts.length - 1];
         svg("circle", { cx: lastPt[0], cy: lastPt[1], r: 4, "class": "chart-dot" }, g);
       });
       if (endLabels) placeEndLabels(fig, data, marks, y, cx, fmt, left + pw + 8);

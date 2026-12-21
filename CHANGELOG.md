@@ -11,6 +11,8 @@
 
 ### Fixed
 
+- Line and area charts leave gaps for missing values. Column charts shorten long category names when space allows instead of skipping them.
+
 - On phones, header labels and action buttons fit the screen, menus close on outside clicks and all three dashboard tabs are visible. The gallery menus also open clear of their frames.
 - Dashboard figures line up even when labels wrap. Sparklines have more contrast, and wide tables keep row names in view as you scroll.
 - Line and area charts use matching stroke patterns in the plot and legend. Chart values stay open after a tap, accept pointer hover and dismiss with Escape.
